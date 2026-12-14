@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily retrain BookOS battery model
+
+[Timer]
+OnBootSec=30min
+OnUnitActiveSec=24h
+Persistent=true
+RandomizedDelaySec=30min
+
+[Install]
+WantedBy=timers.target

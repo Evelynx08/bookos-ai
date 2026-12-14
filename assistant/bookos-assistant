@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+import os
+import sys
+
+for ruta in reversed((
+    os.environ.get("BOOKOS_ASSISTANT_LIB"),
+    "/usr/local/lib/bookos-assistant",
+    "/usr/lib/bookos-assistant",
+)):
+    if ruta and os.path.isdir(ruta):
+        sys.path.insert(0, ruta)
+
+from bookos_assistant.main import main
+
+raise SystemExit(main())

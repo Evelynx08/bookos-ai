@@ -1,0 +1,22 @@
+[Unit]
+Description=BookOS battery prediction daemon (D-Bus)
+After=dbus.service bookos-battery-logger.service
+Requires=dbus.service
+
+[Service]
+Type=simple
+BusName=org.bookos.BatteryAI
+ExecStart=/usr/local/bin/bookos-battery-predict
+Restart=on-failure
+RestartSec=5
+User=bookos-ai
+Group=bookos-ai
+Nice=10
+ProtectSystem=strict
+ReadOnlyPaths=/var/lib/bookos-ai
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

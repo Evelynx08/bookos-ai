@@ -1,0 +1,16 @@
+[Unit]
+Description=BookOS battery model training
+After=bookos-battery-logger.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/bookos-battery-train
+User=bookos-ai
+Group=bookos-ai
+Nice=19
+IOSchedulingClass=idle
+ProtectSystem=strict
+ReadWritePaths=/var/lib/bookos-ai
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true

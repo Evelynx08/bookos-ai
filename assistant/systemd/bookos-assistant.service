@@ -1,0 +1,21 @@
+[Unit]
+Description=Zenith, el asistente de voz de BookOS
+PartOf=bookos-session.target
+# Sin graphical-session.target: bookos-session.target arranca después de lo que
+# quiere y antes de ese target, y con él systemd rompía el ciclo borrando este
+# trabajo: el asistente nunca arrancaba con la sesión.
+After=pipewire.service
+
+[Service]
+# Con `simple`, un arranque que salía sin publicar el nombre (otra instancia
+# tenía el socket) contaba como bueno, y dbus-broker dejaba las llamadas de
+# Ajustes esperando ese nombre para siempre. Con `dbus` ese arranque falla.
+Type=dbus
+BusName=org.bookos.Assistant
+EnvironmentFile=-%h/.config/bookos-assistant/voz.env
+ExecStart=/usr/bin/bookos-assistant --background
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=bookos-session.target

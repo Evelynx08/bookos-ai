@@ -1,0 +1,21 @@
+[Unit]
+Description=BookOS battery + system context logger
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/bookos-battery-logger
+Restart=on-failure
+RestartSec=10
+User=bookos-ai
+Group=bookos-ai
+Nice=15
+IOSchedulingClass=idle
+ProtectSystem=strict
+ReadWritePaths=/var/lib/bookos-ai
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

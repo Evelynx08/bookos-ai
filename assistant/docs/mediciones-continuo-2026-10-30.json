@@ -1,0 +1,99 @@
+{
+  "nemotron_tiempo_real": [
+    {
+      "muestra_sintetica": "molestar",
+      "fase_final": "hecho",
+      "primer_parcial_s": null,
+      "fin_voz_a_cierre_s": 0.808,
+      "fin_voz_a_resultado_simulado_s": 2.066
+    },
+    {
+      "muestra_sintetica": "brillo",
+      "fase_final": "hecho",
+      "primer_parcial_s": null,
+      "fin_voz_a_cierre_s": 0.783,
+      "fin_voz_a_resultado_simulado_s": 1.981
+    },
+    {
+      "muestra_sintetica": "oficial",
+      "fase_final": "hecho",
+      "primer_parcial_s": 1.277,
+      "fin_voz_a_cierre_s": 0.709,
+      "fin_voz_a_resultado_simulado_s": 0.825
+    }
+  ],
+  "prueba_directa": [
+    {
+      "muestra": "molestar",
+      "audio_s": 1.9509375,
+      "total_s": 0.617,
+      "texto": "",
+      "primer_texto": false
+    },
+    {
+      "muestra": "brillo",
+      "audio_s": 2.681375,
+      "total_s": 0.569,
+      "texto": "",
+      "primer_texto": false
+    },
+    {
+      "muestra": "navegador",
+      "audio_s": 3.027,
+      "total_s": 0.534,
+      "texto": "",
+      "primer_texto": false
+    },
+    {
+      "muestra": "recordatorio",
+      "audio_s": 2.77,
+      "total_s": 0.461,
+      "texto": "",
+      "primer_texto": false
+    },
+    {
+      "muestra": "nombre_propio",
+      "audio_s": 3.42225,
+      "total_s": 0.775,
+      "texto": "",
+      "primer_texto": false
+    }
+  ],
+  "sha256_modelo": "c6bf5e0df765f9d5b43bc9e0536d4b4b3e7d40bdf5ecf13e45f134c51c05ae3a",
+  "version_runtime": "1.13.8",
+  "alcance": "Audio de prueba, sin micrófono del usuario; herramientas y acciones simuladas.",
+  "whisper_mismo_audio": [
+    {
+      "muestra_sintetica": "molestar",
+      "fase_final": "hecho",
+      "primer_parcial_s": null,
+      "fin_voz_a_cierre_s": 0.788,
+      "fin_voz_a_resultado_simulado_s": 2.159
+    },
+    {
+      "muestra_sintetica": "brillo",
+      "fase_final": "hecho",
+      "primer_parcial_s": null,
+      "fin_voz_a_cierre_s": 0.772,
+      "fin_voz_a_resultado_simulado_s": 1.829
+    },
+    {
+      "muestra_sintetica": "oficial",
+      "fase_final": "hecho",
+      "primer_parcial_s": null,
+      "fin_voz_a_cierre_s": 0.759,
+      "fin_voz_a_resultado_simulado_s": 1.704
+    }
+  ],
+  "servicio_activo": {
+    "pid": 186065,
+    "motor": "nemotron",
+    "rss_kib": 1601508,
+    "runtime_privado_cargado": true,
+    "precarga": [
+      "zenith: Nemotron preparado en 1.949 s",
+      "zenith: modelo de voz preparado en 3.311 s"
+    ]
+  },
+  "pruebas_correctas": 75
+}

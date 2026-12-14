@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.bookos.Assistant
+Exec=/usr/bin/bookos-assistant --background
+SystemdService=bookos-assistant.service

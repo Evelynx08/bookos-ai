@@ -1,0 +1,823 @@
+{
+  "fecha": "2026-10-30",
+  "alcance": "Audio sintético; no micrófono. Modelo y peticiones localhost reales. Herramientas y acciones del sistema simuladas.",
+  "rss_kib": {
+    "zenith": 623632,
+    "supervisor_aster": 4492,
+    "backend_aster_despues_de_inferir": 329140
+  },
+  "cadena_pcm_en_tiempo_real": [
+    {
+      "muestra_sintetica": "molestar",
+      "fase_final": "hecho",
+      "fin_voz_a_cierre_s": 0.814,
+      "fin_voz_a_resultado_simulado_s": 1.892
+    },
+    {
+      "muestra_sintetica": "brillo",
+      "fase_final": "hecho",
+      "fin_voz_a_cierre_s": 0.766,
+      "fin_voz_a_resultado_simulado_s": 1.838
+    }
+  ],
+  "aster_precarga": [
+    {
+      "prueba": "carga_en_frio",
+      "segundos": 1.362,
+      "respuesta": {
+        "loaded": true
+      }
+    },
+    {
+      "prueba": "carga_en_caliente",
+      "segundos": 0.001,
+      "respuesta": {
+        "loaded": true
+      }
+    }
+  ],
+  "agente_con_herramienta_simulada": {
+    "duracion_agente_s": 1.374,
+    "herramientas_simuladas": [
+      "abrir_aplicacion"
+    ],
+    "devolvio_resultado": true,
+    "backend_pid": 99201,
+    "backend_rss_kib": 329140
+  },
+  "gpu_fdinfo": [
+    [
+      "drm-driver:\txe",
+      "drm-client-id:\t303",
+      "drm-pdev:\t0000:00:02.0",
+      "drm-total-system:\t0",
+      "drm-shared-system:\t0",
+      "drm-active-system:\t0",
+      "drm-resident-system:\t0",
+      "drm-purgeable-system:\t0",
+      "drm-total-gtt:\t0",
+      "drm-shared-gtt:\t0",
+      "drm-active-gtt:\t0",
+      "drm-resident-gtt:\t0",
+      "drm-total-stolen:\t0",
+      "drm-shared-stolen:\t0",
+      "drm-active-stolen:\t0",
+      "drm-resident-stolen:\t0",
+      "drm-cycles-rcs:\t0",
+      "drm-total-cycles-rcs:\t1297053286765",
+      "drm-cycles-vcs:\t0",
+      "drm-total-cycles-vcs:\t1297053286765",
+      "drm-cycles-vecs:\t0",
+      "drm-total-cycles-vecs:\t1297053286765",
+      "drm-cycles-bcs:\t0",
+      "drm-total-cycles-bcs:\t1297053286765",
+      "drm-cycles-ccs:\t0",
+      "drm-total-cycles-ccs:\t1297053286765"
+    ],
+    [
+      "drm-driver:\txe",
+      "drm-client-id:\t306",
+      "drm-pdev:\t0000:00:02.0",
+      "drm-total-system:\t2134692 KiB",
+      "drm-shared-system:\t0",
+      "drm-active-system:\t0",
+      "drm-resident-system:\t0",
+      "drm-purgeable-system:\t0",
+      "drm-total-gtt:\t1136 KiB",
+      "drm-shared-gtt:\t0",
+      "drm-active-gtt:\t0",
+      "drm-resident-gtt:\t1136 KiB",
+      "drm-total-stolen:\t0",
+      "drm-shared-stolen:\t0",
+      "drm-active-stolen:\t0",
+      "drm-resident-stolen:\t0",
+      "drm-cycles-rcs:\t1941",
+      "drm-total-cycles-rcs:\t1297053289454",
+      "drm-cycles-vcs:\t0",
+      "drm-total-cycles-vcs:\t1297053289454",
+      "drm-cycles-vecs:\t0",
+      "drm-total-cycles-vecs:\t1297053289454",
+      "drm-cycles-bcs:\t535",
+      "drm-total-cycles-bcs:\t1297053289454",
+      "drm-cycles-ccs:\t21453861",
+      "drm-total-cycles-ccs:\t1297053289454"
+    ]
+  ],
+  "perfiles_stt": {
+    "modelo_snapshot": "/home/eve/.cache/huggingface/hub/models--Systran--faster-whisper-small/snapshots/536b0662742c02347bc0e980a01041f333bce120",
+    "importaciones_s": 0.21361637199879624,
+    "carga_cpu4_s": 0.8321654890005448,
+    "carga_cpu8_s": 0.690060902001278,
+    "resumen": {
+      "caliente_cpu4_beam5": {
+        "mediana_s": 1.1764584880002076,
+        "media_s": 1.678845048000221,
+        "wer_medio": 0.6571428571428571,
+        "n": 10
+      },
+      "caliente_cpu4_beam1": {
+        "mediana_s": 1.0414721715005726,
+        "media_s": 1.6434584634000202,
+        "wer_medio": 0.5942857142857143,
+        "n": 10
+      },
+      "caliente_cpu8_beam1": {
+        "mediana_s": 1.6900975599992307,
+        "media_s": 3.8341819329998543,
+        "wer_medio": 0.7285714285714285,
+        "n": 6
+      }
+    },
+    "mediciones": [
+      {
+        "caso": "navegador",
+        "perfil": "primera_cpu4",
+        "beam_size": 5,
+        "audio_s": 3.027,
+        "segundos": 4.159550656000647,
+        "texto_sintetico": "¡The need! How if I fuck see him then don't do it?",
+        "referencia": "Zenith, abre Firefox y entra en YouTube.",
+        "wer": 1.8571428571428572,
+        "audio_tras_vad_s": 3.027
+      },
+      {
+        "caso": "navegador",
+        "perfil": "caliente_cpu4",
+        "beam_size": 5,
+        "audio_s": 3.027,
+        "segundos": 4.008514279999872,
+        "texto_sintetico": "¡Fenid! ¡A ver si yo lo voy a ver y no lo voy a ver!",
+        "referencia": "Zenith, abre Firefox y entra en YouTube.",
+        "wer": 2.0,
+        "audio_tras_vad_s": 3.027
+      },
+      {
+        "caso": "navegador",
+        "perfil": "caliente_cpu4",
+        "beam_size": 1,
+        "audio_s": 3.027,
+        "segundos": 4.359019335999619,
+        "texto_sintetico": "¡Sinid! ¡A ver si yo lo voy a ver!",
+        "referencia": "Zenith, abre Firefox y entra en YouTube.",
+        "wer": 1.2857142857142858,
+        "audio_tras_vad_s": 3.027
+      },
+      {
+        "caso": "brillo",
+        "perfil": "caliente_cpu4",
+        "beam_size": 5,
+        "audio_s": 2.681375,
+        "segundos": 1.2132970519996888,
+        "texto_sintetico": "Baja el río al 50%",
+        "referencia": "Baja el brillo al cincuenta por ciento.",
+        "wer": 0.5714285714285714,
+        "audio_tras_vad_s": 2.681375
+      },
+      {
+        "caso": "brillo",
+        "perfil": "caliente_cpu4",
+        "beam_size": 1,
+        "audio_s": 2.681375,
+        "segundos": 1.3166418309992878,
+        "texto_sintetico": "Baja el río al 50%",
+        "referencia": "Baja el brillo al cincuenta por ciento.",
+        "wer": 0.5714285714285714,
+        "audio_tras_vad_s": 2.681375
+      },
+      {
+        "caso": "molestar",
+        "perfil": "caliente_cpu4",
+        "beam_size": 5,
+        "audio_s": 1.9509375,
+        "segundos": 1.4432937189994846,
+        "texto_sintetico": "activa el modo no molestar",
+        "referencia": "Activa el modo no molestar.",
+        "wer": 0.0,
+        "audio_tras_vad_s": 1.9509375
+      },
+      {
+        "caso": "molestar",
+        "perfil": "caliente_cpu4",
+        "beam_size": 1,
+        "audio_s": 1.9509375,
+        "segundos": 0.9806724569989456,
+        "texto_sintetico": "activa el modo normalizar",
+        "referencia": "Activa el modo no molestar.",
+        "wer": 0.4,
+        "audio_tras_vad_s": 1.9509375
+      },
+      {
+        "caso": "recordatorio",
+        "perfil": "caliente_cpu4",
+        "beam_size": 5,
+        "audio_s": 2.77,
+        "segundos": 1.1396199240007263,
+        "texto_sintetico": "Recuérdame y amaga mamá en diez minutos.",
+        "referencia": "Recuérdame llamar a mamá en diez minutos.",
+        "wer": 0.2857142857142857,
+        "audio_tras_vad_s": 2.77
+      },
+      {
+        "caso": "recordatorio",
+        "perfil": "caliente_cpu4",
+        "beam_size": 1,
+        "audio_s": 2.77,
+        "segundos": 1.0877108799995767,
+        "texto_sintetico": "Recuerdame y amaga mamá en diez minutos.",
+        "referencia": "Recuérdame llamar a mamá en diez minutos.",
+        "wer": 0.2857142857142857,
+        "audio_tras_vad_s": 2.77
+      },
+      {
+        "caso": "nombre_propio",
+        "perfil": "caliente_cpu4",
+        "beam_size": 5,
+        "audio_s": 3.42225,
+        "segundos": 1.0842352569998184,
+        "texto_sintetico": "a la instancia genérica del Instituto Centrosos.",
+        "referencia": "Abre la instancia genérica del Institut Cendrassos.",
+        "wer": 0.42857142857142855,
+        "audio_tras_vad_s": 3.42225
+      },
+      {
+        "caso": "nombre_propio",
+        "perfil": "caliente_cpu4",
+        "beam_size": 1,
+        "audio_s": 3.42225,
+        "segundos": 1.0570993130004354,
+        "texto_sintetico": "a la instancia genérica del Instituto de Engrasos.",
+        "referencia": "Abre la instancia genérica del Institut Cendrassos.",
+        "wer": 0.5714285714285714,
+        "audio_tras_vad_s": 3.42225
+      },
+      {
+        "caso": "navegador",
+        "perfil": "caliente_cpu4",
+        "beam_size": 1,
+        "audio_s": 3.027,
+        "segundos": 3.5841242330006935,
+        "texto_sintetico": "Venid, a ver que hay que verlo.",
+        "referencia": "Zenith, abre Firefox y entra en YouTube.",
+        "wer": 1.0,
+        "audio_tras_vad_s": 3.027
+      },
+      {
+        "caso": "navegador",
+        "perfil": "caliente_cpu4",
+        "beam_size": 5,
+        "audio_s": 3.027,
+        "segundos": 3.426405636999334,
+        "texto_sintetico": "¡Fenid! ¡A ver si yo lo voy a ver y no lo voy a ver!",
+        "referencia": "Zenith, abre Firefox y entra en YouTube.",
+        "wer": 2.0,
+        "audio_tras_vad_s": 3.027
+      },
+      {
+        "caso": "brillo",
+        "perfil": "caliente_cpu4",
+        "beam_size": 1,
+        "audio_s": 2.681375,
+        "segundos": 1.0258450300007098,
+        "texto_sintetico": "Baja el río al 50%",
+        "referencia": "Baja el brillo al cincuenta por ciento.",
+        "wer": 0.5714285714285714,
+        "audio_tras_vad_s": 2.681375
+      },
+      {
+        "caso": "brillo",
+        "perfil": "caliente_cpu4",
+        "beam_size": 5,
+        "audio_s": 2.681375,
+        "segundos": 1.121162876001108,
+        "texto_sintetico": "Baja el río al 50%",
+        "referencia": "Baja el brillo al cincuenta por ciento.",
+        "wer": 0.5714285714285714,
+        "audio_tras_vad_s": 2.681375
+      },
+      {
+        "caso": "molestar",
+        "perfil": "caliente_cpu4",
+        "beam_size": 1,
+        "audio_s": 1.9509375,
+        "segundos": 0.9978161990002263,
+        "texto_sintetico": "activa el modo normalizar",
+        "referencia": "Activa el modo no molestar.",
+        "wer": 0.4,
+        "audio_tras_vad_s": 1.9509375
+      },
+      {
+        "caso": "molestar",
+        "perfil": "caliente_cpu4",
+        "beam_size": 5,
+        "audio_s": 1.9509375,
+        "segundos": 1.0471563300015987,
+        "texto_sintetico": "activa el modo no molestar",
+        "referencia": "Activa el modo no molestar.",
+        "wer": 0.0,
+        "audio_tras_vad_s": 1.9509375
+      },
+      {
+        "caso": "recordatorio",
+        "perfil": "caliente_cpu4",
+        "beam_size": 1,
+        "audio_s": 2.77,
+        "segundos": 1.020399687000463,
+        "texto_sintetico": "Recuerdame y amaga mamá en diez minutos.",
+        "referencia": "Recuérdame llamar a mamá en diez minutos.",
+        "wer": 0.2857142857142857,
+        "audio_tras_vad_s": 2.77
+      },
+      {
+        "caso": "recordatorio",
+        "perfil": "caliente_cpu4",
+        "beam_size": 5,
+        "audio_s": 2.77,
+        "segundos": 1.2485741469990899,
+        "texto_sintetico": "Recuérdame y amaga mamá en diez minutos.",
+        "referencia": "Recuérdame llamar a mamá en diez minutos.",
+        "wer": 0.2857142857142857,
+        "audio_tras_vad_s": 2.77
+      },
+      {
+        "caso": "nombre_propio",
+        "perfil": "caliente_cpu4",
+        "beam_size": 1,
+        "audio_s": 3.42225,
+        "segundos": 1.0052556680002454,
+        "texto_sintetico": "a la instancia genérica del Instituto de Engrasos.",
+        "referencia": "Abre la instancia genérica del Institut Cendrassos.",
+        "wer": 0.5714285714285714,
+        "audio_tras_vad_s": 3.42225
+      },
+      {
+        "caso": "nombre_propio",
+        "perfil": "caliente_cpu4",
+        "beam_size": 5,
+        "audio_s": 3.42225,
+        "segundos": 1.0561912580014905,
+        "texto_sintetico": "a la instancia genérica del Instituto Centrosos.",
+        "referencia": "Abre la instancia genérica del Institut Cendrassos.",
+        "wer": 0.42857142857142855,
+        "audio_tras_vad_s": 3.42225
+      },
+      {
+        "caso": "navegador",
+        "perfil": "primera_cpu8",
+        "beam_size": 1,
+        "audio_s": 3.027,
+        "segundos": 9.268944374000057,
+        "texto_sintetico": "¡Venid, a ver si yo te voy a ver!",
+        "referencia": "Zenith, abre Firefox y entra en YouTube.",
+        "wer": 1.2857142857142858,
+        "audio_tras_vad_s": 3.027
+      },
+      {
+        "caso": "navegador",
+        "perfil": "caliente_cpu8",
+        "beam_size": 1,
+        "audio_s": 3.027,
+        "segundos": 9.581211782999162,
+        "texto_sintetico": "¡Enterno! ¡A ver si te lo voy a ver!",
+        "referencia": "Zenith, abre Firefox y entra en YouTube.",
+        "wer": 1.2857142857142858,
+        "audio_tras_vad_s": 3.027
+      },
+      {
+        "caso": "brillo",
+        "perfil": "caliente_cpu8",
+        "beam_size": 1,
+        "audio_s": 2.681375,
+        "segundos": 1.7018024499993771,
+        "texto_sintetico": "Baja el río al 50%",
+        "referencia": "Baja el brillo al cincuenta por ciento.",
+        "wer": 0.5714285714285714,
+        "audio_tras_vad_s": 2.681375
+      },
+      {
+        "caso": "molestar",
+        "perfil": "caliente_cpu8",
+        "beam_size": 1,
+        "audio_s": 1.9509375,
+        "segundos": 1.5174131080002553,
+        "texto_sintetico": "activa el modo normalizar",
+        "referencia": "Activa el modo no molestar.",
+        "wer": 0.4,
+        "audio_tras_vad_s": 1.9509375
+      },
+      {
+        "caso": "navegador",
+        "perfil": "caliente_cpu8",
+        "beam_size": 1,
+        "audio_s": 3.027,
+        "segundos": 6.901260988001013,
+        "texto_sintetico": "¡Venid, a ver si os voy a ver!",
+        "referencia": "Zenith, abre Firefox y entra en YouTube.",
+        "wer": 1.1428571428571428,
+        "audio_tras_vad_s": 3.027
+      },
+      {
+        "caso": "brillo",
+        "perfil": "caliente_cpu8",
+        "beam_size": 1,
+        "audio_s": 2.681375,
+        "segundos": 1.6783926699990843,
+        "texto_sintetico": "Baja el río al 50%",
+        "referencia": "Baja el brillo al cincuenta por ciento.",
+        "wer": 0.5714285714285714,
+        "audio_tras_vad_s": 2.681375
+      },
+      {
+        "caso": "molestar",
+        "perfil": "caliente_cpu8",
+        "beam_size": 1,
+        "audio_s": 1.9509375,
+        "segundos": 1.625010599000234,
+        "texto_sintetico": "activa el modo normalizar",
+        "referencia": "Activa el modo no molestar.",
+        "wer": 0.4,
+        "audio_tras_vad_s": 1.9509375
+      }
+    ],
+    "limite": "Voz sintética espeak; no establece exactitud con voz y ruido reales."
+  },
+  "temperaturas_stt": {
+    "mediciones": [
+      {
+        "caso": "navegador",
+        "perfil": "beam5_sin_marcas_temperatura0",
+        "segundos": 1.1587296559991955,
+        "texto_sintetico": "Venid, a ver si yo lo voy a hacer.",
+        "referencia": "Zenith, abre Firefox y entra en YouTube.",
+        "segmentos": [
+          {
+            "temperature": 0.0,
+            "avg_logprob": -1.251696990086482,
+            "compression_ratio": 0.8095238095238095
+          }
+        ]
+      },
+      {
+        "caso": "navegador",
+        "perfil": "beam5_sin_marcas_temperatura0",
+        "segundos": 1.0396921269984887,
+        "texto_sintetico": "Venid, a ver si yo lo voy a hacer.",
+        "referencia": "Zenith, abre Firefox y entra en YouTube.",
+        "segmentos": [
+          {
+            "temperature": 0.0,
+            "avg_logprob": -1.251696990086482,
+            "compression_ratio": 0.8095238095238095
+          }
+        ]
+      },
+      {
+        "caso": "brillo",
+        "perfil": "beam5_sin_marcas_temperatura0",
+        "segundos": 1.007346412001425,
+        "texto_sintetico": "Baja el río al 50%.",
+        "referencia": "Baja el brillo al cincuenta por ciento.",
+        "segmentos": [
+          {
+            "temperature": 0.0,
+            "avg_logprob": -0.29774517483181423,
+            "compression_ratio": 0.7142857142857143
+          }
+        ]
+      },
+      {
+        "caso": "brillo",
+        "perfil": "beam5_sin_marcas_temperatura0",
+        "segundos": 1.0150281499991252,
+        "texto_sintetico": "Baja el río al 50%.",
+        "referencia": "Baja el brillo al cincuenta por ciento.",
+        "segmentos": [
+          {
+            "temperature": 0.0,
+            "avg_logprob": -0.29774517483181423,
+            "compression_ratio": 0.7142857142857143
+          }
+        ]
+      },
+      {
+        "caso": "molestar",
+        "perfil": "beam5_sin_marcas_temperatura0",
+        "segundos": 0.9937415679996775,
+        "texto_sintetico": "activa el modo no molestar",
+        "referencia": "Activa el modo no molestar.",
+        "segmentos": [
+          {
+            "temperature": 0.0,
+            "avg_logprob": -0.3150745667517185,
+            "compression_ratio": 0.7647058823529411
+          }
+        ]
+      },
+      {
+        "caso": "molestar",
+        "perfil": "beam5_sin_marcas_temperatura0",
+        "segundos": 1.051891880999392,
+        "texto_sintetico": "activa el modo no molestar",
+        "referencia": "Activa el modo no molestar.",
+        "segmentos": [
+          {
+            "temperature": 0.0,
+            "avg_logprob": -0.3150745667517185,
+            "compression_ratio": 0.7647058823529411
+          }
+        ]
+      },
+      {
+        "caso": "recordatorio",
+        "perfil": "beam5_sin_marcas_temperatura0",
+        "segundos": 1.048644159000105,
+        "texto_sintetico": "Recuérdame y amaga mamá en 10 minutos.",
+        "referencia": "Recuérdame llamar a mamá en diez minutos.",
+        "segmentos": [
+          {
+            "temperature": 0.0,
+            "avg_logprob": -0.33482639392217,
+            "compression_ratio": 0.8333333333333334
+          }
+        ]
+      },
+      {
+        "caso": "recordatorio",
+        "perfil": "beam5_sin_marcas_temperatura0",
+        "segundos": 1.0494893420000153,
+        "texto_sintetico": "Recuérdame y amaga mamá en 10 minutos.",
+        "referencia": "Recuérdame llamar a mamá en diez minutos.",
+        "segmentos": [
+          {
+            "temperature": 0.0,
+            "avg_logprob": -0.33482639392217,
+            "compression_ratio": 0.8333333333333334
+          }
+        ]
+      },
+      {
+        "caso": "nombre_propio",
+        "perfil": "beam5_sin_marcas_temperatura0",
+        "segundos": 1.0519888119997631,
+        "texto_sintetico": "a la instancia genética del Instituto Centrosos.",
+        "referencia": "Abre la instancia genérica del Institut Cendrassos.",
+        "segmentos": [
+          {
+            "temperature": 0.0,
+            "avg_logprob": -0.624661556312016,
+            "compression_ratio": 0.8596491228070176
+          }
+        ]
+      },
+      {
+        "caso": "nombre_propio",
+        "perfil": "beam5_sin_marcas_temperatura0",
+        "segundos": 1.121837400000004,
+        "texto_sintetico": "a la instancia genética del Instituto Centrosos.",
+        "referencia": "Abre la instancia genérica del Institut Cendrassos.",
+        "segmentos": [
+          {
+            "temperature": 0.0,
+            "avg_logprob": -0.624661556312016,
+            "compression_ratio": 0.8596491228070176
+          }
+        ]
+      }
+    ],
+    "resumen": {
+      "mediana_s": 1.0490667505000602,
+      "media_s": 1.0538389506997192,
+      "n": 10
+    },
+    "limite": "Voz sintética; aisla temperatura0 manteniendo beam5 y sin hotwords."
+  },
+  "vad_real_sintetico": {
+    "carga_detector_s": 0.12177059299938264,
+    "mediciones": [
+      {
+        "caso": "ruido_rms500",
+        "paso_ms": 40,
+        "es_voz": false,
+        "rms_central": 497.20782470703125,
+        "bloques": 100,
+        "bloques_voz": 0,
+        "primer_instante_voz": null,
+        "ultimo_instante_voz": null,
+        "fin_sonido_sintetico": 2.5,
+        "cola_voz_s": null,
+        "coste_mediana_ms": 1.8603845001052832,
+        "coste_p95_ms": 1.9092719000582292,
+        "coste_max_ms": 2.1896540001762332,
+        "tiempo_total_ms": 167.52044200075034
+      },
+      {
+        "caso": "tono_rms500",
+        "paso_ms": 40,
+        "es_voz": false,
+        "rms_central": 499.52899169921875,
+        "bloques": 100,
+        "bloques_voz": 0,
+        "primer_instante_voz": null,
+        "ultimo_instante_voz": null,
+        "fin_sonido_sintetico": 2.499875,
+        "cola_voz_s": null,
+        "coste_mediana_ms": 1.8536060006226762,
+        "coste_p95_ms": 1.8883344004279934,
+        "coste_max_ms": 1.913600999614573,
+        "tiempo_total_ms": 165.62635699665407
+      },
+      {
+        "caso": "ruido_rms1000",
+        "paso_ms": 40,
+        "es_voz": false,
+        "rms_central": 1000.26806640625,
+        "bloques": 100,
+        "bloques_voz": 0,
+        "primer_instante_voz": null,
+        "ultimo_instante_voz": null,
+        "fin_sonido_sintetico": 2.5,
+        "cola_voz_s": null,
+        "coste_mediana_ms": 1.8556274999355082,
+        "coste_p95_ms": 1.8985924995831738,
+        "coste_max_ms": 2.034821000052034,
+        "tiempo_total_ms": 165.6239000021742
+      },
+      {
+        "caso": "tono_rms1000",
+        "paso_ms": 40,
+        "es_voz": false,
+        "rms_central": 999.5906372070312,
+        "bloques": 100,
+        "bloques_voz": 0,
+        "primer_instante_voz": null,
+        "ultimo_instante_voz": null,
+        "fin_sonido_sintetico": 2.4999375,
+        "cola_voz_s": null,
+        "coste_mediana_ms": 1.8550459999460145,
+        "coste_p95_ms": 1.8789395498060912,
+        "coste_max_ms": 2.04028699954506,
+        "tiempo_total_ms": 165.13420599221718
+      },
+      {
+        "caso": "voz_molestar",
+        "paso_ms": 40,
+        "es_voz": true,
+        "rms_central": 3019.13671875,
+        "bloques": 99,
+        "bloques_voz": 39,
+        "primer_instante_voz": 0.56,
+        "ultimo_instante_voz": 2.12,
+        "fin_sonido_sintetico": 2.1010625,
+        "cola_voz_s": 0.018937500000000274,
+        "coste_mediana_ms": 1.8568989999039331,
+        "coste_p95_ms": 1.8989197003975278,
+        "coste_max_ms": 1.9551990008039866,
+        "tiempo_total_ms": 163.52139800073928
+      },
+      {
+        "caso": "voz_navegador",
+        "paso_ms": 40,
+        "es_voz": true,
+        "rms_central": 2697.924560546875,
+        "bloques": 126,
+        "bloques_voz": 62,
+        "primer_instante_voz": 0.56,
+        "ultimo_instante_voz": 3.2,
+        "fin_sonido_sintetico": 3.176625,
+        "cola_voz_s": 0.023375000000000146,
+        "coste_mediana_ms": 1.8538059994170908,
+        "coste_p95_ms": 1.9109785007458413,
+        "coste_max_ms": 2.188459999160841,
+        "tiempo_total_ms": 213.7257199974556
+      },
+      {
+        "caso": "silencio",
+        "paso_ms": 40,
+        "es_voz": false,
+        "rms_central": 0.0,
+        "bloques": 100,
+        "bloques_voz": 0,
+        "primer_instante_voz": null,
+        "ultimo_instante_voz": null,
+        "fin_sonido_sintetico": 0.5,
+        "cola_voz_s": null,
+        "coste_mediana_ms": 1.880296500530676,
+        "coste_p95_ms": 1.9467528492896236,
+        "coste_max_ms": 1.9904079999832902,
+        "tiempo_total_ms": 167.4666320104734
+      },
+      {
+        "caso": "ruido_rms500",
+        "paso_ms": 100,
+        "es_voz": false,
+        "rms_central": 497.20782470703125,
+        "bloques": 40,
+        "bloques_voz": 0,
+        "primer_instante_voz": null,
+        "ultimo_instante_voz": null,
+        "fin_sonido_sintetico": 2.5,
+        "cola_voz_s": null,
+        "coste_mediana_ms": 1.8739434999588411,
+        "coste_p95_ms": 1.9486420495923085,
+        "coste_max_ms": 2.5849960002233274,
+        "tiempo_total_ms": 68.31582699487626
+      },
+      {
+        "caso": "tono_rms500",
+        "paso_ms": 100,
+        "es_voz": false,
+        "rms_central": 499.52899169921875,
+        "bloques": 40,
+        "bloques_voz": 0,
+        "primer_instante_voz": null,
+        "ultimo_instante_voz": null,
+        "fin_sonido_sintetico": 2.499875,
+        "cola_voz_s": null,
+        "coste_mediana_ms": 1.883338499283127,
+        "coste_p95_ms": 1.9267855506768683,
+        "coste_max_ms": 1.9541229994501919,
+        "tiempo_total_ms": 67.80315100149892
+      },
+      {
+        "caso": "ruido_rms1000",
+        "paso_ms": 100,
+        "es_voz": false,
+        "rms_central": 1000.26806640625,
+        "bloques": 40,
+        "bloques_voz": 0,
+        "primer_instante_voz": null,
+        "ultimo_instante_voz": null,
+        "fin_sonido_sintetico": 2.5,
+        "cola_voz_s": null,
+        "coste_mediana_ms": 1.873839500149188,
+        "coste_p95_ms": 1.9523719011885987,
+        "coste_max_ms": 1.997698000195669,
+        "tiempo_total_ms": 67.60834000306204
+      },
+      {
+        "caso": "tono_rms1000",
+        "paso_ms": 100,
+        "es_voz": false,
+        "rms_central": 999.5906372070312,
+        "bloques": 40,
+        "bloques_voz": 0,
+        "primer_instante_voz": null,
+        "ultimo_instante_voz": null,
+        "fin_sonido_sintetico": 2.4999375,
+        "cola_voz_s": null,
+        "coste_mediana_ms": 1.8515289993956685,
+        "coste_p95_ms": 1.9120877004752401,
+        "coste_max_ms": 1.966125000762986,
+        "tiempo_total_ms": 66.83280400466174
+      },
+      {
+        "caso": "voz_molestar",
+        "paso_ms": 100,
+        "es_voz": true,
+        "rms_central": 3019.13671875,
+        "bloques": 40,
+        "bloques_voz": 17,
+        "primer_instante_voz": 0.6,
+        "ultimo_instante_voz": 2.2,
+        "fin_sonido_sintetico": 2.1010625,
+        "cola_voz_s": 0.09893750000000034,
+        "coste_mediana_ms": 1.8478234997019172,
+        "coste_p95_ms": 1.8895494997195783,
+        "coste_max_ms": 1.9043529991904506,
+        "tiempo_total_ms": 66.51576800686598
+      },
+      {
+        "caso": "voz_navegador",
+        "paso_ms": 100,
+        "es_voz": true,
+        "rms_central": 2697.924560546875,
+        "bloques": 51,
+        "bloques_voz": 26,
+        "primer_instante_voz": 0.6,
+        "ultimo_instante_voz": 3.2,
+        "fin_sonido_sintetico": 3.176625,
+        "cola_voz_s": 0.023375000000000146,
+        "coste_mediana_ms": 1.8588530001579784,
+        "coste_p95_ms": 1.919570500831469,
+        "coste_max_ms": 1.942523998877732,
+        "tiempo_total_ms": 87.4345189986343
+      },
+      {
+        "caso": "silencio",
+        "paso_ms": 100,
+        "es_voz": false,
+        "rms_central": 0.0,
+        "bloques": 40,
+        "bloques_voz": 0,
+        "primer_instante_voz": null,
+        "ultimo_instante_voz": null,
+        "fin_sonido_sintetico": 0.5,
+        "cola_voz_s": null,
+        "coste_mediana_ms": 1.857417999417521,
+        "coste_p95_ms": 1.9393714504076343,
+        "coste_max_ms": 2.0102890011912677,
+        "tiempo_total_ms": 67.01841399808472
+      }
+    ],
+    "limite": "Ruido y voz sintetizados; no se ha usado micrófono ni audio privado. La cola compara con la última muestra sintética de amplitud mayor que100."
+  }
+}
