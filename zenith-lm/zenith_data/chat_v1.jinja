@@ -1,0 +1,29 @@
+{%- macro literal(texto) -%}
+    {{- texto | replace('<|', '<​|') | replace('<tool_', '<​tool_') | replace('</tool_', '<​/tool_') | replace('<tools', '<​tools') | replace('</tools', '<​/tools') -}}
+{%- endmacro -%}
+{%- if tools -%}
+    {{- '<|im_start|>system\n<tools>\n' -}}
+    {%- for tool in tools -%}
+        {{- (tool | tojson) | replace('<', '\\u003c') -}}{{- '\n' -}}
+    {%- endfor -%}
+    {{- '</tools><|im_end|>\n' -}}
+{%- endif -%}
+{%- for message in messages -%}
+    {%- if message.role == 'tool' -%}
+        {{- '<|im_start|>user\n<tool_response>\n' + literal(message.content or '') + '\n</tool_response>' -}}
+    {%- else -%}
+        {{- '<|im_start|>' + message.role + '\n' + literal(message.content or '') -}}
+        {%- if message.role == 'assistant' and message.tool_calls -%}
+            {%- for call in message.tool_calls -%}
+                {%- if not loop.first or message.content -%}{{- '\n' -}}{%- endif -%}
+                {%- set args = call.function.arguments -%}
+                {%- if args is string -%}{%- set args = args | from_json -%}{%- endif -%}
+                {{- '<tool_call>\n' -}}
+                {{- ({'name': call.function.name, 'arguments': args} | tojson) | replace('<', '\\u003c') -}}
+                {{- '\n</tool_call>' -}}
+            {%- endfor -%}
+        {%- endif -%}
+    {%- endif -%}
+    {{- '<|im_end|>\n' -}}
+{%- endfor -%}
+{%- if add_generation_prompt -%}{{- '<|im_start|>assistant\n' -}}{%- endif -%}

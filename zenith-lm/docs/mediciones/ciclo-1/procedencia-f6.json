@@ -1,0 +1,107 @@
+[
+  {
+    "id": "bookos-acciones-existentes",
+    "estado": "pendiente",
+    "motivo": "Falta verificar el alcance o los derechos del lote"
+  },
+  {
+    "id": "fineweb-2-es-ca",
+    "estado": "pendiente",
+    "motivo": "La ficha de colección no acredita los derechos de cada página"
+  },
+  {
+    "id": "catalog-completo",
+    "estado": "pendiente",
+    "motivo": "Licencia de colección sin declarar"
+  },
+  {
+    "id": "catalog-dogc-ca",
+    "estado": "aprobada",
+    "motivo": "Licencias y evidencia declaradas conforme a la política"
+  },
+  {
+    "id": "catalog-dogv-ca",
+    "estado": "aprobada",
+    "motivo": "Licencias y evidencia declaradas conforme a la política"
+  },
+  {
+    "id": "catalog-les-corts-ca",
+    "estado": "aprobada",
+    "motivo": "Licencias y evidencia declaradas conforme a la política"
+  },
+  {
+    "id": "alia-dogv-es",
+    "estado": "condicionada",
+    "motivo": "Conforme a la política con la obligación de atribuir CC BY 4.0"
+  },
+  {
+    "id": "lexboe-es",
+    "estado": "pendiente",
+    "motivo": "Falta verificar el alcance o los derechos del lote"
+  },
+  {
+    "id": "carpentries-shell-en",
+    "estado": "condicionada",
+    "motivo": "Conforme a la política con la obligación de atribuir CC BY 4.0"
+  },
+  {
+    "id": "pressbooks-en",
+    "estado": "pendiente",
+    "motivo": "Licencia de colección sin declarar"
+  },
+  {
+    "id": "pg19-en",
+    "estado": "pendiente",
+    "motivo": "Licencia del contenido sin acreditar"
+  },
+  {
+    "id": "wikipedia-es-ca-en",
+    "estado": "rechazada",
+    "motivo": "Licencia de colección fuera de la política"
+  },
+  {
+    "id": "tldr-pages",
+    "estado": "pendiente",
+    "motivo": "Falta verificar el alcance o los derechos del lote"
+  },
+  {
+    "id": "rust-book-en",
+    "estado": "pendiente",
+    "motivo": "Falta verificar el alcance o los derechos del lote"
+  },
+  {
+    "id": "carpentries-otras-lecciones",
+    "estado": "pendiente",
+    "motivo": "Falta verificar el alcance o los derechos del lote"
+  },
+  {
+    "id": "kubernetes-docs",
+    "estado": "pendiente",
+    "motivo": "Falta verificar el alcance o los derechos del lote"
+  },
+  {
+    "id": "common-pile-cc0-by",
+    "estado": "pendiente",
+    "motivo": "Licencia de colección sin declarar"
+  },
+  {
+    "id": "archwiki",
+    "estado": "rechazada",
+    "motivo": "Licencia de colección fuera de la política"
+  },
+  {
+    "id": "mdn-prosa",
+    "estado": "rechazada",
+    "motivo": "Licencia de colección fuera de la política"
+  },
+  {
+    "id": "fedora-docs",
+    "estado": "rechazada",
+    "motivo": "Licencia de colección fuera de la política"
+  },
+  {
+    "id": "pro-git",
+    "estado": "rechazada",
+    "motivo": "Licencia de colección fuera de la política"
+  }
+]

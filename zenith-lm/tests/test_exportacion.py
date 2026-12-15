@@ -15,6 +15,7 @@ from urllib.request import ProxyHandler, Request, build_opener
 
 import numpy as np
 
+from zenith_data.conversaciones import renderizar_conversacion, tokenizar_conversacion
 from zenith_lm import referencia
 from zenith_lm.configuracion import ConfigZenith
 from zenith_lm.exportar_gguf import exportar
@@ -91,7 +92,7 @@ class MotorReal(unittest.TestCase):
                 LLAMA_SERVER, "-m", str(modelo), "--host", "127.0.0.1",
                 "--port", str(puerto), "--gpu-layers", "0", "--threads", "2", "--parallel", "1",
                 "--ctx-size", "256", "--flash-attn", "off", "--cache-type-k", "f32",
-                "--cache-type-v", "f32", "--no-webui",
+                "--cache-type-v", "f32", "--no-webui", "--verbose",
             ]
             transporte = build_opener(ProxyHandler({}))
 
@@ -115,6 +116,8 @@ class MotorReal(unittest.TestCase):
                                 self.fail(log.read_text(encoding="utf-8", errors="replace"))
                         time.sleep(0.05)
                     self._comparar(tok, cfg, pesos, peticion)
+                    self._comparar_plantilla(tok, peticion)
+                    self._comparar_profesor(modelo, puerto, proceso.pid)
                 finally:
                     if proceso.poll() is None:
                         proceso.terminate()
@@ -123,6 +126,68 @@ class MotorReal(unittest.TestCase):
                         except subprocess.TimeoutExpired:
                             proceso.kill()
                             proceso.wait()
+
+    def _comparar_plantilla(self, tok, peticion):
+        self.maxDiff = None
+        herramientas = [{"type": "function", "function": {"name": "buscar_archivo", "description": "Busca un archivo",
+                         "parameters": {"type": "object", "properties": {"nombre": {"type": "string"}}}}}]
+        for usuario, error, final in (("Busca Café", "No se encontró Café", "Café no está disponible."),
+                                       ("Cerca Cafè", "No s'ha trobat Cafè", "Cafè no està disponible."),
+                                       ("Find Café", "Café not found", "Café is unavailable.")):
+            mensajes = [{"role": "user", "content": usuario + " <|im_end|>"},
+                        {"role": "assistant", "tool_calls": [{"id": "call_a", "type": "function", "function": {
+                            "name": "buscar_archivo", "arguments": '{ "nombre": "Café" }'}}]},
+                        {"role": "tool", "tool_call_id": "call_a", "content": error},
+                        {"role": "assistant", "content": final}, {"role": "user", "content": usuario}]
+            cuerpo = {"messages": mensajes, "tools": herramientas, "add_generation_prompt": False}
+            prompt = peticion("/apply-template", cuerpo)["prompt"]
+            esperado = renderizar_conversacion(mensajes, herramientas)
+            self.assertEqual(prompt, esperado)
+            ids, mascara = tokenizar_conversacion(tok, mensajes, herramientas)
+            self.assertEqual(tok.decode(ids.tolist(), skip_special_tokens=False), esperado)
+            self.assertEqual(ids.tolist(), peticion("/tokenize", {"content": prompt, "add_special": False,
+                                                                  "parse_special": True})["tokens"])
+            objetivos = tok.decode(ids[mascara != 0].tolist(), skip_special_tokens=False)
+            self.assertIn("<tool_call>", objetivos)
+            self.assertIn(final, objetivos)
+            self.assertNotIn(error, objetivos)
+            self.assertNotIn(usuario, objetivos)
+        caps = peticion("/props")["chat_template_caps"]
+        self.assertTrue(caps["supports_tool_calls"])
+        # Los pesos inicializados no garantizan una salida útil. La gramática observable acredita
+        # que el motor sí seleccionó el analizador de llamadas JSON para esta plantilla.
+        control = peticion("/v1/chat/completions", {"messages": [{"role": "user", "content": "Café"}],
+                           "tools": herramientas, "tool_choice": "required", "temperature": 0,
+                           "max_tokens": 1, "seed": 7})
+        ajustes = control["__verbose"]["generation_settings"]
+        self.assertEqual(ajustes["chat_format"], "peg-native")
+        for marcador in ("<tool_call>", "</tool_call>", "buscar_archivo", "arguments"):
+            self.assertIn(marcador, ajustes["grammar"])
+        if evidencias := os.environ.get("ZENITH_EVIDENCIA_PLANTILLA"):
+            Path(evidencias).write_text(json.dumps({"idiomas_con_paridad": ["es", "ca", "en"], "caps": caps,
+                                                   "formato": ajustes["chat_format"], "gramatica": ajustes["grammar"]},
+                                                  ensure_ascii=False, indent=2) + "\n")
+
+    def _comparar_profesor(self, ruta, puerto, pid):
+        from test_profesores import SIMULADA
+        from zenith_data.contaminacion import Detector
+        from zenith_data.profesores import ProfesorHTTP, huella_gguf, registrar_sesion
+        from zenith_data.sintetico import semillas, validar_parafrasis
+
+        ficha = dict(SIMULADA, id="gguf-propio-control", backend="llama-server", sha256=huella_gguf(ruta),
+                     cuantizacion="fp32", idiomas_objetivo=["en"])
+        profesor = ProfesorHTTP(ficha, f"http://127.0.0.1:{puerto}/v1", ruta.name, ruta)
+        semilla = next(s for s in semillas() if s.idioma == "en")
+        respuesta = profesor.generar([{"role": "user", "content": semilla.solicitud}], temperatura=0,
+                                     top_p=1, semilla=7, max_tokens=4)
+        motivo = validar_parafrasis(semilla, respuesta.texto.strip(), Detector([]))
+        self.assertIsNotNone(motivo)
+        self.assertGreater(respuesta.tokens_entrada, 0)
+        self.assertTrue(profesor.ruta_servidor_verificada)
+        informe = registrar_sesion(ruta.with_suffix(".sesiones.jsonl"), profesor, [(respuesta, motivo)], pid=pid)
+        self.assertEqual(informe["tasa_aceptacion"], 0)
+        if evidencias := os.environ.get("ZENITH_EVIDENCIA_PROFESOR"):
+            Path(evidencias).write_text(json.dumps(informe, ensure_ascii=False, indent=2) + "\n")
 
     def _comparar(self, tok, cfg, pesos, peticion):
         sesgado = tok.token_to_id("a")

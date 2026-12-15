@@ -1,5 +1,37 @@
 # Ciclo 1 · Validación local en CPU
 
+## Continuación de los handoffs 1090f0e8e8a445d3aa34bc81d0adcbe7
+
+La línea de partida del handoff acreditó 265 pruebas superadas y una omisión CUDA. Se conservaron el cambio explícito de horizonte, la rotación, la preparación de cuBLAS y la reconstrucción de índices desde SQLite. El trabajo posterior se limitó a `zenith-lm/` y se verificó con el entorno virtual existente.
+
+| Fase | Entrega y evidencia | Alcance comprobado |
+| --- | --- | --- |
+| F1 | [Mezcla y entrenamiento](../../../tests/test_sintetico.py) · [Memoria](memoria-cpu.json) | Pesos enteros, filtros de idioma, posición cerrada, métricas y consumo por fuente e idioma. Dos actualizaciones aleatorias por escenario del 125M en CPU, sin persistir sus pesos. |
+| F2 | [Pruebas del canal](../../../tests/test_zenith_data.py) · [Mediciones](datos.json) | JSONL, JSONL gzip y texto por líneas. Corte, huellas, calidad, cuarentena y duplicados. Idioma 108/297 en los casos paralelos. El filtro pasó de 2/6 a 4/6 fugas detectadas y marcó 0/3 controles limpios. |
+| F3 | [Plantilla GGUF](plantilla-gguf.json) | Bytes e IDs idénticos al motor en ES, CA y EN, con máscara de asistente y observación de la gramática PEG de herramientas seleccionada. |
+| F4 | [Profesor local](profesor-local.json) · [Política](../../08-profesores-y-sintetico.md) | Simulado y HTTP real con el GGUF propio diminuto. Verificación de huella, cero aceptación del control de salida aleatoria y metadatos de sesión. |
+| F5 | [Ensayo sintético](sintetico.json) | 94 conversaciones emitidas. BPE, canal, mezcla, 60 pasos con corte en 30, equivalencia de checkpoints y exportación. La pérdida de entrenamiento bajó de 6,25629 a 3,46653. La validación puntúa objetivos en los tres idiomas. |
+| F6 | [Manifiesto evaluado](procedencia-f6.json) · [Fichas docentes](../../../datos/profesores.json) | Tres fuentes aprobadas, dos condicionadas, once en cuarentena y cinco rechazadas. Las candidatas añadidas siguen sin acceso al canal. |
+| F7 | [Cuaderno](../../../colab/zenith_colab.ipynb) · [Prueba local](../../../tests/test_colab.py) | Celdas compiladas e inertes por defecto, CLI comprobada, Drive opcional de solo lectura y salida local. La rueda `2.15.0+cu132` figura en el índice para Python 3.11–3.14 en Linux x86_64. [Índice oficial](https://download.pytorch.org/whl/cu132/torch/) |
+| F8 | [Protocolo del Ciclo 2](../../09-protocolo-ciclo-2.md) · [Zenith](pruebas-f8-zenith.log) · [Asistente](pruebas-f8-asistente.log) | Regresión completa con el binario local y documentación de las puertas de producto. |
+
+| Criterio | Estado | Evidencia y límite |
+| --- | --- | --- |
+| ZL1-01 · Pipeline PyTorch | Verificado en CPU | Forward, backward, máscaras, causalidad, acumulación, BF16, recomputación y formato v1. El smoke CUDA requiere otro equipo. [Suite](pruebas-f8-zenith.log) |
+| ZL1-02 · Paridad matemática | Verificado | NumPy, 105 diferencias finitas FP64, GGUF y motor local. [Diagnóstico](bloqueantes.json) · [Suite](pruebas-f8-zenith.log) |
+| ZL1-03 · Aprendizaje técnico | Verificado | Regla de transición por debajo de 0,05 y descenso en la mezcla con conversaciones. [Regla](bloqueantes.json) · [Mezcla](sintetico.json) |
+| ZL1-04 · Puntos de control | Verificado en CPU | Reanudación en procesos independientes, incluida la mezcla. Pesos, momentos de AdamW, consumo, rotación y rechazo de cambios incompatibles. [Suite](pruebas-f8-zenith.log) |
+| ZL1-05 · Presupuestos | Medido en CPU, estimado para CUDA | Cuatro escenarios FP32 del 125M. El pico RSS a 1.024 fue 4.156 MiB sin recomputación y 2.622 MiB con ella. [Resultados](memoria-cpu.json) · [Presupuestos](../../04-entrenamiento-y-datos.md) |
+| ZL1-06 · Zenith Data | Verificado en pequeño | Lectores en streaming, huellas, recuentos, deduplicación, restauración y fragmentos. Parquet y zstd quedan fuera de los lectores actuales. [Suite](pruebas-f8-zenith.log) |
+| ZL1-07 · Política de fuentes | Verificado para el manifiesto | Los nuevos lotes y profesores permanecen en cuarentena hasta acreditar revisión y derechos de uso. [Fuentes](procedencia-f6.json) · [Profesores](../../../datos/profesores.json) |
+| ZL1-08 · Profesores | HTTP local verificado, corpus simulado | Se probó llama-server con el GGUF propio, ninguno de los candidatos se ejecutó. [Sesión local](profesor-local.json) · [Sesión simulada](sintetico.json) |
+| ZL1-09 · Integridad | Verificado para las pruebas, cobertura parcial de fugas | Partición estable por familia, control previo y posterior, argumentos validados y simulador. La traducción y la paráfrasis distante del control atravesaron el detector. [Medición](datos.json) |
+| ZL1-10 · Colab | Validación local del cuaderno | Sintaxis y estado inerte comprobados. Sin ejecución de Colab ni prueba CUDA. [Cuaderno](../../../colab/zenith_colab.ipynb) |
+| ZL1-11 · Regresión | Verificado | 274 pruebas superadas y una omisión CUDA. [Zenith](pruebas-f8-zenith.log) · [Asistente](pruebas-f8-asistente.log) |
+| ZL1-12 · Protocolo | Documentado | [Ablación, vocabulario y reservado](../../09-protocolo-ciclo-2.md) |
+
+La calibración CUDA, el corpus trilingüe de producto, la revisión humana, la detección de fugas semánticas a distancia y el reservado independiente siguen siendo condiciones previas a los experimentos de producto. No se inició preentrenamiento, no se consumieron unidades de Colab y no se descargaron pesos ni corpus en esta continuación.
+
 ## Bloqueantes resueltos
 
 La línea base aislada ejecutó 69 pruebas y reprodujo 106 fallos de aserción, cuatro errores de checkpoints y la omisión CUDA. Las mismas 69 pruebas se ejecutaron después de la corrección con cero fallos, cero errores y una omisión. La pasada final añadió seis controles de la fase 1 y ejecutó 75 pruebas de Zenith con una omisión CUDA. También pasaron las 188 pruebas del asistente. Las dos integraciones GGUF usaron el `llama-server` local y se ejecutaron en ambas pasadas corregidas. [Línea base](pruebas-antes.log) · [69 pruebas](pruebas-bloqueantes.log) · [75 pruebas](pruebas-zenith.log) · [Asistente](pruebas-asistente.log)
@@ -33,7 +65,7 @@ Las versiones de PyTorch y NumPy se escriben como `str` nativo. `torch.__version
 
 La trayectoria de 12 pasos se cotejó con una trayectoria cortada en el paso 6 y retomada en un tercer proceso. En los pasos 6 y 12 coinciden la huella de todos los pesos, los bytes de los dos momentos y del contador de AdamW, sus grupos y los contadores de entrenamiento. El proceso de reanudación conserva también el estado del generador CPU del punto de corte. El horizonte del calendario fue de 12 pasos en ambas trayectorias. [Huellas y procesos](bloqueantes.json) · [Pruebas](pruebas-zenith.log)
 
-## Fase 1 · Avance comprobado
+## Referencias CPU conservadas para el Ciclo 2
 
 - **GDN y WY.** Coinciden estado y salidas con tres semillas, cinco tamaños de bloque y estado inicial no nulo, en FP64 y FP32. También coinciden los gradientes FP64 de Q/K/V, las dos puertas y el estado inicial. Se verificó el traspaso de estado entre prefill por bloques y continuación recurrente. La prueba que cierra casi del todo una puerta detectó una cancelación FP32 al restar dos prefijos del decaimiento. Se calcula cada intervalo desde su origen. [Referencia GDN de Yang et al.](https://arxiv.org/abs/2412.06464) · [Pruebas](../../../tests/test_ablacion.py)
 - **SWA.** Se cotejó con softmax sobre las claves físicamente recortadas dentro de la ventana. Se comprobaron ventana de un token, caché de prefijo y equivalencia con atención causal global cuando la ventana cubre la secuencia. [SWA en Mistral](https://arxiv.org/html/2310.06825#S2) · [Pruebas](../../../tests/test_ablacion.py)
@@ -51,11 +83,11 @@ r_i + Σ_{j<i} β_i D_ij (k_iᵀ k_j) r_j = β_i(v_i − A_i k_iᵀ S_0)
 
 La segunda ecuación es un sistema triangular inferior de diagonal unidad con solución única. Sustituir su solución en la primera, leer con `q_iᵀ` y pasar `S_final` al bloque siguiente reproduce la trayectoria recurrente por inducción. Es una referencia densa del núcleo. El ensamblaje del híbrido, sus proyecciones y convoluciones, y sus kernels de acelerador siguen pendientes. [Referencia GDN](https://arxiv.org/abs/2412.06464) · [Implementación](../../../zenith_lm/ablacion.py)
 
-## Pendientes que siguen condicionando el ciclo
+## Fronteras de la validación previa a la continuación
 
-- **Fase 1.** Calibración en RTX 4060 y ablación de arquitecturas y vocabularios con corpus real, tres semillas, BPB y recuperación. Este intérprete es PyTorch `2.15.0+cpu` y no detecta CUDA. La fase exige además lotes trilingües preparados y una medición de latencia en Arc.
-- **Fases 2 y 3.** El recorrido diminuto ya prueba entrenamiento, reanudación y exportación. Los pesos 125M/400M entrenados, la selección por calidad y las mediciones del modelo de producto siguen pendientes por el alcance y las puertas de datos y cómputo. El trabajo se hizo sin Colab y sin modelos profesores.
-- **Fases 4 y 5.** Las pruebas actuales validan la integración local del GGUF diminuto y la regresión del asistente. Quedan la prueba de pesos de producto en los dos equipos, la evaluación de anclas del runtime Zenith Inference y los criterios de especialización ligados a resultados de producto.
+- **Ciclo 2.** Calibración en RTX 4060 y ablación de arquitecturas y vocabularios con corpus real, tres semillas, BPB y recuperación. Este intérprete es PyTorch `2.15.0+cpu` y no detecta CUDA. La comparación exige además lotes trilingües preparados y una medición de latencia en Arc.
+- **Especialista y escalado.** Los pesos 125M/400M entrenados, la selección por calidad y las mediciones del modelo de producto dependen de las puertas de datos y cómputo.
+- **Integración y especialización.** Quedan la prueba de pesos de producto en los dos equipos, la evaluación de anclas del runtime Zenith Inference y los criterios de especialización ligados a resultados de producto.
 
 ## Reproducción
 
@@ -69,6 +101,8 @@ export ZENITH_INFERENCE_LLAMA_SERVER="$HOME/.local/opt/ollama-upstream/lib/ollam
 zenith-lm/.venv/bin/python -m unittest discover -s zenith-lm/tests -v
 zenith-lm/.venv/bin/python -m unittest discover -s assistant/tests -v
 zenith-lm/.venv/bin/python zenith-lm/docs/mediciones/ciclo-1/medir_bloqueantes.py
+zenith-lm/.venv/bin/python zenith-lm/docs/mediciones/ciclo-1/medir_memoria.py
+zenith-lm/.venv/bin/python zenith-lm/docs/mediciones/ciclo-1/medir_datos.py
 zenith-lm/.venv/bin/python -m zenith_lm.procedencia zenith-lm/datos/fuentes.json
 zenith-lm/.venv/bin/python -m zenith_bench --modo offline
 ```

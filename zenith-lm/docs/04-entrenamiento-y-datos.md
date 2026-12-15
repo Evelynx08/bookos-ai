@@ -73,3 +73,14 @@ Es una **estimación** calculada por `zenith_lm.configuracion.presupuesto_entren
 | 400m | 394335232 | 6017.08 | 5632.00 | 432.00 | 256.00 |
 
 Sin recomputar, el 125m a microlote 1 y 2.048 tokens sumaría ≈5,0 GiB y no dejaría margen en 8 GiB; recomputando, ≈2,3 GiB. Esa diferencia es lo que se mide en la calibración de la RTX 4060, no un resultado. Qué está medido y qué no consta en [`mediciones/ciclo-1/ESTADO.md`](mediciones/ciclo-1/ESTADO.md).
+
+La medición CPU del 125M hizo dos actualizaciones por escenario con entradas aleatorias, FP32 y microlote 1. Cada escenario arrancó un proceso independiente, porque `VmHWM` solo crece durante la vida del proceso. El subtotal analítico describe tensores y el pico medido incluye bibliotecas y temporales del proceso. [Registro de memoria CPU](mediciones/ciclo-1/memoria-cpu.json)
+
+| Contexto | Recomputa | Subtotal analítico MiB | Pico RSS CPU MiB |
+| ---: | --- | ---: | ---: |
+| 256 | Sí | 2.193,85 | 2.473 |
+| 256 | — | 2.535,85 | 2.826 |
+| 1.024 | Sí | 2.281,60 | 2.622 |
+| 1.024 | — | 3.649,60 | 4.156 |
+
+El script admite `--cuda` para repetir esos cuatro escenarios con picos de memoria asignada y reservada. La medición CUDA y la calibración de 10 minutos a contexto de producción se registrarán en el equipo con RTX 4060. [Script](mediciones/ciclo-1/medir_memoria.py) · [Protocolo](09-protocolo-ciclo-2.md)

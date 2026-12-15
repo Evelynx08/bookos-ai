@@ -1,0 +1,21 @@
+{
+  "idiomas_con_paridad": [
+    "es",
+    "ca",
+    "en"
+  ],
+  "caps": {
+    "supports_object_arguments": true,
+    "supports_parallel_tool_calls": true,
+    "supports_preserve_reasoning": false,
+    "supports_reasoning_effort": false,
+    "supports_string_content": true,
+    "supports_system_role": true,
+    "supports_tool_calls": true,
+    "supports_tools": true,
+    "supports_typed_content": false,
+    "reasoning_effort_levels": []
+  },
+  "formato": "peg-native",
+  "gramatica": "char ::= [^\"\\\\\\x7F\\x00-\\x1F] | [\\\\] ([\"\\\\bfnrt] | \"u\" [0-9a-fA-F]{4})\njson-array ::= \"[\" space (\"]\" | json-value (space \",\" space json-value)* space \"]\")\njson-bool ::= \"true\" | \"false\"\njson-null ::= \"null\"\njson-number ::= \"-\"? (\"0\" | [1-9] [0-9]*) (\".\" [0-9]+)? ((\"e\" | \"E\") [+-]? [0-9]+)?\njson-object ::= \"{\" space (\"}\" | json-string space \":\" space json-value (space \",\" space json-string space \":\" space json-value)* space \"}\")\njson-string ::= \"\\\"\" ( [^\"\\\\] | \"\\\\\" ( [\"\\\\/ bfnrt] | \"u\" [0-9a-fA-F]{4} ) )* \"\\\"\"\njson-value ::= json-object | json-array | json-string | json-number | json-bool | json-null\nroot ::= \"<|im_start|>assistant\\n\" space until-169? tool-calls\nspace ::= | \" \" | \"\\n\"{1,2} [ \\t]{0,20}\nstring ::= \"\\\"\" char* \"\\\"\"\ntool-0 ::= \"{\" space \"\\\"name\\\"\" space \":\" space (\"\\\"\" \"buscar_archivo\" \"\\\"\") space \",\" space \"\\\"arguments\\\"\" space \":\" space tool-0-schema space \"}\"\ntool-0-schema ::= \"{\" space  (tool-0-schema-nombre-kv )? space \"}\"\ntool-0-schema-nombre-kv ::= \"\\\"nombre\\\"\" space \":\" space string\ntool-call ::= \"<tool_call>\\n\" space (tool-0) (space \",\" space (tool-0))* space \"</tool_call>\"\ntool-calls ::= (tool-call space)+\nuntil-169 ::= | [<] until-169-01 | [^<] until-169\nuntil-169-01 ::= | [<] until-169-01 | [t] until-169-02 | [^<t] until-169\nuntil-169-02 ::= | [<] until-169-01 | [o] until-169-03 | [^<o] until-169\nuntil-169-03 ::= | [<] until-169-01 | [o] until-169-04 | [^<o] until-169\nuntil-169-04 ::= | [<] until-169-01 | [l] until-169-05 | [^<l] until-169\nuntil-169-05 ::= | [<] until-169-01 | [_] until-169-06 | [^<_] until-169\nuntil-169-06 ::= | [<] until-169-01 | [c] until-169-07 | [^<c] until-169\nuntil-169-07 ::= | [<] until-169-01 | [a] until-169-08 | [^<a] until-169\nuntil-169-08 ::= | [<] until-169-01 | [l] until-169-09 | [^<l] until-169\nuntil-169-09 ::= | [<] until-169-01 | [l] until-169-10 | [^<l] until-169\nuntil-169-10 ::= | [<] until-169-01 | [>] until-169-11 | [^<>] until-169\nuntil-169-11 ::= | [<] until-169-01 | [^\\n<] until-169\n"
+}

@@ -1,0 +1,42 @@
+{
+  "fecha": "2026-12-15T22:49:57.824402+01:00",
+  "ficha": {
+    "licencia_coleccion": "LicenseRef-BookOS",
+    "licencia_contenido": "LicenseRef-BookOS",
+    "evidencia": "LICENSE",
+    "fecha_evidencia": "2024-01-01",
+    "revision": "aebe466c489fc47c4e81d01f1f49ffcb8ca9e422",
+    "id": "gguf-propio-control",
+    "tipo": "propia",
+    "backend": "llama-server",
+    "estado": "aprobada",
+    "salidas_autorizadas": true,
+    "sha256": "f83d603ac5d0b5b7eefa21429c55913018f2d1e7eaab66b0cfead616603ac814",
+    "cuantizacion": "fp32",
+    "idiomas_objetivo": [
+      "en"
+    ]
+  },
+  "ruta_servidor_verificada": true,
+  "rss_servidor_kib": 28556,
+  "motivo_rss_ausente": null,
+  "tasa_aceptacion": 0.0,
+  "intentos": [
+    {
+      "parametros": {
+        "temperature": 0,
+        "top_p": 1,
+        "seed": 7,
+        "max_tokens": 4
+      },
+      "tokens_entrada": 63,
+      "tokens_salida": 4,
+      "segundos": 0.010068201001558919,
+      "tokens_s": 397.2904394122303,
+      "sha256": "7e604b46cd8e2ebfc35c2fa35e50c32331f391905726bf7eb147cf4c77fe9d34",
+      "aceptada": false,
+      "motivo": "formato_o_pii",
+      "terminacion": "length"
+    }
+  ]
+}

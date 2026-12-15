@@ -58,10 +58,32 @@ def cargar(ruta: Path) -> dict:
     return contenido
 
 
-def ultimo(directorio: Path) -> Path | None:
-    """El punto con más pasos cuya huella existe; los incompletos se ignoran."""
-    candidatos = sorted(
+def _completos(directorio: Path) -> list[Path]:
+    """Puntos con más pasos al final; los incompletos (sin huella) se ignoran."""
+    return sorted(
         (p for p in directorio.glob("punto-*.pt")
          if re.fullmatch(r"punto-\d{8}\.pt", p.name) and _ruta_huella(p).exists()),
         key=lambda p: p.name)
+
+
+def ultimo(directorio: Path) -> Path | None:
+    """El punto con más pasos cuya huella existe; los incompletos se ignoran."""
+    candidatos = _completos(directorio)
     return candidatos[-1] if candidatos else None
+
+
+def rotar(directorio: Path, conservar: int) -> list[Path]:
+    """Borra los puntos completos más antiguos y deja los `conservar` últimos; devuelve los borrados.
+
+    Existe porque cada punto del 125M ocupa en torno a 1,5 GB (pesos FP32 más dos momentos de AdamW,
+    estimación del presupuesto, no una medición) y en Drive se acumulan hasta llenar la cuota. Solo
+    toca archivos con el patrón exacto `punto-NNNNNNNN.pt` y su huella; nunca borra el más reciente.
+    """
+    if conservar < 1:
+        raise ValueError("Hay que conservar al menos el último punto")
+    borrados = _completos(directorio)[:-conservar]
+    for ruta in borrados:
+        # La huella se borra primero: un corte entre ambos deja un punto sin huella, que `cargar` rechaza.
+        _ruta_huella(ruta).unlink()
+        ruta.unlink()
+    return borrados

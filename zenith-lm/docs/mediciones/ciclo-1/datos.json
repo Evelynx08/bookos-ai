@@ -1,0 +1,81 @@
+{
+  "idioma": {
+    "matriz": {
+      "es": {
+        "es": 34,
+        "indeterminado": 63,
+        "en": 2
+      },
+      "ca": {
+        "indeterminado": 53,
+        "ca": 18,
+        "es": 27,
+        "en": 1
+      },
+      "en": {
+        "indeterminado": 40,
+        "en": 56,
+        "ca": 3
+      }
+    },
+    "aciertos": 108,
+    "total": 297,
+    "exactitud": 0.36363636363636365
+  },
+  "contaminacion": [
+    {
+      "tipo": "exacta",
+      "fuga": true,
+      "antes": true,
+      "despues": true
+    },
+    {
+      "tipo": "embebida",
+      "fuga": true,
+      "antes": true,
+      "despues": true
+    },
+    {
+      "tipo": "parafrasis_lexica",
+      "fuga": true,
+      "antes": false,
+      "despues": true
+    },
+    {
+      "tipo": "erratas",
+      "fuga": true,
+      "antes": false,
+      "despues": true
+    },
+    {
+      "tipo": "traduccion_sin_cognados",
+      "fuga": true,
+      "antes": false,
+      "despues": false
+    },
+    {
+      "tipo": "parafrasis_distante",
+      "fuga": true,
+      "antes": false,
+      "despues": false
+    },
+    {
+      "tipo": "limpia",
+      "fuga": false,
+      "antes": false,
+      "despues": false
+    },
+    {
+      "tipo": "limpia_dominio_cercano",
+      "fuga": false,
+      "antes": false,
+      "despues": false
+    },
+    {
+      "tipo": "limpia_en",
+      "fuga": false,
+      "antes": false,
+      "despues": false
+    }
+  ]
+}

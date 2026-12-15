@@ -1,0 +1,1653 @@
+{
+  "documentos_generados": 94,
+  "canal": {
+    "tokens": {
+      "originales": 13326,
+      "unicos": 13326,
+      "aceptados": 13326,
+      "consumidos": null
+    },
+    "por_corpus_e_idioma": [
+      {
+        "corpus": "instrucciones",
+        "idioma": "ca",
+        "documentos": 28,
+        "originales": 3683,
+        "unicos": 3683,
+        "aceptados": 3683
+      },
+      {
+        "corpus": "instrucciones",
+        "idioma": "en",
+        "documentos": 33,
+        "originales": 5020,
+        "unicos": 5020,
+        "aceptados": 5020
+      },
+      {
+        "corpus": "instrucciones",
+        "idioma": "es",
+        "documentos": 33,
+        "originales": 4623,
+        "unicos": 4623,
+        "aceptados": 4623
+      }
+    ],
+    "por_fuente": [
+      {
+        "fuente": "simulado-prueba",
+        "documentos": 94,
+        "originales": 13326,
+        "unicos": 13326,
+        "aceptados": 13326
+      }
+    ],
+    "por_particion": [
+      {
+        "corpus": "instrucciones",
+        "particion": "entrenamiento",
+        "documentos": 79,
+        "originales": 10481,
+        "unicos": 10481,
+        "aceptados": 10481
+      },
+      {
+        "corpus": "instrucciones",
+        "particion": "validacion",
+        "documentos": 15,
+        "originales": 2845,
+        "unicos": 2845,
+        "aceptados": 2845
+      }
+    ],
+    "por_estado_y_motivo": [
+      {
+        "estado": "aceptado",
+        "motivo": "",
+        "documentos": 94,
+        "originales": 13326,
+        "unicos": 13326,
+        "aceptados": 13326
+      }
+    ],
+    "fuentes": {
+      "simulado-prueba": {
+        "revision": "aebe466c489fc47c4e81d01f1f49ffcb8ca9e422",
+        "obligaciones": []
+      }
+    }
+  },
+  "corte": {
+    "paso": 30,
+    "tokens": 3207,
+    "saltados": 0,
+    "huella_pesos": "f6dbcdd2c672f368c415c6a330785d634efaa549514e9d7cd23ebd1d8a93a0a3"
+  },
+  "final": {
+    "paso": 60,
+    "tokens": 6552,
+    "saltados": 0,
+    "huella_pesos": "6df2e886c7d74d6272d55197ad7b2d4095bff43f497c48f17a43835db268221d"
+  },
+  "estado": {
+    "paso": 60,
+    "muestras": 480,
+    "tokens": 6552,
+    "saltados": 0,
+    "consecutivos": 0,
+    "consumidos_por_fuente": {
+      "simulado-prueba": 3480,
+      "natural": 3072
+    },
+    "consumidos_por_idioma": {
+      "en": 1329,
+      "es": 4388,
+      "ca": 835
+    }
+  },
+  "gguf_sha256": "3aa1b3c13aabdf6ffc32018fdca83dc9c08415920026ad2f91480e042f3014fc",
+  "perdida_inicial": 6.256289482116699,
+  "perdida_final": 3.466525077819824,
+  "evaluacion": {
+    "ca": {
+      "perdida": 4.181522037520077,
+      "tokens": 273,
+      "perplexity": 65.46541824677024
+    },
+    "en": {
+      "perdida": 4.14676390753852,
+      "tokens": 261,
+      "perplexity": 63.22905379972126
+    },
+    "es": {
+      "perdida": 4.157603921561406,
+      "tokens": 261,
+      "perplexity": 63.9181859827494
+    }
+  },
+  "sesion": {
+    "fecha": "2026-12-15T22:50:06.451799+01:00",
+    "ficha": {
+      "licencia_coleccion": "LicenseRef-BookOS",
+      "licencia_contenido": "LicenseRef-BookOS",
+      "evidencia": "LICENSE",
+      "fecha_evidencia": "2024-01-01",
+      "revision": "aebe466c489fc47c4e81d01f1f49ffcb8ca9e422",
+      "id": "simulado-prueba",
+      "tipo": "propia",
+      "backend": "simulado",
+      "estado": "aprobada",
+      "salidas_autorizadas": true
+    },
+    "ruta_servidor_verificada": null,
+    "rss_servidor_kib": null,
+    "motivo_rss_ausente": "PID o RSS no disponible",
+    "tasa_aceptacion": 1.0,
+    "intentos": [
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 0,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "536daad0858730db0b2221beb84416288d3cbff15275c5637c3408bf7314f54a",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 1,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "c8ce18e452a73b376f60d04e2407b1ba93e8b643de604172c21f2f3ca6f31cc0",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 2,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "be93e3f6938a7041f790c895c85afc86d2d14871ebc5853fd9cebcb496ea60ce",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 3,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "a1f901e48439ce62e10812e8b681fc3af639ed4aadef498e86496c0ac9333451",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 4,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "e760c0c20cbcb4c9a6d131fe0d3a267f6e5d37498ed66e1930c6049ca70082e3",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 5,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "19b25b8e72c99955005c4d2ec5c2188d5dec68894d44002329fc37481a328a72",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 9,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "e6ea4fcab3e619d0bdc96bb1d22905a428522c556b6f3f0462b23837582b7073",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 10,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "ad95c97fdaf3032c133e5de402b971ed946de6ffde06d96cd9839a91d90ff786",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 11,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "e1e24bf5b8066fee5c67a376f7ff6d502efa33a0ad5869b4d2fbcd1861a6f6f8",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 12,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "fb0356483a573e9914493083892ab1fa9a56d3dc24005ac3a0f6e08904bec4ad",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 13,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "9587d37cb646cba7e3c57882864375adf2829ce2700e9d05325d6f85df86793e",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 14,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "87b0e68f27047a43a4ad864c6e9297a817e102c6c3a589f7550e5c0852cb9907",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 15,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "33440694c4fadeb3a6cd3f31a63d3e63dd76493b5864ec742e21eaebad781abd",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 16,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "8e539e85a207c97e95d4d1766bd309893a9626084a59608d5897d6b478f4d366",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 17,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "d036b420d89f67c205511d609f9d5050bbc77bce1669599285f0df8dc4ecdf9b",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 18,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "4901cdddd06f77633e374589bdea43e3c3329b063bea1827bc07de98d8d230a0",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 19,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "5d4d9e629ea5becd97854586e5304efc750d0c270335df00556722091bff1025",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 20,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "5ff0f94908591cd508bb8d825a1bdcfd2b9e30a63933de68334891a79a1ee1d1",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 21,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "eb6904ad9899592c3f245a30f58683feb7eaa76d56136bc9ac0d104b4da94ddf",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 22,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "0434432aa24a688cb7b104986a69829194d36c32fe9c4f0a03d9ee63abfea633",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 23,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "2bf61212a8d955bfa3b8a12f2e117f3efc3b1731068553ecdd7cc9a0af00acf3",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 24,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "1b538dc41baf448869c6b0d239d9d3d1f6edbe467a3242e00e621765fe727fbe",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 25,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "9865406dae183c0083e8287aa0d8f324684ba3a97669e1bd8b4febd1dec7f980",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 26,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "1102c78d355f8830ea91982b80c2652c32620083d459e641c4f699863b7d70c3",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 27,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "bea4e78a7ca739db55c0660969a5763815ee28e53579266f0c26de4920e74201",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 28,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "a1ff218e30b45f4634ba1b9daed2aaac695ade0a385d2ba2326870358a8fdaa5",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 29,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "a5e8f4557dc8b6449577212a96240bc535e32e27ff05e306b31510a37775cf75",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 30,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "83a279c953bc76631deb3cc3c828a76fe51955bbdb243f831bb53488ab8ccd03",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 31,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "79acb85a35549802b5aa9422faa995c9ee1588339085b7f96434444b93414999",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 32,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "e6ff7db9f9716d39325b59d7b1793b99bde33be1f42ba6b2105b4bb700fa1b41",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 36,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "8d1b60e23d3043fbb07cbd97e108a64c3c7bbde1579e15dcfa16037f8a2dcaeb",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 38,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "fa31fec0b5fdb4654570f1fd2e4b0c669af7cb5b588df87a377d5fd5b2b73ed7",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 45,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "4e9960459c49b8efa10a064fb43adb80d143a1bb708533dd0586964aade2be10",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 47,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "2391d5bc92449a9fcdc88a2c07d58758c8f636794aa77f954eea8b03e4bb731a",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 48,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "cf1c95afa7f6cc2cdb9c5106087ede9dfb0a23e56629a46266d1717210e350e6",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 50,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "ca9c0471866264756de2c7018fa61ebcb4af6b11eaad1c53d438b10ca8908146",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 51,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "daf44f60a5bbc229c909cbb3b6b12ffd3d8e4e6ef6b09ee0db8364b9c4f11fa8",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 53,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "36d1d76cf760fc3f9a67c5c5bf0c6495906afea1d0f884c741e56aeced24cbf3",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 54,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "b6f87227df1faf5c31c9a89fe4cdacdddc53957b500c9b79b31a4b23729beb7f",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 55,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "db80018bd9374361e5faf4253fbbdddf740bcef4196054f7e331cf7de00ba919",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 56,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "022e564afb1d5cee13b3b61701451e845fde076230a8bfb318319d113a2ffd58",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 57,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "5805ad2b795d4f44af3fd901365b6514a9b5f0eb213dcf2d58169a8d36c6e22c",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 58,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "3ace6f24bac2b76414e8caeec4bdf6fa12deae7e0b421e2a822ddb39762a3e60",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 59,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "aeb132144970ffc8a6317336b5e931efd518d4f73f7b557d5e38f4228fe19b6e",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 60,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "c186e0f1223100f5db55d501248e8f637b90090a639e5df372ba9912ffc13187",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 61,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "834afb813507cea52181340f2f6147254a7638849ef8941833a51831ec9b389c",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 62,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "ae5189a3aac1e1678b8c5e57f10bf1ec19de449925ee6199bbf05221011506e5",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 63,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "128da7a09e84bd76c3db24fb29aabc8f94682cd473c55b98477ed03e58673660",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 64,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "4dd866a2bbda67a83666cec821e42ebf6acca26bda6eafc7cf9df41ec1cce58b",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 65,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "642af4513aff0f90a98bade80760bc5aa322edc1f7a81cc4cccce0a191e75f34",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 66,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "05e0781adcd5dda8777264942c18e5dcf331eeb5fc1c0c3d5d1a32132c97a90e",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 67,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "119eed873ff66b7bda0e6ac2dd68f5a3b002105dc7c5dbf42546f533a6ed8816",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 68,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "08651de8cd01f2fd0f0dee56d2270763e7d9533c1997874c0f4417751776262f",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 69,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "afa9dc6fd91f1837642dab1b06858101c60edc48333983d3effe9953b1c874c5",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 70,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "def65117aee35aaf5a76843255477160c4eaef37faa61e2b11ada796939d3d08",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 71,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "b3693d6796c777f90522600b1320f97590fd7eeed4b10ed4f01fe7734b889701",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 72,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "45b04146d6cf81ef4369498ad7e320b1caaf6dc15e5be5ea1eb86d56f35c5bc6",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 73,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "053ed742cb268f2b23be15332f5cbf8ebc9a2f8f7a0d290cf68f1f78e3a98f0f",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 74,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "3a62d568714f59245da6f2234f0365071a759edc5308b78a172650895b4faa75",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 75,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "81894e75c0b3fc891e4b51a881197fef5499214f32f37331447b83574c51796f",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 76,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "fc8866e07b9c5afa8134a73f38b55b68766d0b78c5eeefdb687c1a22e52c908d",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 77,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "c6b1ae1a956a4e2b73d11a976784dfb2a1c3affb1e2774a23620b289a3ff625d",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 78,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "814bb415c6053f1689f509c40515c0292b2998b375daa622919d70f66081f2cb",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 79,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "04d49e6af75f02f829e088ed343504af090247b5ab87937a0df9562b228f4180",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 80,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "856ea0159ec4d33131c63dd622d4b2e2c5d4c9fdda836409e4c8abe9e8d76338",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 81,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "2021a63925181211b5523c81eef86ee6d8c7b08f51a580df230853bf13218b59",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 82,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "7ec39b0ad2c05933a4cbfc755bbf24d213bf9ef0adbbfcc9e81dbfe934492f07",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 83,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "9dba37b02cbb09ecd187c5520f8b16b7e8d0483e74065f30013fc4c6674a7e0d",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 84,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "3e882df5a97bf35ede0537cd449a2494f647664ce9971d6f42ca7c0705127f7f",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 85,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "7ff93869e365cc5b6e443cf18248a6f01a9794cc4a2e66043aa17973268fc7d3",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 86,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "9bb424cb5aa97776712ca460c2261faae0d898eb1fc0acf3f8ffd1b421376527",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 87,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "a6e6f7a0f94b43439a9d66eb6ca0ef2f38d2e006470b492698d57804c8564156",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 88,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "e78c7b27f0f3e29882d6d79bf32cb81c1ffbec104fbeb27efce10c7953c5e68b",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 89,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "a6a23618f5b1185bc99684e74c28a848e8829d7d0e4324896f51709a6d1e3d2e",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 90,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "d2c60be8012ddcea9d7128b71a286de170243f5649fe888e4eb19b4fe3059b70",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 92,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "1b4e1df9bc1a709a1f2f0f8746b6647a85135d0421dca45574f963d72c260317",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 93,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "ccb22cef550b04cf1d6129ca48f86ce5904451da4e7b94f3eda91839f7019d7d",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 94,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "a07e46a33c96e360e1ad9949815ba1193fe5009fc624f544f3fc4f14d050d182",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 95,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "877bdd3e1f69cee538ba6d784537e2f4893c836291ab33c545818af0c29addf8",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 96,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "2bbb832d9df0315d6cbe21d8576896006acc027e08c5bbc5e096cf98f6882357",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 97,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "93b6502e3cac7a825fd657a29c07fd2ef007765bf6400ce2838ec669f8289f22",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 98,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "e85708e608b3d0f592b9e04fd22b287053d1abd10e5c8acecfec9ea77bbc3229",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 99,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "5abf448f356c2d4187baa77af9168221b1f046a0eca2c1a6a1a84567ee692c19",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 100,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "87a16dcda8f5b75406f8c2abb6dfc8df186abe743188d7fd7d2f3d2e3497d364",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 101,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "299e52065d43ad620fd0ea377c8463fd7ec3c37b7a2a8749bf31f5b606619525",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 102,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "0f4cab0013276eeefde2f0790ac1419043a83d792df1321aea972754f7a08769",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 103,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "94c8c41d6a7d77e0be250595ed4d4d7aefb62a3f4f0888ec5319cf63e205faaf",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 104,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "a9e42a6f31a977097d586bd3b4c5dc467f1355afa5d7814143b5dd87e2822cc3",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 105,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "694ed7df1612f3bc0c64490286aaed30f727cc66779a72abb927fb32a25d8f6b",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 106,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "56fd4c6bf0134e2b2e6fa72b2ad9297887075c39a0c82a955d30e9428c81c358",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 107,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "23deff4f786bec77c05e0959c8088c05c09091db51034bdda65e88680116e12f",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 108,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "d4379bf5d932d4d3b1113c47d731709f866acd30b9c56984ab4acab6a49f885f",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 109,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "04bae81327f7124e461ef9c382b578cb55ed6e9b077b523170419cdb28950b3e",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      },
+      {
+        "parametros": {
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "seed": 110,
+          "max_tokens": 160
+        },
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "segundos": 0.0,
+        "tokens_s": null,
+        "sha256": "f96736ef1aba5b4ae2d9c1601d7518c832c483cfc64c2ce5e11326ef1e24ea04",
+        "aceptada": true,
+        "motivo": null,
+        "terminacion": "stop"
+      }
+    ]
+  }
+}

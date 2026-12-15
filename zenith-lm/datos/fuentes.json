@@ -131,5 +131,129 @@
     "licencia_contenido": "CC-BY-SA-4.0",
     "evidencia": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use",
     "fecha_evidencia": "2026-12-14"
+  },
+  {
+    "id": "tldr-pages",
+    "tipo": "coleccion",
+    "idiomas": [
+      "en",
+      "es",
+      "ca"
+    ],
+    "licencia_coleccion": "CC-BY-4.0",
+    "licencia_contenido": "CC-BY-4.0",
+    "evidencia": "https://github.com/tldr-pages/tldr/blob/main/LICENSE.md",
+    "fecha_evidencia": "2026-12-15",
+    "verificacion_pendiente": true,
+    "detalle_evidencia": "Candidato para prosa técnica. Delimitar las páginas, apartar ejemplos de código y fijar revisión y atribución."
+  },
+  {
+    "id": "rust-book-en",
+    "tipo": "coleccion",
+    "idiomas": [
+      "en"
+    ],
+    "licencia_coleccion": "MIT",
+    "licencia_contenido": "MIT",
+    "evidencia": "https://github.com/rust-lang/book/blob/main/LICENSE-MIT",
+    "fecha_evidencia": "2026-12-15",
+    "verificacion_pendiente": true,
+    "detalle_evidencia": "Candidato para prosa inglesa. Revisar la opción MIT/Apache y fijar revisión, alcance y avisos."
+  },
+  {
+    "id": "carpentries-otras-lecciones",
+    "tipo": "coleccion",
+    "idiomas": [
+      "en"
+    ],
+    "licencia_coleccion": "CC-BY-4.0",
+    "licencia_contenido": "CC-BY-4.0",
+    "evidencia": "https://carpentries.org/lessons/",
+    "fecha_evidencia": "2026-12-15",
+    "verificacion_pendiente": true,
+    "detalle_evidencia": "Fijar repositorio y licencia por lección. Alcance limitado a prosa y con atribución por lección."
+  },
+  {
+    "id": "kubernetes-docs",
+    "tipo": "coleccion",
+    "idiomas": [
+      "en",
+      "es"
+    ],
+    "licencia_coleccion": "Apache-2.0",
+    "licencia_contenido": null,
+    "evidencia": "https://github.com/kubernetes/website/blob/main/LICENSE",
+    "fecha_evidencia": "2026-12-15",
+    "verificacion_pendiente": true,
+    "detalle_evidencia": "La licencia del repositorio no acredita todo el contenido localizado. Delimitar los archivos de prosa, avisos y créditos por página."
+  },
+  {
+    "id": "common-pile-cc0-by",
+    "tipo": "coleccion",
+    "idiomas": [
+      "en"
+    ],
+    "licencia_coleccion": null,
+    "licencia_contenido": null,
+    "evidencia": "https://huggingface.co/datasets/common-pile/raw_v0.1_parquet",
+    "fecha_evidencia": "2026-12-15",
+    "verificacion_pendiente": true,
+    "detalle_evidencia": "Seleccionar solo documentos que acrediten CC0-1.0 o CC-BY-4.0 y fijar revisión y huellas por lote."
+  },
+  {
+    "id": "archwiki",
+    "tipo": "coleccion",
+    "idiomas": [
+      "en",
+      "es"
+    ],
+    "licencia_coleccion": "GFDL-1.3-or-later",
+    "licencia_contenido": "GFDL-1.3-or-later",
+    "evidencia": "https://wiki.archlinux.org/title/ArchWiki:Copyrights",
+    "fecha_evidencia": "2026-12-15",
+    "verificacion_pendiente": false,
+    "detalle_evidencia": "Licencia copyleft fuera de la política."
+  },
+  {
+    "id": "mdn-prosa",
+    "tipo": "coleccion",
+    "idiomas": [
+      "en",
+      "es"
+    ],
+    "licencia_coleccion": "CC-BY-SA-4.0",
+    "licencia_contenido": "CC-BY-SA-4.0",
+    "evidencia": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license",
+    "fecha_evidencia": "2026-12-15",
+    "verificacion_pendiente": false,
+    "detalle_evidencia": "Prosa bajo licencia ShareAlike. El código tiene otro alcance."
+  },
+  {
+    "id": "fedora-docs",
+    "tipo": "coleccion",
+    "idiomas": [
+      "en",
+      "es"
+    ],
+    "licencia_coleccion": "CC-BY-SA-4.0",
+    "licencia_contenido": "CC-BY-SA-4.0",
+    "evidencia": "https://gitlab.com/fedora/websites-apps/documentation/-/blob/main/LICENSE",
+    "fecha_evidencia": "2026-12-15",
+    "verificacion_pendiente": false,
+    "detalle_evidencia": "Prosa bajo licencia ShareAlike."
+  },
+  {
+    "id": "pro-git",
+    "tipo": "coleccion",
+    "idiomas": [
+      "en",
+      "es"
+    ],
+    "licencia_coleccion": "CC-BY-NC-SA-3.0",
+    "licencia_contenido": "CC-BY-NC-SA-3.0",
+    "evidencia": "https://git-scm.com/book/en/v2",
+    "fecha_evidencia": "2026-12-15",
+    "verificacion_pendiente": false,
+    "detalle_evidencia": "La licencia de la prosa restringe el uso comercial."
   }
 ]

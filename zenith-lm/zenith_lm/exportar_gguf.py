@@ -8,6 +8,8 @@ from tempfile import NamedTemporaryFile
 
 import numpy as np
 
+from zenith_data.conversaciones import PLANTILLA_CHAT
+
 from .configuracion import ConfigZenith
 from .tokenizador import ESPECIALES, cargar
 
@@ -70,6 +72,7 @@ def exportar(ruta: Path, cfg: ConfigZenith, pesos: dict[str, np.ndarray], ruta_t
         "tokenizer.ggml.add_bos_token": (BOOL, False),
         "tokenizer.ggml.add_eos_token": (BOOL, False),
         "tokenizer.ggml.normalizer.nfc": (BOOL, False),
+        "tokenizer.chat_template": (CADENA, PLANTILLA_CHAT),
     }
     formas = cfg.formas()
     if pesos.keys() != formas.keys():

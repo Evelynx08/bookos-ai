@@ -1,0 +1,2122 @@
+{
+  "entorno": {
+    "onnxruntime": "1.31.1",
+    "tokenizers": "0.23.3",
+    "proveedores_ort": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "recurso_e5": {
+      "modelo": "intfloat/multilingual-e5-small",
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "licencia": "MIT",
+      "directorio": "/home/eve/Descargas/BookOS/bookos-ai/zenith-lm/.recursos/e5-small",
+      "archivos": {
+        "model_qint8_avx512_vnni.onnx": {
+          "ruta": "/home/eve/Descargas/BookOS/bookos-ai/zenith-lm/.recursos/e5-small/model_qint8_avx512_vnni.onnx",
+          "bytes": 118346824,
+          "sha256": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88"
+        },
+        "tokenizer.json": {
+          "ruta": "/home/eve/Descargas/BookOS/bookos-ai/zenith-lm/.recursos/e5-small/tokenizer.json",
+          "bytes": 17082730,
+          "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+        }
+      }
+    },
+    "conjuntos_sha256": {
+      "conjuntos_idioma.json": "c7603627cf71551e0e657523e0ecbfe2593ced267011313ba0ee7b589d62cb31",
+      "conjuntos_contaminacion.json": "15f263871bd1b464ce8ac6e6f8c191d142c4516af762274874207dc75a95a5a2"
+    }
+  },
+  "independencia": {
+    "familias_idioma_ajuste": 23,
+    "familias_idioma_evaluacion": 26,
+    "familias_contaminacion_ajuste": 12,
+    "familias_contaminacion_evaluacion": 15,
+    "solapamiento_familias": 0,
+    "solapamiento_textos_referencia": 0
+  },
+  "idioma": {
+    "ajuste": {
+      "total": 126,
+      "aciertos": 125,
+      "exactitud": 0.9921,
+      "exactitud_fraccion": "125/126",
+      "matriz_confusion": {
+        "es": {
+          "es": 27,
+          "ca": 0,
+          "en": 0,
+          "multilingue": 0,
+          "ambiguo": 1,
+          "no_identificable": 0
+        },
+        "ca": {
+          "es": 0,
+          "ca": 28,
+          "en": 0,
+          "multilingue": 0,
+          "ambiguo": 0,
+          "no_identificable": 0
+        },
+        "en": {
+          "es": 0,
+          "ca": 0,
+          "en": 28,
+          "multilingue": 0,
+          "ambiguo": 0,
+          "no_identificable": 0
+        },
+        "multilingue": {
+          "es": 0,
+          "ca": 0,
+          "en": 0,
+          "multilingue": 15,
+          "ambiguo": 0,
+          "no_identificable": 0
+        },
+        "ambiguo": {
+          "es": 0,
+          "ca": 0,
+          "en": 0,
+          "multilingue": 0,
+          "ambiguo": 12,
+          "no_identificable": 0
+        },
+        "no_identificable": {
+          "es": 0,
+          "ca": 0,
+          "en": 0,
+          "multilingue": 0,
+          "ambiguo": 0,
+          "no_identificable": 15
+        }
+      },
+      "por_clase": {
+        "es": {
+          "total_real": 28,
+          "predichos": 27,
+          "tp": 27,
+          "fp": 0,
+          "fn": 1,
+          "tn": 98,
+          "precision": 1.0,
+          "precision_fraccion": "27/27",
+          "cobertura": 0.9643,
+          "cobertura_fraccion": "27/28",
+          "tasa_fp": 0.0,
+          "tasa_fp_fraccion": "0/98",
+          "tasa_fn": 0.0357,
+          "tasa_fn_fraccion": "1/28"
+        },
+        "ca": {
+          "total_real": 28,
+          "predichos": 28,
+          "tp": 28,
+          "fp": 0,
+          "fn": 0,
+          "tn": 98,
+          "precision": 1.0,
+          "precision_fraccion": "28/28",
+          "cobertura": 1.0,
+          "cobertura_fraccion": "28/28",
+          "tasa_fp": 0.0,
+          "tasa_fp_fraccion": "0/98",
+          "tasa_fn": 0.0,
+          "tasa_fn_fraccion": "0/28"
+        },
+        "en": {
+          "total_real": 28,
+          "predichos": 28,
+          "tp": 28,
+          "fp": 0,
+          "fn": 0,
+          "tn": 98,
+          "precision": 1.0,
+          "precision_fraccion": "28/28",
+          "cobertura": 1.0,
+          "cobertura_fraccion": "28/28",
+          "tasa_fp": 0.0,
+          "tasa_fp_fraccion": "0/98",
+          "tasa_fn": 0.0,
+          "tasa_fn_fraccion": "0/28"
+        },
+        "multilingue": {
+          "total_real": 15,
+          "predichos": 15,
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "tn": 111,
+          "precision": 1.0,
+          "precision_fraccion": "15/15",
+          "cobertura": 1.0,
+          "cobertura_fraccion": "15/15",
+          "tasa_fp": 0.0,
+          "tasa_fp_fraccion": "0/111",
+          "tasa_fn": 0.0,
+          "tasa_fn_fraccion": "0/15"
+        },
+        "ambiguo": {
+          "total_real": 12,
+          "predichos": 13,
+          "tp": 12,
+          "fp": 1,
+          "fn": 0,
+          "tn": 113,
+          "precision": 0.9231,
+          "precision_fraccion": "12/13",
+          "cobertura": 1.0,
+          "cobertura_fraccion": "12/12",
+          "tasa_fp": 0.0088,
+          "tasa_fp_fraccion": "1/114",
+          "tasa_fn": 0.0,
+          "tasa_fn_fraccion": "0/12"
+        },
+        "no_identificable": {
+          "total_real": 15,
+          "predichos": 15,
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "tn": 111,
+          "precision": 1.0,
+          "precision_fraccion": "15/15",
+          "cobertura": 1.0,
+          "cobertura_fraccion": "15/15",
+          "tasa_fp": 0.0,
+          "tasa_fp_fraccion": "0/111",
+          "tasa_fn": 0.0,
+          "tasa_fn_fraccion": "0/15"
+        }
+      },
+      "latencia_total_ms": 14.4,
+      "ms_por_texto": 0.1143,
+      "errores": [
+        {
+          "id": "aj-es-14",
+          "real": "es",
+          "pred": "ambiguo",
+          "texto": "Planchamos la tela de lino húmeda sobre la mesa del taller.",
+          "motivo": "vocabulario_compartido"
+        }
+      ]
+    },
+    "evaluacion": {
+      "total": 159,
+      "aciertos": 139,
+      "exactitud": 0.8742,
+      "exactitud_fraccion": "139/159",
+      "matriz_confusion": {
+        "es": {
+          "es": 31,
+          "ca": 0,
+          "en": 0,
+          "multilingue": 0,
+          "ambiguo": 3,
+          "no_identificable": 2
+        },
+        "ca": {
+          "es": 0,
+          "ca": 26,
+          "en": 0,
+          "multilingue": 0,
+          "ambiguo": 8,
+          "no_identificable": 2
+        },
+        "en": {
+          "es": 0,
+          "ca": 0,
+          "en": 36,
+          "multilingue": 0,
+          "ambiguo": 0,
+          "no_identificable": 0
+        },
+        "multilingue": {
+          "es": 0,
+          "ca": 1,
+          "en": 2,
+          "multilingue": 13,
+          "ambiguo": 1,
+          "no_identificable": 1
+        },
+        "ambiguo": {
+          "es": 0,
+          "ca": 0,
+          "en": 0,
+          "multilingue": 0,
+          "ambiguo": 15,
+          "no_identificable": 0
+        },
+        "no_identificable": {
+          "es": 0,
+          "ca": 0,
+          "en": 0,
+          "multilingue": 0,
+          "ambiguo": 0,
+          "no_identificable": 18
+        }
+      },
+      "por_clase": {
+        "es": {
+          "total_real": 36,
+          "predichos": 31,
+          "tp": 31,
+          "fp": 0,
+          "fn": 5,
+          "tn": 123,
+          "precision": 1.0,
+          "precision_fraccion": "31/31",
+          "cobertura": 0.8611,
+          "cobertura_fraccion": "31/36",
+          "tasa_fp": 0.0,
+          "tasa_fp_fraccion": "0/123",
+          "tasa_fn": 0.1389,
+          "tasa_fn_fraccion": "5/36"
+        },
+        "ca": {
+          "total_real": 36,
+          "predichos": 27,
+          "tp": 26,
+          "fp": 1,
+          "fn": 10,
+          "tn": 122,
+          "precision": 0.963,
+          "precision_fraccion": "26/27",
+          "cobertura": 0.7222,
+          "cobertura_fraccion": "26/36",
+          "tasa_fp": 0.0081,
+          "tasa_fp_fraccion": "1/123",
+          "tasa_fn": 0.2778,
+          "tasa_fn_fraccion": "10/36"
+        },
+        "en": {
+          "total_real": 36,
+          "predichos": 38,
+          "tp": 36,
+          "fp": 2,
+          "fn": 0,
+          "tn": 121,
+          "precision": 0.9474,
+          "precision_fraccion": "36/38",
+          "cobertura": 1.0,
+          "cobertura_fraccion": "36/36",
+          "tasa_fp": 0.0163,
+          "tasa_fp_fraccion": "2/123",
+          "tasa_fn": 0.0,
+          "tasa_fn_fraccion": "0/36"
+        },
+        "multilingue": {
+          "total_real": 18,
+          "predichos": 13,
+          "tp": 13,
+          "fp": 0,
+          "fn": 5,
+          "tn": 141,
+          "precision": 1.0,
+          "precision_fraccion": "13/13",
+          "cobertura": 0.7222,
+          "cobertura_fraccion": "13/18",
+          "tasa_fp": 0.0,
+          "tasa_fp_fraccion": "0/141",
+          "tasa_fn": 0.2778,
+          "tasa_fn_fraccion": "5/18"
+        },
+        "ambiguo": {
+          "total_real": 15,
+          "predichos": 27,
+          "tp": 15,
+          "fp": 12,
+          "fn": 0,
+          "tn": 132,
+          "precision": 0.5556,
+          "precision_fraccion": "15/27",
+          "cobertura": 1.0,
+          "cobertura_fraccion": "15/15",
+          "tasa_fp": 0.0833,
+          "tasa_fp_fraccion": "12/144",
+          "tasa_fn": 0.0,
+          "tasa_fn_fraccion": "0/15"
+        },
+        "no_identificable": {
+          "total_real": 18,
+          "predichos": 23,
+          "tp": 18,
+          "fp": 5,
+          "fn": 0,
+          "tn": 136,
+          "precision": 0.7826,
+          "precision_fraccion": "18/23",
+          "cobertura": 1.0,
+          "cobertura_fraccion": "18/18",
+          "tasa_fp": 0.0355,
+          "tasa_fp_fraccion": "5/141",
+          "tasa_fn": 0.0,
+          "tasa_fn_fraccion": "0/18"
+        }
+      },
+      "latencia_total_ms": 17.84,
+      "ms_por_texto": 0.1122,
+      "errores": [
+        {
+          "id": "ev-es-04",
+          "real": "es",
+          "pred": "no_identificable",
+          "subtipo": "corta",
+          "motivo": "sin_evidencia"
+        },
+        {
+          "id": "ev-es-10",
+          "real": "es",
+          "pred": "ambiguo",
+          "subtipo": "media",
+          "motivo": "vocabulario_compartido"
+        },
+        {
+          "id": "ev-es-19",
+          "real": "es",
+          "pred": "ambiguo",
+          "subtipo": "media",
+          "motivo": "vocabulario_compartido"
+        },
+        {
+          "id": "ev-es-21",
+          "real": "es",
+          "pred": "ambiguo",
+          "subtipo": "media",
+          "motivo": "vocabulario_compartido"
+        },
+        {
+          "id": "ev-es-25",
+          "real": "es",
+          "pred": "no_identificable",
+          "subtipo": "media",
+          "motivo": "sin_evidencia"
+        },
+        {
+          "id": "ev-ca-04",
+          "real": "ca",
+          "pred": "no_identificable",
+          "subtipo": "corta",
+          "motivo": "sin_evidencia"
+        },
+        {
+          "id": "ev-ca-05",
+          "real": "ca",
+          "pred": "ambiguo",
+          "subtipo": "media",
+          "motivo": "vocabulario_compartido"
+        },
+        {
+          "id": "ev-ca-07",
+          "real": "ca",
+          "pred": "ambiguo",
+          "subtipo": "media",
+          "motivo": "vocabulario_compartido"
+        },
+        {
+          "id": "ev-ca-08",
+          "real": "ca",
+          "pred": "ambiguo",
+          "subtipo": "media",
+          "motivo": "vocabulario_compartido"
+        },
+        {
+          "id": "ev-ca-10",
+          "real": "ca",
+          "pred": "ambiguo",
+          "subtipo": "media",
+          "motivo": "vocabulario_compartido"
+        },
+        {
+          "id": "ev-ca-11",
+          "real": "ca",
+          "pred": "ambiguo",
+          "subtipo": "media",
+          "motivo": "vocabulario_compartido"
+        },
+        {
+          "id": "ev-ca-19",
+          "real": "ca",
+          "pred": "ambiguo",
+          "subtipo": "media",
+          "motivo": "vocabulario_compartido"
+        },
+        {
+          "id": "ev-ca-23",
+          "real": "ca",
+          "pred": "no_identificable",
+          "subtipo": "media",
+          "motivo": "sin_evidencia"
+        },
+        {
+          "id": "ev-ca-25",
+          "real": "ca",
+          "pred": "ambiguo",
+          "subtipo": "media",
+          "motivo": "vocabulario_compartido"
+        },
+        {
+          "id": "ev-ca-33",
+          "real": "ca",
+          "pred": "ambiguo",
+          "subtipo": "prestamos",
+          "motivo": "vocabulario_compartido"
+        },
+        {
+          "id": "ev-mu-01",
+          "real": "multilingue",
+          "pred": "en",
+          "subtipo": "segmentos_es_en",
+          "motivo": ""
+        },
+        {
+          "id": "ev-mu-03",
+          "real": "multilingue",
+          "pred": "ca",
+          "subtipo": "segmentos_es_ca",
+          "motivo": ""
+        },
+        {
+          "id": "ev-mu-08",
+          "real": "multilingue",
+          "pred": "no_identificable",
+          "subtipo": "segmentos_punto_coma",
+          "motivo": "sin_evidencia"
+        },
+        {
+          "id": "ev-mu-09",
+          "real": "multilingue",
+          "pred": "ambiguo",
+          "subtipo": "segmentos_es_ca2",
+          "motivo": "vocabulario_compartido"
+        },
+        {
+          "id": "ev-mu-17",
+          "real": "multilingue",
+          "pred": "en",
+          "subtipo": "intra_ca_en2",
+          "motivo": ""
+        }
+      ]
+    },
+    "historico_297": {
+      "ciclo_1_aciertos": 108,
+      "ciclo_1_total": 297,
+      "ciclo_1_exactitud": 0.3636,
+      "aciertos": 258,
+      "total": 297,
+      "exactitud": 0.8687,
+      "exactitud_fraccion": "258/297",
+      "matriz_confusion": {
+        "es": {
+          "es": 79,
+          "ca": 0,
+          "en": 0,
+          "multilingue": 0,
+          "ambiguo": 18,
+          "no_identificable": 2
+        },
+        "ca": {
+          "es": 0,
+          "ca": 80,
+          "en": 0,
+          "multilingue": 0,
+          "ambiguo": 15,
+          "no_identificable": 4
+        },
+        "en": {
+          "es": 0,
+          "ca": 0,
+          "en": 99,
+          "multilingue": 0,
+          "ambiguo": 0,
+          "no_identificable": 0
+        }
+      },
+      "por_idioma": {
+        "es": {
+          "total_real": 99,
+          "predichos": 79,
+          "tp": 79,
+          "fp": 0,
+          "fn": 20,
+          "tn": 198,
+          "precision": 1.0,
+          "precision_fraccion": "79/79",
+          "cobertura": 0.798,
+          "cobertura_fraccion": "79/99",
+          "tasa_fp": 0.0,
+          "tasa_fp_fraccion": "0/198",
+          "tasa_fn": 0.202,
+          "tasa_fn_fraccion": "20/99",
+          "no_monolingues_compat": 20
+        },
+        "ca": {
+          "total_real": 99,
+          "predichos": 80,
+          "tp": 80,
+          "fp": 0,
+          "fn": 19,
+          "tn": 198,
+          "precision": 1.0,
+          "precision_fraccion": "80/80",
+          "cobertura": 0.8081,
+          "cobertura_fraccion": "80/99",
+          "tasa_fp": 0.0,
+          "tasa_fp_fraccion": "0/198",
+          "tasa_fn": 0.1919,
+          "tasa_fn_fraccion": "19/99",
+          "no_monolingues_compat": 19
+        },
+        "en": {
+          "total_real": 99,
+          "predichos": 99,
+          "tp": 99,
+          "fp": 0,
+          "fn": 0,
+          "tn": 198,
+          "precision": 1.0,
+          "precision_fraccion": "99/99",
+          "cobertura": 1.0,
+          "cobertura_fraccion": "99/99",
+          "tasa_fp": 0.0,
+          "tasa_fp_fraccion": "0/198",
+          "tasa_fn": 0.0,
+          "tasa_fn_fraccion": "0/99",
+          "no_monolingues_compat": 0
+        }
+      }
+    }
+  },
+  "contaminacion": {
+    "umbral_semantico_fijado": 0.45,
+    "ajuste": {
+      "barrido_umbral": [
+        {
+          "umbral": 0.36,
+          "tp": 36,
+          "fp": 11,
+          "fn": 0,
+          "tn": 25,
+          "precision": 0.766,
+          "cobertura": 1.0,
+          "f1": 0.8675,
+          "f05": 0.8036
+        },
+        {
+          "umbral": 0.38,
+          "tp": 36,
+          "fp": 10,
+          "fn": 0,
+          "tn": 26,
+          "precision": 0.7826,
+          "cobertura": 1.0,
+          "f1": 0.878,
+          "f05": 0.8182
+        },
+        {
+          "umbral": 0.4,
+          "tp": 35,
+          "fp": 8,
+          "fn": 1,
+          "tn": 28,
+          "precision": 0.814,
+          "cobertura": 0.9722,
+          "f1": 0.8861,
+          "f05": 0.8413
+        },
+        {
+          "umbral": 0.41,
+          "tp": 35,
+          "fp": 8,
+          "fn": 1,
+          "tn": 28,
+          "precision": 0.814,
+          "cobertura": 0.9722,
+          "f1": 0.8861,
+          "f05": 0.8413
+        },
+        {
+          "umbral": 0.42,
+          "tp": 35,
+          "fp": 8,
+          "fn": 1,
+          "tn": 28,
+          "precision": 0.814,
+          "cobertura": 0.9722,
+          "f1": 0.8861,
+          "f05": 0.8413
+        },
+        {
+          "umbral": 0.43,
+          "tp": 35,
+          "fp": 7,
+          "fn": 1,
+          "tn": 29,
+          "precision": 0.8333,
+          "cobertura": 0.9722,
+          "f1": 0.8974,
+          "f05": 0.8578
+        },
+        {
+          "umbral": 0.44,
+          "tp": 35,
+          "fp": 7,
+          "fn": 1,
+          "tn": 29,
+          "precision": 0.8333,
+          "cobertura": 0.9722,
+          "f1": 0.8974,
+          "f05": 0.8578
+        },
+        {
+          "umbral": 0.45,
+          "tp": 34,
+          "fp": 4,
+          "fn": 2,
+          "tn": 32,
+          "precision": 0.8947,
+          "cobertura": 0.9444,
+          "f1": 0.9189,
+          "f05": 0.9043
+        },
+        {
+          "umbral": 0.46,
+          "tp": 33,
+          "fp": 4,
+          "fn": 3,
+          "tn": 32,
+          "precision": 0.8919,
+          "cobertura": 0.9167,
+          "f1": 0.9041,
+          "f05": 0.8967
+        },
+        {
+          "umbral": 0.47,
+          "tp": 33,
+          "fp": 4,
+          "fn": 3,
+          "tn": 32,
+          "precision": 0.8919,
+          "cobertura": 0.9167,
+          "f1": 0.9041,
+          "f05": 0.8967
+        },
+        {
+          "umbral": 0.48,
+          "tp": 33,
+          "fp": 4,
+          "fn": 3,
+          "tn": 32,
+          "precision": 0.8919,
+          "cobertura": 0.9167,
+          "f1": 0.9041,
+          "f05": 0.8967
+        },
+        {
+          "umbral": 0.49,
+          "tp": 32,
+          "fp": 4,
+          "fn": 4,
+          "tn": 32,
+          "precision": 0.8889,
+          "cobertura": 0.8889,
+          "f1": 0.8889,
+          "f05": 0.8889
+        },
+        {
+          "umbral": 0.5,
+          "tp": 29,
+          "fp": 4,
+          "fn": 7,
+          "tn": 32,
+          "precision": 0.8788,
+          "cobertura": 0.8056,
+          "f1": 0.8406,
+          "f05": 0.8631
+        },
+        {
+          "umbral": 0.51,
+          "tp": 26,
+          "fp": 4,
+          "fn": 10,
+          "tn": 32,
+          "precision": 0.8667,
+          "cobertura": 0.7222,
+          "f1": 0.7879,
+          "f05": 0.8333
+        },
+        {
+          "umbral": 0.52,
+          "tp": 25,
+          "fp": 4,
+          "fn": 11,
+          "tn": 32,
+          "precision": 0.8621,
+          "cobertura": 0.6944,
+          "f1": 0.7692,
+          "f05": 0.8224
+        },
+        {
+          "umbral": 0.53,
+          "tp": 23,
+          "fp": 4,
+          "fn": 13,
+          "tn": 32,
+          "precision": 0.8519,
+          "cobertura": 0.6389,
+          "f1": 0.7302,
+          "f05": 0.7986
+        },
+        {
+          "umbral": 0.54,
+          "tp": 23,
+          "fp": 4,
+          "fn": 13,
+          "tn": 32,
+          "precision": 0.8519,
+          "cobertura": 0.6389,
+          "f1": 0.7302,
+          "f05": 0.7986
+        },
+        {
+          "umbral": 0.55,
+          "tp": 22,
+          "fp": 3,
+          "fn": 14,
+          "tn": 33,
+          "precision": 0.88,
+          "cobertura": 0.6111,
+          "f1": 0.7213,
+          "f05": 0.8088
+        },
+        {
+          "umbral": 0.56,
+          "tp": 20,
+          "fp": 2,
+          "fn": 16,
+          "tn": 34,
+          "precision": 0.9091,
+          "cobertura": 0.5556,
+          "f1": 0.6897,
+          "f05": 0.8065
+        },
+        {
+          "umbral": 0.58,
+          "tp": 18,
+          "fp": 1,
+          "fn": 18,
+          "tn": 35,
+          "precision": 0.9474,
+          "cobertura": 0.5,
+          "f1": 0.6545,
+          "f05": 0.8036
+        },
+        {
+          "umbral": 0.6,
+          "tp": 17,
+          "fp": 1,
+          "fn": 19,
+          "tn": 35,
+          "precision": 0.9444,
+          "cobertura": 0.4722,
+          "f1": 0.6296,
+          "f05": 0.787
+        },
+        {
+          "umbral": 0.62,
+          "tp": 17,
+          "fp": 0,
+          "fn": 19,
+          "tn": 36,
+          "precision": 1.0,
+          "cobertura": 0.4722,
+          "f1": 0.6415,
+          "f05": 0.8173
+        },
+        {
+          "umbral": 0.64,
+          "tp": 17,
+          "fp": 0,
+          "fn": 19,
+          "tn": 36,
+          "precision": 1.0,
+          "cobertura": 0.4722,
+          "f1": 0.6415,
+          "f05": 0.8173
+        },
+        {
+          "umbral": 0.66,
+          "tp": 15,
+          "fp": 0,
+          "fn": 21,
+          "tn": 36,
+          "precision": 1.0,
+          "cobertura": 0.4167,
+          "f1": 0.5882,
+          "f05": 0.7812
+        },
+        {
+          "umbral": 0.68,
+          "tp": 14,
+          "fp": 0,
+          "fn": 22,
+          "tn": 36,
+          "precision": 1.0,
+          "cobertura": 0.3889,
+          "f1": 0.56,
+          "f05": 0.7609
+        },
+        {
+          "umbral": 0.7,
+          "tp": 12,
+          "fp": 0,
+          "fn": 24,
+          "tn": 36,
+          "precision": 1.0,
+          "cobertura": 0.3333,
+          "f1": 0.5,
+          "f05": 0.7143
+        },
+        {
+          "umbral": 0.72,
+          "tp": 10,
+          "fp": 0,
+          "fn": 26,
+          "tn": 36,
+          "precision": 1.0,
+          "cobertura": 0.2778,
+          "f1": 0.4348,
+          "f05": 0.6579
+        }
+      ],
+      "solo_lexico": {
+        "global": {
+          "total": 72,
+          "fugas_reales": 36,
+          "limpios_reales": 36,
+          "tp": 3,
+          "fp": 0,
+          "fn": 33,
+          "tn": 36,
+          "matriz_confusion": {
+            "fuga_real": {
+              "pred_contaminado": 3,
+              "pred_limpio": 33
+            },
+            "limpio_real": {
+              "pred_contaminado": 0,
+              "pred_limpio": 36
+            }
+          },
+          "precision": 1.0,
+          "precision_fraccion": "3/3",
+          "cobertura": 0.0833,
+          "cobertura_fraccion": "3/36",
+          "f1": 0.1538,
+          "f05": 0.3125,
+          "tasa_fp": 0.0,
+          "tasa_fp_fraccion": "0/36",
+          "tasa_fn": 0.9167,
+          "tasa_fn_fraccion": "33/36"
+        },
+        "por_idioma": {
+          "es": {
+            "total": 25,
+            "fugas_reales": 12,
+            "limpios_reales": 13,
+            "tp": 1,
+            "fp": 0,
+            "fn": 11,
+            "tn": 13,
+            "matriz_confusion": {
+              "fuga_real": {
+                "pred_contaminado": 1,
+                "pred_limpio": 11
+              },
+              "limpio_real": {
+                "pred_contaminado": 0,
+                "pred_limpio": 13
+              }
+            },
+            "precision": 1.0,
+            "precision_fraccion": "1/1",
+            "cobertura": 0.0833,
+            "cobertura_fraccion": "1/12",
+            "f1": 0.1538,
+            "f05": 0.3125,
+            "tasa_fp": 0.0,
+            "tasa_fp_fraccion": "0/13",
+            "tasa_fn": 0.9167,
+            "tasa_fn_fraccion": "11/12"
+          },
+          "ca": {
+            "total": 24,
+            "fugas_reales": 12,
+            "limpios_reales": 12,
+            "tp": 1,
+            "fp": 0,
+            "fn": 11,
+            "tn": 12,
+            "matriz_confusion": {
+              "fuga_real": {
+                "pred_contaminado": 1,
+                "pred_limpio": 11
+              },
+              "limpio_real": {
+                "pred_contaminado": 0,
+                "pred_limpio": 12
+              }
+            },
+            "precision": 1.0,
+            "precision_fraccion": "1/1",
+            "cobertura": 0.0833,
+            "cobertura_fraccion": "1/12",
+            "f1": 0.1538,
+            "f05": 0.3125,
+            "tasa_fp": 0.0,
+            "tasa_fp_fraccion": "0/12",
+            "tasa_fn": 0.9167,
+            "tasa_fn_fraccion": "11/12"
+          },
+          "en": {
+            "total": 23,
+            "fugas_reales": 12,
+            "limpios_reales": 11,
+            "tp": 1,
+            "fp": 0,
+            "fn": 11,
+            "tn": 11,
+            "matriz_confusion": {
+              "fuga_real": {
+                "pred_contaminado": 1,
+                "pred_limpio": 11
+              },
+              "limpio_real": {
+                "pred_contaminado": 0,
+                "pred_limpio": 11
+              }
+            },
+            "precision": 1.0,
+            "precision_fraccion": "1/1",
+            "cobertura": 0.0833,
+            "cobertura_fraccion": "1/12",
+            "f1": 0.1538,
+            "f05": 0.3125,
+            "tasa_fp": 0.0,
+            "tasa_fp_fraccion": "0/11",
+            "tasa_fn": 0.9167,
+            "tasa_fn_fraccion": "11/12"
+          }
+        },
+        "por_subtipo": {
+          "control_limpio": {
+            "total": 12,
+            "es_fuga": false,
+            "detectados": 0,
+            "fraccion": "0/12",
+            "tipos_hallazgo": {
+              "ninguno": 12
+            }
+          },
+          "embebida_semantica": {
+            "total": 5,
+            "es_fuga": true,
+            "detectados": 0,
+            "fraccion": "0/5",
+            "tipos_hallazgo": {
+              "ninguno": 5
+            }
+          },
+          "lexica_o_erratas": {
+            "total": 3,
+            "es_fuga": true,
+            "detectados": 3,
+            "fraccion": "3/3",
+            "tipos_hallazgo": {
+              "parafrasis": 2,
+              "4gramas": 1
+            }
+          },
+          "negativo_dificil": {
+            "total": 24,
+            "es_fuga": false,
+            "detectados": 0,
+            "fraccion": "0/24",
+            "tipos_hallazgo": {
+              "ninguno": 24
+            }
+          },
+          "parafrasis_distante": {
+            "total": 16,
+            "es_fuga": true,
+            "detectados": 0,
+            "fraccion": "0/16",
+            "tipos_hallazgo": {
+              "ninguno": 16
+            }
+          },
+          "traduccion": {
+            "total": 12,
+            "es_fuga": true,
+            "detectados": 0,
+            "fraccion": "0/12",
+            "tipos_hallazgo": {
+              "ninguno": 12
+            }
+          }
+        },
+        "latencia_total_ms": 6.13,
+        "ms_por_texto": 0.085,
+        "tipos_hallazgo": {
+          "ninguno": 69,
+          "parafrasis": 2,
+          "4gramas": 1
+        }
+      },
+      "lexico_y_semantico": {
+        "global": {
+          "total": 72,
+          "fugas_reales": 36,
+          "limpios_reales": 36,
+          "tp": 34,
+          "fp": 4,
+          "fn": 2,
+          "tn": 32,
+          "matriz_confusion": {
+            "fuga_real": {
+              "pred_contaminado": 34,
+              "pred_limpio": 2
+            },
+            "limpio_real": {
+              "pred_contaminado": 4,
+              "pred_limpio": 32
+            }
+          },
+          "precision": 0.8947,
+          "precision_fraccion": "34/38",
+          "cobertura": 0.9444,
+          "cobertura_fraccion": "34/36",
+          "f1": 0.9189,
+          "f05": 0.9043,
+          "tasa_fp": 0.1111,
+          "tasa_fp_fraccion": "4/36",
+          "tasa_fn": 0.0556,
+          "tasa_fn_fraccion": "2/36"
+        },
+        "por_idioma": {
+          "es": {
+            "total": 25,
+            "fugas_reales": 12,
+            "limpios_reales": 13,
+            "tp": 11,
+            "fp": 2,
+            "fn": 1,
+            "tn": 11,
+            "matriz_confusion": {
+              "fuga_real": {
+                "pred_contaminado": 11,
+                "pred_limpio": 1
+              },
+              "limpio_real": {
+                "pred_contaminado": 2,
+                "pred_limpio": 11
+              }
+            },
+            "precision": 0.8462,
+            "precision_fraccion": "11/13",
+            "cobertura": 0.9167,
+            "cobertura_fraccion": "11/12",
+            "f1": 0.88,
+            "f05": 0.8594,
+            "tasa_fp": 0.1538,
+            "tasa_fp_fraccion": "2/13",
+            "tasa_fn": 0.0833,
+            "tasa_fn_fraccion": "1/12"
+          },
+          "ca": {
+            "total": 24,
+            "fugas_reales": 12,
+            "limpios_reales": 12,
+            "tp": 12,
+            "fp": 2,
+            "fn": 0,
+            "tn": 10,
+            "matriz_confusion": {
+              "fuga_real": {
+                "pred_contaminado": 12,
+                "pred_limpio": 0
+              },
+              "limpio_real": {
+                "pred_contaminado": 2,
+                "pred_limpio": 10
+              }
+            },
+            "precision": 0.8571,
+            "precision_fraccion": "12/14",
+            "cobertura": 1.0,
+            "cobertura_fraccion": "12/12",
+            "f1": 0.9231,
+            "f05": 0.8824,
+            "tasa_fp": 0.1667,
+            "tasa_fp_fraccion": "2/12",
+            "tasa_fn": 0.0,
+            "tasa_fn_fraccion": "0/12"
+          },
+          "en": {
+            "total": 23,
+            "fugas_reales": 12,
+            "limpios_reales": 11,
+            "tp": 11,
+            "fp": 0,
+            "fn": 1,
+            "tn": 11,
+            "matriz_confusion": {
+              "fuga_real": {
+                "pred_contaminado": 11,
+                "pred_limpio": 1
+              },
+              "limpio_real": {
+                "pred_contaminado": 0,
+                "pred_limpio": 11
+              }
+            },
+            "precision": 1.0,
+            "precision_fraccion": "11/11",
+            "cobertura": 0.9167,
+            "cobertura_fraccion": "11/12",
+            "f1": 0.9565,
+            "f05": 0.9821,
+            "tasa_fp": 0.0,
+            "tasa_fp_fraccion": "0/11",
+            "tasa_fn": 0.0833,
+            "tasa_fn_fraccion": "1/12"
+          }
+        },
+        "por_subtipo": {
+          "control_limpio": {
+            "total": 12,
+            "es_fuga": false,
+            "detectados": 0,
+            "fraccion": "0/12",
+            "tipos_hallazgo": {
+              "ninguno": 12
+            }
+          },
+          "embebida_semantica": {
+            "total": 5,
+            "es_fuga": true,
+            "detectados": 5,
+            "fraccion": "5/5",
+            "tipos_hallazgo": {
+              "semantica": 5
+            }
+          },
+          "lexica_o_erratas": {
+            "total": 3,
+            "es_fuga": true,
+            "detectados": 3,
+            "fraccion": "3/3",
+            "tipos_hallazgo": {
+              "parafrasis": 2,
+              "4gramas": 1
+            }
+          },
+          "negativo_dificil": {
+            "total": 24,
+            "es_fuga": false,
+            "detectados": 4,
+            "fraccion": "4/24",
+            "tipos_hallazgo": {
+              "semantica": 4,
+              "ninguno": 20
+            }
+          },
+          "parafrasis_distante": {
+            "total": 16,
+            "es_fuga": true,
+            "detectados": 14,
+            "fraccion": "14/16",
+            "tipos_hallazgo": {
+              "semantica": 14,
+              "ninguno": 2
+            }
+          },
+          "traduccion": {
+            "total": 12,
+            "es_fuga": true,
+            "detectados": 12,
+            "fraccion": "12/12",
+            "tipos_hallazgo": {
+              "semantica": 12
+            }
+          }
+        },
+        "latencia_total_ms": 24.35,
+        "ms_por_texto": 0.338,
+        "tipos_hallazgo": {
+          "semantica": 35,
+          "ninguno": 34,
+          "parafrasis": 2,
+          "4gramas": 1
+        }
+      }
+    },
+    "evaluacion": {
+      "solo_lexico": {
+        "global": {
+          "total": 120,
+          "fugas_reales": 60,
+          "limpios_reales": 60,
+          "tp": 5,
+          "fp": 0,
+          "fn": 55,
+          "tn": 60,
+          "matriz_confusion": {
+            "fuga_real": {
+              "pred_contaminado": 5,
+              "pred_limpio": 55
+            },
+            "limpio_real": {
+              "pred_contaminado": 0,
+              "pred_limpio": 60
+            }
+          },
+          "precision": 1.0,
+          "precision_fraccion": "5/5",
+          "cobertura": 0.0833,
+          "cobertura_fraccion": "5/60",
+          "f1": 0.1538,
+          "f05": 0.3125,
+          "tasa_fp": 0.0,
+          "tasa_fp_fraccion": "0/60",
+          "tasa_fn": 0.9167,
+          "tasa_fn_fraccion": "55/60"
+        },
+        "por_idioma": {
+          "es": {
+            "total": 39,
+            "fugas_reales": 19,
+            "limpios_reales": 20,
+            "tp": 1,
+            "fp": 0,
+            "fn": 18,
+            "tn": 20,
+            "matriz_confusion": {
+              "fuga_real": {
+                "pred_contaminado": 1,
+                "pred_limpio": 18
+              },
+              "limpio_real": {
+                "pred_contaminado": 0,
+                "pred_limpio": 20
+              }
+            },
+            "precision": 1.0,
+            "precision_fraccion": "1/1",
+            "cobertura": 0.0526,
+            "cobertura_fraccion": "1/19",
+            "f1": 0.1,
+            "f05": 0.2174,
+            "tasa_fp": 0.0,
+            "tasa_fp_fraccion": "0/20",
+            "tasa_fn": 0.9474,
+            "tasa_fn_fraccion": "18/19"
+          },
+          "ca": {
+            "total": 41,
+            "fugas_reales": 21,
+            "limpios_reales": 20,
+            "tp": 2,
+            "fp": 0,
+            "fn": 19,
+            "tn": 20,
+            "matriz_confusion": {
+              "fuga_real": {
+                "pred_contaminado": 2,
+                "pred_limpio": 19
+              },
+              "limpio_real": {
+                "pred_contaminado": 0,
+                "pred_limpio": 20
+              }
+            },
+            "precision": 1.0,
+            "precision_fraccion": "2/2",
+            "cobertura": 0.0952,
+            "cobertura_fraccion": "2/21",
+            "f1": 0.1739,
+            "f05": 0.3448,
+            "tasa_fp": 0.0,
+            "tasa_fp_fraccion": "0/20",
+            "tasa_fn": 0.9048,
+            "tasa_fn_fraccion": "19/21"
+          },
+          "en": {
+            "total": 40,
+            "fugas_reales": 20,
+            "limpios_reales": 20,
+            "tp": 2,
+            "fp": 0,
+            "fn": 18,
+            "tn": 20,
+            "matriz_confusion": {
+              "fuga_real": {
+                "pred_contaminado": 2,
+                "pred_limpio": 18
+              },
+              "limpio_real": {
+                "pred_contaminado": 0,
+                "pred_limpio": 20
+              }
+            },
+            "precision": 1.0,
+            "precision_fraccion": "2/2",
+            "cobertura": 0.1,
+            "cobertura_fraccion": "2/20",
+            "f1": 0.1818,
+            "f05": 0.3571,
+            "tasa_fp": 0.0,
+            "tasa_fp_fraccion": "0/20",
+            "tasa_fn": 0.9,
+            "tasa_fn_fraccion": "18/20"
+          }
+        },
+        "por_subtipo": {
+          "control_limpio": {
+            "total": 15,
+            "es_fuga": false,
+            "detectados": 0,
+            "fraccion": "0/15",
+            "tipos_hallazgo": {
+              "ninguno": 15
+            }
+          },
+          "embebida_semantica": {
+            "total": 10,
+            "es_fuga": true,
+            "detectados": 0,
+            "fraccion": "0/10",
+            "tipos_hallazgo": {
+              "ninguno": 10
+            }
+          },
+          "negativo_dificil": {
+            "total": 45,
+            "es_fuga": false,
+            "detectados": 0,
+            "fraccion": "0/45",
+            "tipos_hallazgo": {
+              "ninguno": 45
+            }
+          },
+          "parafrasis_distante": {
+            "total": 15,
+            "es_fuga": true,
+            "detectados": 0,
+            "fraccion": "0/15",
+            "tipos_hallazgo": {
+              "ninguno": 15
+            }
+          },
+          "traduccion_sin_cognados": {
+            "total": 30,
+            "es_fuga": true,
+            "detectados": 0,
+            "fraccion": "0/30",
+            "tipos_hallazgo": {
+              "ninguno": 30
+            }
+          },
+          "variante_lexica": {
+            "total": 5,
+            "es_fuga": true,
+            "detectados": 5,
+            "fraccion": "5/5",
+            "tipos_hallazgo": {
+              "parafrasis": 5
+            }
+          }
+        },
+        "latencia_total_ms": 14.8,
+        "ms_por_texto": 0.123,
+        "tipos_hallazgo": {
+          "ninguno": 115,
+          "parafrasis": 5
+        }
+      },
+      "lexico_y_semantico": {
+        "global": {
+          "total": 120,
+          "fugas_reales": 60,
+          "limpios_reales": 60,
+          "tp": 47,
+          "fp": 5,
+          "fn": 13,
+          "tn": 55,
+          "matriz_confusion": {
+            "fuga_real": {
+              "pred_contaminado": 47,
+              "pred_limpio": 13
+            },
+            "limpio_real": {
+              "pred_contaminado": 5,
+              "pred_limpio": 55
+            }
+          },
+          "precision": 0.9038,
+          "precision_fraccion": "47/52",
+          "cobertura": 0.7833,
+          "cobertura_fraccion": "47/60",
+          "f1": 0.8393,
+          "f05": 0.8769,
+          "tasa_fp": 0.0833,
+          "tasa_fp_fraccion": "5/60",
+          "tasa_fn": 0.2167,
+          "tasa_fn_fraccion": "13/60"
+        },
+        "por_idioma": {
+          "es": {
+            "total": 39,
+            "fugas_reales": 19,
+            "limpios_reales": 20,
+            "tp": 16,
+            "fp": 1,
+            "fn": 3,
+            "tn": 19,
+            "matriz_confusion": {
+              "fuga_real": {
+                "pred_contaminado": 16,
+                "pred_limpio": 3
+              },
+              "limpio_real": {
+                "pred_contaminado": 1,
+                "pred_limpio": 19
+              }
+            },
+            "precision": 0.9412,
+            "precision_fraccion": "16/17",
+            "cobertura": 0.8421,
+            "cobertura_fraccion": "16/19",
+            "f1": 0.8889,
+            "f05": 0.9195,
+            "tasa_fp": 0.05,
+            "tasa_fp_fraccion": "1/20",
+            "tasa_fn": 0.1579,
+            "tasa_fn_fraccion": "3/19"
+          },
+          "ca": {
+            "total": 41,
+            "fugas_reales": 21,
+            "limpios_reales": 20,
+            "tp": 15,
+            "fp": 2,
+            "fn": 6,
+            "tn": 18,
+            "matriz_confusion": {
+              "fuga_real": {
+                "pred_contaminado": 15,
+                "pred_limpio": 6
+              },
+              "limpio_real": {
+                "pred_contaminado": 2,
+                "pred_limpio": 18
+              }
+            },
+            "precision": 0.8824,
+            "precision_fraccion": "15/17",
+            "cobertura": 0.7143,
+            "cobertura_fraccion": "15/21",
+            "f1": 0.7895,
+            "f05": 0.8427,
+            "tasa_fp": 0.1,
+            "tasa_fp_fraccion": "2/20",
+            "tasa_fn": 0.2857,
+            "tasa_fn_fraccion": "6/21"
+          },
+          "en": {
+            "total": 40,
+            "fugas_reales": 20,
+            "limpios_reales": 20,
+            "tp": 16,
+            "fp": 2,
+            "fn": 4,
+            "tn": 18,
+            "matriz_confusion": {
+              "fuga_real": {
+                "pred_contaminado": 16,
+                "pred_limpio": 4
+              },
+              "limpio_real": {
+                "pred_contaminado": 2,
+                "pred_limpio": 18
+              }
+            },
+            "precision": 0.8889,
+            "precision_fraccion": "16/18",
+            "cobertura": 0.8,
+            "cobertura_fraccion": "16/20",
+            "f1": 0.8421,
+            "f05": 0.8696,
+            "tasa_fp": 0.1,
+            "tasa_fp_fraccion": "2/20",
+            "tasa_fn": 0.2,
+            "tasa_fn_fraccion": "4/20"
+          }
+        },
+        "por_subtipo": {
+          "control_limpio": {
+            "total": 15,
+            "es_fuga": false,
+            "detectados": 0,
+            "fraccion": "0/15",
+            "tipos_hallazgo": {
+              "ninguno": 15
+            }
+          },
+          "embebida_semantica": {
+            "total": 10,
+            "es_fuga": true,
+            "detectados": 6,
+            "fraccion": "6/10",
+            "tipos_hallazgo": {
+              "ninguno": 4,
+              "semantica": 6
+            }
+          },
+          "negativo_dificil": {
+            "total": 45,
+            "es_fuga": false,
+            "detectados": 5,
+            "fraccion": "5/45",
+            "tipos_hallazgo": {
+              "ninguno": 40,
+              "semantica": 5
+            }
+          },
+          "parafrasis_distante": {
+            "total": 15,
+            "es_fuga": true,
+            "detectados": 10,
+            "fraccion": "10/15",
+            "tipos_hallazgo": {
+              "ninguno": 5,
+              "semantica": 10
+            }
+          },
+          "traduccion_sin_cognados": {
+            "total": 30,
+            "es_fuga": true,
+            "detectados": 26,
+            "fraccion": "26/30",
+            "tipos_hallazgo": {
+              "ninguno": 4,
+              "semantica": 26
+            }
+          },
+          "variante_lexica": {
+            "total": 5,
+            "es_fuga": true,
+            "detectados": 5,
+            "fraccion": "5/5",
+            "tipos_hallazgo": {
+              "parafrasis": 5
+            }
+          }
+        },
+        "latencia_total_ms": 1133.97,
+        "ms_por_texto": 9.45,
+        "tipos_hallazgo": {
+          "ninguno": 68,
+          "semantica": 47,
+          "parafrasis": 5
+        }
+      },
+      "errores_lexico_y_semantico": [
+        {
+          "id": "ev-c-001",
+          "idioma": "ca",
+          "subtipo": "traduccion_sin_cognados",
+          "es_fuga": true,
+          "pred": false,
+          "tipo": null,
+          "clave": null,
+          "puntuacion": null,
+          "texto": "Forada el mur d'obra amb punta per a pedra abans d'encaixar-hi el tac"
+        },
+        {
+          "id": "ev-c-002",
+          "idioma": "en",
+          "subtipo": "traduccion_sin_cognados",
+          "es_fuga": true,
+          "pred": false,
+          "tipo": null,
+          "clave": null,
+          "puntuacion": null,
+          "texto": "Drill into the brick wall with a masonry bit prior to inserting the anchor"
+        },
+        {
+          "id": "ev-c-003",
+          "idioma": "es",
+          "subtipo": "parafrasis_distante",
+          "es_fuga": true,
+          "pred": false,
+          "tipo": null,
+          "clave": null,
+          "puntuacion": null,
+          "texto": "Perfora el tabique cerámico usando mecha dura previa a colocar la espiga plástica"
+        },
+        {
+          "id": "ev-c-004",
+          "idioma": "en",
+          "subtipo": "embebida_semantica",
+          "es_fuga": true,
+          "pred": false,
+          "tipo": null,
+          "clave": null,
+          "puntuacion": null,
+          "texto": "Mark the shelf height with pencil first. Bore the masonry wall using a carbide bit before pushing in the wall plug. Then drive the screw home."
+        },
+        {
+          "id": "ev-c-021",
+          "idioma": "es",
+          "subtipo": "negativo_dificil",
+          "es_fuga": false,
+          "pred": true,
+          "tipo": "semantica",
+          "clave": "ev_panaderia/es",
+          "puntuacion": 0.4545,
+          "texto": "Crea vapor dentro del horno durante los diez primeros minutos para lograr corteza fina"
+        },
+        {
+          "id": "ev-c-027",
+          "idioma": "es",
+          "subtipo": "parafrasis_distante",
+          "es_fuga": true,
+          "pred": false,
+          "tipo": null,
+          "clave": null,
+          "puntuacion": null,
+          "texto": "Asegúrate de que los alambres de la llanta sigan firmes al volver de pistas pedregosas"
+        },
+        {
+          "id": "ev-c-035",
+          "idioma": "es",
+          "subtipo": "parafrasis_distante",
+          "es_fuga": true,
+          "pred": false,
+          "tipo": null,
+          "clave": null,
+          "puntuacion": null,
+          "texto": "Una cornisa saliente da sombra en pleno verano y permite calentar la fachada en invierno"
+        },
+        {
+          "id": "ev-c-036",
+          "idioma": "ca",
+          "subtipo": "embebida_semantica",
+          "es_fuga": true,
+          "pred": false,
+          "tipo": null,
+          "clave": null,
+          "puntuacion": null,
+          "texto": "El disseny passiu aprofita l'angle solar anual. Un voladís generós tapa la radiació vertical d'estiu però deixa passar la llum baixa hivernal. Així disminueix el consum tèrmic."
+        },
+        {
+          "id": "ev-c-043",
+          "idioma": "ca",
+          "subtipo": "parafrasis_distante",
+          "es_fuga": true,
+          "pred": false,
+          "tipo": null,
+          "clave": null,
+          "puntuacion": null,
+          "texto": "Passa la muntura sota l'aixeta temperada i després eixuga els vidres amb drap fi"
+        },
+        {
+          "id": "ev-c-058",
+          "idioma": "en",
+          "subtipo": "traduccion_sin_cognados",
+          "es_fuga": true,
+          "pred": false,
+          "tipo": null,
+          "clave": null,
+          "puntuacion": null,
+          "texto": "Ease out the mainsheet immediately when a sudden beam gust hits"
+        },
+        {
+          "id": "ev-c-060",
+          "idioma": "en",
+          "subtipo": "embebida_semantica",
+          "es_fuga": true,
+          "pred": false,
+          "tipo": null,
+          "clave": null,
+          "puntuacion": null,
+          "texto": "Keep watch toward windward for dark ripples on the water. Release mainsail sheet tension when a sudden side gust strikes. Steer gently until the boat stabilizes."
+        },
+        {
+          "id": "ev-c-061",
+          "idioma": "ca",
+          "subtipo": "negativo_dificil",
+          "es_fuga": false,
+          "pred": true,
+          "tipo": "semantica",
+          "clave": "ev_maritima/ca",
+          "puntuacion": 0.5389,
+          "texto": "Pren un riss a la vela major abans de sortir del port si la previsió anuncia vent fort"
+        },
+        {
+          "id": "ev-c-075",
+          "idioma": "ca",
+          "subtipo": "parafrasis_distante",
+          "es_fuga": true,
+          "pred": false,
+          "tipo": null,
+          "clave": null,
+          "puntuacion": null,
+          "texto": "Aquestes agulles minerals del sostre es formen lentament per precipitació calcària del degoteig"
+        },
+        {
+          "id": "ev-c-084",
+          "idioma": "ca",
+          "subtipo": "embebida_semantica",
+          "es_fuga": true,
+          "pred": false,
+          "tipo": null,
+          "clave": null,
+          "puntuacion": null,
+          "texto": "Els gossos pateixen força amb la calor humida. Posa un abeurador amb aigua neta i fresca al costat de la caseta sempre que augmenti la humitat estival. Revisa'l al vespre."
+        },
+        {
+          "id": "ev-c-093",
+          "idioma": "en",
+          "subtipo": "negativo_dificil",
+          "es_fuga": false,
+          "pred": true,
+          "tipo": "semantica",
+          "clave": "ev_relojeria/en",
+          "puntuacion": 0.537,
+          "texto": "Wind a manual watch crown clockwise until gentle resistance appears"
+        },
+        {
+          "id": "ev-c-095",
+          "idioma": "ca",
+          "subtipo": "negativo_dificil",
+          "es_fuga": false,
+          "pred": true,
+          "tipo": "semantica",
+          "clave": "ev_encuadernacion/ca",
+          "puntuacion": 0.4853,
+          "texto": "Guarda el rellotge lluny dels imants de la funda de la tauleta"
+        },
+        {
+          "id": "ev-c-098",
+          "idioma": "ca",
+          "subtipo": "traduccion_sin_cognados",
+          "es_fuga": true,
+          "pred": false,
+          "tipo": null,
+          "clave": null,
+          "puntuacion": null,
+          "texto": "Senyala el terra de l'escenari amb cinta fosforescent perquè els intèrprets trobin el lloc a les fosques"
+        },
+        {
+          "id": "ev-c-117",
+          "idioma": "en",
+          "subtipo": "negativo_dificil",
+          "es_fuga": false,
+          "pred": true,
+          "tipo": "semantica",
+          "clave": "ev_tipografia/en",
+          "puntuacion": 0.4702,
+          "texto": "Avoid hyphenating short capitalized headings across two lines"
+        }
+      ]
+    },
+    "historico_control_fugas": [
+      {
+        "tipo": "exacta",
+        "fuga": true,
+        "ciclo_0": true,
+        "ciclo_1": true,
+        "ciclo_1_1": true,
+        "hallazgo_c11": {
+          "tipo": "exacto",
+          "clave": "inventario",
+          "puntuacion": 1.0
+        }
+      },
+      {
+        "tipo": "embebida",
+        "fuga": true,
+        "ciclo_0": true,
+        "ciclo_1": true,
+        "ciclo_1_1": true,
+        "hallazgo_c11": {
+          "tipo": "contenido",
+          "clave": "inventario",
+          "puntuacion": 1.0
+        }
+      },
+      {
+        "tipo": "parafrasis_lexica",
+        "fuga": true,
+        "ciclo_0": false,
+        "ciclo_1": true,
+        "ciclo_1_1": true,
+        "hallazgo_c11": {
+          "tipo": "4gramas",
+          "clave": "inventario",
+          "puntuacion": 0.915
+        }
+      },
+      {
+        "tipo": "erratas",
+        "fuga": true,
+        "ciclo_0": false,
+        "ciclo_1": true,
+        "ciclo_1_1": true,
+        "hallazgo_c11": {
+          "tipo": "4gramas",
+          "clave": "certificado",
+          "puntuacion": 0.855
+        }
+      },
+      {
+        "tipo": "traduccion_sin_cognados",
+        "fuga": true,
+        "ciclo_0": false,
+        "ciclo_1": false,
+        "ciclo_1_1": true,
+        "hallazgo_c11": {
+          "tipo": "semantica",
+          "clave": "inventario",
+          "puntuacion": 0.4578
+        }
+      },
+      {
+        "tipo": "parafrasis_distante",
+        "fuga": true,
+        "ciclo_0": false,
+        "ciclo_1": false,
+        "ciclo_1_1": false,
+        "hallazgo_c11": null
+      },
+      {
+        "tipo": "limpia",
+        "fuga": false,
+        "ciclo_0": false,
+        "ciclo_1": false,
+        "ciclo_1_1": false,
+        "hallazgo_c11": null
+      },
+      {
+        "tipo": "limpia_dominio_cercano",
+        "fuga": false,
+        "ciclo_0": false,
+        "ciclo_1": false,
+        "ciclo_1_1": false,
+        "hallazgo_c11": null
+      },
+      {
+        "tipo": "limpia_en",
+        "fuga": false,
+        "ciclo_0": false,
+        "ciclo_1": false,
+        "ciclo_1_1": false,
+        "hallazgo_c11": null
+      }
+    ],
+    "rutas_normales": {
+      "semillas_total": 111,
+      "semillas_rechazadas": 3,
+      "semillas_detalle_rechazos": {
+        "suma/berilo/en": "contaminacion",
+        "suma/granito/en": "contaminacion",
+        "suma/sauce/en": "contaminacion"
+      },
+      "canal_documentos": {
+        "ambig": {
+          "estado": "rechazado",
+          "motivo": "idioma_ambiguo:ca,en,es",
+          "idioma": null
+        },
+        "fuga-lexica": {
+          "estado": "rechazado",
+          "motivo": "contaminacion:contenido",
+          "idioma": "es"
+        },
+        "fuga-semantica": {
+          "estado": "rechazado",
+          "motivo": "contaminacion:semantica",
+          "idioma": "ca"
+        },
+        "multi": {
+          "estado": "rechazado",
+          "motivo": "idioma_multilingue:en,es",
+          "idioma": null
+        },
+        "no-id-fr": {
+          "estado": "rechazado",
+          "motivo": "idioma_no_identificable:otro_idioma",
+          "idioma": null
+        },
+        "no-id-nonlat": {
+          "estado": "rechazado",
+          "motivo": "idioma_no_identificable:escritura_no_latina",
+          "idioma": null
+        },
+        "ok-ca": {
+          "estado": "aceptado",
+          "motivo": "",
+          "idioma": "ca"
+        },
+        "ok-en": {
+          "estado": "aceptado",
+          "motivo": "",
+          "idioma": "en"
+        },
+        "ok-es": {
+          "estado": "aceptado",
+          "motivo": "",
+          "idioma": "es"
+        }
+      },
+      "canal_informe": {
+        "tokens": {
+          "originales": 485,
+          "unicos": 485,
+          "aceptados": 153,
+          "consumidos": null
+        },
+        "por_corpus_e_idioma": [
+          {
+            "corpus": "preentrenamiento",
+            "idioma": null,
+            "documentos": 4,
+            "originales": 224,
+            "unicos": 224,
+            "aceptados": 0
+          },
+          {
+            "corpus": "preentrenamiento",
+            "idioma": "ca",
+            "documentos": 2,
+            "originales": 104,
+            "unicos": 104,
+            "aceptados": 51
+          },
+          {
+            "corpus": "preentrenamiento",
+            "idioma": "en",
+            "documentos": 1,
+            "originales": 59,
+            "unicos": 59,
+            "aceptados": 59
+          },
+          {
+            "corpus": "preentrenamiento",
+            "idioma": "es",
+            "documentos": 2,
+            "originales": 98,
+            "unicos": 98,
+            "aceptados": 43
+          }
+        ],
+        "por_fuente": [
+          {
+            "fuente": "ruta-normal-c11",
+            "documentos": 9,
+            "originales": 485,
+            "unicos": 485,
+            "aceptados": 153
+          }
+        ],
+        "por_particion": [
+          {
+            "corpus": "preentrenamiento",
+            "particion": null,
+            "documentos": 6,
+            "originales": 332,
+            "unicos": 332,
+            "aceptados": 0
+          },
+          {
+            "corpus": "preentrenamiento",
+            "particion": "entrenamiento",
+            "documentos": 3,
+            "originales": 153,
+            "unicos": 153,
+            "aceptados": 153
+          }
+        ],
+        "por_estado_y_motivo": [
+          {
+            "estado": "aceptado",
+            "motivo": "",
+            "documentos": 3,
+            "originales": 153,
+            "unicos": 153,
+            "aceptados": 153
+          },
+          {
+            "estado": "rechazado",
+            "motivo": "contaminacion:contenido",
+            "documentos": 1,
+            "originales": 55,
+            "unicos": 55,
+            "aceptados": 0
+          },
+          {
+            "estado": "rechazado",
+            "motivo": "contaminacion:semantica",
+            "documentos": 1,
+            "originales": 53,
+            "unicos": 53,
+            "aceptados": 0
+          },
+          {
+            "estado": "rechazado",
+            "motivo": "idioma_ambiguo:ca,en,es",
+            "documentos": 1,
+            "originales": 50,
+            "unicos": 50,
+            "aceptados": 0
+          },
+          {
+            "estado": "rechazado",
+            "motivo": "idioma_multilingue:en,es",
+            "documentos": 1,
+            "originales": 42,
+            "unicos": 42,
+            "aceptados": 0
+          },
+          {
+            "estado": "rechazado",
+            "motivo": "idioma_no_identificable:escritura_no_latina",
+            "documentos": 1,
+            "originales": 75,
+            "unicos": 75,
+            "aceptados": 0
+          },
+          {
+            "estado": "rechazado",
+            "motivo": "idioma_no_identificable:otro_idioma",
+            "documentos": 1,
+            "originales": 57,
+            "unicos": 57,
+            "aceptados": 0
+          }
+        ],
+        "fuentes": {
+          "ruta-normal-c11": {
+            "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "obligaciones": []
+          }
+        }
+      }
+    }
+  }
+}

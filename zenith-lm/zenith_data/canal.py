@@ -12,6 +12,7 @@ Cuatro recuentos de tokens, por documento: `original` (todo lo leído, tras norm
 contaminación y está en un fragmento). Los `consumidos` los registra el entrenamiento.
 """
 
+import gzip
 import json
 import sqlite3
 from collections import defaultdict
@@ -26,7 +27,7 @@ from zenith_lm.tokenizador import ESPECIALES, cargar
 
 from .contaminacion import Detector
 from .conversaciones import tokenizar_conversacion
-from .filtros import anonimizar, identificar_idioma, motivos_de_baja_calidad, normalizar
+from .filtros import analizar_idioma, anonimizar, motivos_de_baja_calidad, normalizar
 from .similitud import IndiceDuplicados, huella_exacta
 
 # Separa el preentrenamiento natural, las instrucciones sintéticas y la especialización en BookOS.
@@ -45,6 +46,30 @@ CREATE TABLE IF NOT EXISTS fuentes (id TEXT PRIMARY KEY, revision TEXT, obligaci
 """
 
 
+def _leer_jsonl(archivo):
+    for linea in archivo:
+        if linea.strip():
+            yield json.loads(linea)
+
+
+def leer_jsonl(ruta: Path):
+    with ruta.open(encoding="utf-8") as archivo:
+        yield from _leer_jsonl(archivo)
+
+
+def leer_jsonl_gz(ruta: Path):
+    with gzip.open(ruta, "rt", encoding="utf-8") as archivo:
+        yield from _leer_jsonl(archivo)
+
+
+def leer_texto(ruta: Path):
+    """Una línea no vacía por documento. El ID conserva el número de línea original."""
+    with ruta.open(encoding="utf-8") as archivo:
+        for numero, linea in enumerate(archivo, 1):
+            if texto := linea.strip():
+                yield {"id": str(numero), "texto": texto}
+
+
 class Canal:
     def __init__(self, salida: Path, ruta_tokenizador: Path, detector: Detector | None,
                  tam_fragmento: int = 1_000_000, pct_validacion: int = 2,
@@ -57,6 +82,9 @@ class Canal:
         self.db = sqlite3.connect(salida / "estado.db")
         self.db.executescript(ESQUEMA)
         self.db.commit()
+        # Si el proceso murió tras confirmar la transacción y antes de escribir los índices, el disco
+        # quedó por detrás de la base de datos; la base es la fuente de verdad.
+        self._escribir_indices()
         self.indice = IndiceDuplicados(self.db)
         self._pendientes: dict[tuple[str, str, str], list] = defaultdict(list)
         self._filas: list[tuple] = []
@@ -75,7 +103,7 @@ class Canal:
         if mensajes is not None:
             # La conversación se tokeniza sin anonimizar sus mensajes: los generadores sintéticos no
             # introducen datos personales y alterar un JSON de herramienta lo invalidaría.
-            ids, mascara = tokenizar_conversacion(self.tokenizador, mensajes)
+            ids, mascara = tokenizar_conversacion(self.tokenizador, mensajes, item.get("herramientas", ()))
             ids, mascara = np.append(ids, EOS), np.append(mascara, 0)
         else:
             ids = np.append(self.tokenizador.encode(texto).ids, EOS).astype(np.int64)
@@ -94,9 +122,16 @@ class Canal:
         analizado = usuario if usuario is not None else texto
         if motivos := motivos_de_baja_calidad(analizado, min_caracteres=8 if usuario is not None else 64):
             return fila("rechazado", "calidad:" + ",".join(motivos), unico), None
-        idioma, _ = identificar_idioma(analizado)
-        if idioma is None:
-            return fila("rechazado", "idioma_indeterminado", unico), None
+        analisis = analizar_idioma(analizado)
+        if analisis.estado != "monolingue":
+            if analisis.estado in ("multilingue", "ambiguo") and analisis.idiomas:
+                motivo = f"idioma_{analisis.estado}:{','.join(sorted(analisis.idiomas))}"
+            elif analisis.motivo:
+                motivo = f"idioma_{analisis.estado}:{analisis.motivo}"
+            else:
+                motivo = f"idioma_{analisis.estado}"
+            return fila("rechazado", motivo, unico), None
+        idioma = analisis.idioma
         if idioma not in self.idiomas:
             return fila("rechazado", "idioma_no_objetivo", unico, idioma=idioma), None
         if idioma_declarado and idioma != idioma_declarado:
@@ -117,6 +152,9 @@ class Canal:
         if corpus not in CORPUS:
             raise ValueError(f"Corpus desconocido: {corpus}")
         id_fuente = fuente["id"]
+        anterior = self.db.execute("SELECT revision FROM fuentes WHERE id = ?", (id_fuente,)).fetchone()
+        if anterior is not None and anterior[0] != fuente["revision"]:
+            raise ValueError(f"La fuente {id_fuente} ya tiene progreso con otra revisión")
         self.db.execute("INSERT OR REPLACE INTO fuentes VALUES (?, ?, ?)",
                         (id_fuente, fuente.get("revision"), json.dumps(obligaciones(fuente), ensure_ascii=False)))
         fila = self.db.execute("SELECT documentos FROM progreso WHERE fuente = ?", (id_fuente,)).fetchone()
@@ -133,7 +171,8 @@ class Canal:
                     self._pendientes[tuple(clave)].append((resultado["doc"], ids, mascara))
                     self._tokens_pendientes += len(ids)
                 leidos = n + 1
-                if self._tokens_pendientes >= self.tam_fragmento:
+                # Un lote de rechazos también debe liberar sus filas aunque produzca cero tokens.
+                if self._tokens_pendientes >= self.tam_fragmento or len(self._filas) >= 4096:
                     self._publicar(id_fuente, leidos)
             self._publicar(id_fuente, leidos)
         except BaseException:
@@ -157,7 +196,8 @@ class Canal:
             mascara = (np.concatenate([i[2] if i[2] is not None else np.ones(len(i[1]), np.uint8) for i in items])
                        if con_mascara else None)
             directorio = self.salida / "corpus" / corpus / particion
-            entrada = escribir_fragmento(directorio, nombre, tokens, mascara, idioma=idioma, corpus=corpus)
+            entrada = escribir_fragmento(directorio, nombre, tokens, mascara, idioma=idioma, corpus=corpus,
+                                         fuente=id_fuente)
             self.db.execute("INSERT OR REPLACE INTO fragmentos VALUES (?, ?, ?, ?)",
                             (nombre, corpus, particion, json.dumps(entrada, sort_keys=True)))
             self.db.execute("INSERT OR REPLACE INTO contadores VALUES (?, ?)", (clave, numero + 1))

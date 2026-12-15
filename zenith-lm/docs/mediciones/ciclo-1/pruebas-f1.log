@@ -1,0 +1,24 @@
+test_mezcla_respeta_pesos_idiomas_y_posicion_entera (test_pytorch.Lotes.test_mezcla_respeta_pesos_idiomas_y_posicion_entera) ... ok
+test_rechaza_fragmentos_alterados_y_ids_fuera_de_vocabulario (test_pytorch.Lotes.test_rechaza_fragmentos_alterados_y_ids_fuera_de_vocabulario) ... ok
+test_ventanas_mascara_posicion_entera_y_huellas (test_pytorch.Lotes.test_ventanas_mascara_posicion_entera_y_huellas) ... ok
+test_acumular_o_no_da_la_misma_perdida_y_norma_en_el_primer_paso (test_pytorch.Entrenamiento.test_acumular_o_no_da_la_misma_perdida_y_norma_en_el_primer_paso) ... ok
+test_aprende_una_regla_y_la_generaliza_a_secuencias_no_vistas (test_pytorch.Entrenamiento.test_aprende_una_regla_y_la_generaliza_a_secuencias_no_vistas) ... ok
+test_el_calendario_calienta_y_decae_al_minimo (test_pytorch.Entrenamiento.test_el_calendario_calienta_y_decae_al_minimo) ... ok
+test_los_parametros_se_actualizan_y_el_estado_de_adamw_pesa_8_bytes_por_parametro (test_pytorch.Entrenamiento.test_los_parametros_se_actualizan_y_el_estado_de_adamw_pesa_8_bytes_por_parametro) ... /home/eve/Descargas/BookOS/bookos-ai/zenith-lm/tests/test_pytorch.py:326: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  self.assertGreater(float((p - antes[nombre]).abs().max()), 0)
+ok
+test_un_desbordamiento_fp16_se_salta_sin_acercar_al_aborto_pero_un_nan_real_si (test_pytorch.Entrenamiento.test_un_desbordamiento_fp16_se_salta_sin_acercar_al_aborto_pero_un_nan_real_si) ... ok
+test_un_lote_sin_objetivos_no_cuenta_como_fallo_numerico (test_pytorch.Entrenamiento.test_un_lote_sin_objetivos_no_cuenta_como_fallo_numerico) ... ok
+test_un_nan_salta_el_paso_sin_tocar_pesos_y_tres_seguidos_abortan (test_pytorch.Entrenamiento.test_un_nan_salta_el_paso_sin_tocar_pesos_y_tres_seguidos_abortan) ... ok
+test_cambiar_el_horizonte_exige_bandera_y_queda_registrado (test_pytorch.PuntosDeControl.test_cambiar_el_horizonte_exige_bandera_y_queda_registrado) ... ok
+test_reanudar_en_otro_proceso_es_identico_bit_a_bit (test_pytorch.PuntosDeControl.test_reanudar_en_otro_proceso_es_identico_bit_a_bit) ... ok
+test_rechaza_puntos_manipulados_incompletos_o_de_otra_configuracion (test_pytorch.PuntosDeControl.test_rechaza_puntos_manipulados_incompletos_o_de_otra_configuracion) ... ok
+test_restaura_posicion_estado_y_pesos (test_pytorch.PuntosDeControl.test_restaura_posicion_estado_y_pesos) ... ok
+test_rotacion_conserva_solo_los_ultimos_puntos_y_nunca_el_incompleto (test_pytorch.PuntosDeControl.test_rotacion_conserva_solo_los_ultimos_puntos_y_nunca_el_incompleto) ... ok
+test_abrir_el_canal_reescribe_el_indice_que_quedo_por_detras_de_la_base (test_zenith_data.IndiceDesfasado.test_abrir_el_canal_reescribe_el_indice_que_quedo_por_detras_de_la_base) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 16.333s
+
+OK

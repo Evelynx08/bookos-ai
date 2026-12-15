@@ -1,7 +1,7 @@
 {
   "modelo": "125m",
   "datos": "/content/drive/MyDrive/zenith/datos",
-  "salida": "/content/drive/MyDrive/zenith/salida",
+  "salida": "/content/zenith-salida",
   "tokenizador": "/content/drive/MyDrive/zenith/tokenizer.json",
   "semilla": 0,
   "contexto": 2048,
@@ -11,6 +11,7 @@
   "lr": 0.0006,
   "calentamiento": 10,
   "cada_punto_control": 25,
+  "conservar_puntos": 3,
   "precision": "fp16",
   "recomputar": true,
   "dispositivo": "cuda"

@@ -77,5 +77,25 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=zenith-lm:assistant python3 \
 5. [Integración con BookOS](docs/05-integracion.md)
 6. [Hoja de ruta](docs/06-hoja-de-ruta.md)
 7. [Protocolo ZenithBench](docs/07-zenithbench.md)
+8. [Profesores locales y sintético](docs/08-profesores-y-sintetico.md)
+9. [Protocolo del Ciclo 2](docs/09-protocolo-ciclo-2.md)
+
+## Ciclo 1 con el entorno virtual existente
+
+```bash
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH=zenith-lm:zenith-lm/tests:assistant
+export ZENITH_INFERENCE_LLAMA_SERVER="$HOME/.local/opt/ollama-upstream/lib/ollama/llama-server"
+zenith-lm/.venv/bin/python -m zenith_lm.entorno
+zenith-lm/.venv/bin/python -m unittest discover -s zenith-lm/tests -v
+zenith-lm/.venv/bin/python -m unittest discover -s assistant/tests -v
+zenith-lm/.venv/bin/python -m unittest -v test_sintetico
+zenith-lm/.venv/bin/python zenith-lm/docs/mediciones/ciclo-1/medir_datos.py
+zenith-lm/.venv/bin/python -m zenith_lm.procedencia zenith-lm/datos/fuentes.json
+```
+
+`datos` en la configuración puede ser un directorio con `indice.json` o una lista de objetos con `ruta` al directorio, `peso` entero y un filtro opcional `idiomas`. La posición global del checkpoint determina dónde retoma cada fuente. Usa `--hasta` para cortar manteniendo el horizonte original y `--reanudar` para retomar. `--nuevo-horizonte` autoriza y registra un cambio del calendario. `conservar_puntos` permite limitar los checkpoints del directorio de salida.
+
+El [cuaderno de Colab](colab/zenith_colab.ipynb) está preparado para la ejecución posterior. El [estado del Ciclo 1](docs/mediciones/ciclo-1/ESTADO.md) reúne evidencias, comandos de medición y límites.
 
 [Paridad del GGUF en CPU](docs/mediciones/libllama.json) · [Paridad por HTTP](docs/mediciones/http.json) · [Referencia trilingüe agregada](docs/mediciones/resumen.json) · [Seguimiento del ciclo 0](docs/mediciones/seguimiento-ciclo-0.md)

@@ -1,0 +1,89 @@
+[
+  {
+    "id": "qwen35-4b",
+    "nombre": "Qwen3.5 4B",
+    "estado": "pendiente",
+    "backend": null,
+    "evidencia": "https://huggingface.co/Qwen/Qwen3.5-4B",
+    "fecha_evidencia": "2026-12-15",
+    "licencia_pesos_declarada": "Apache-2.0",
+    "licencia_coleccion": null,
+    "licencia_contenido": null,
+    "salidas_autorizadas": false,
+    "revision": null,
+    "sha256": null,
+    "cuantizacion": null,
+    "idiomas_objetivo": [
+      "es",
+      "ca",
+      "en"
+    ],
+    "motivo": "Faltan revisión inmutable, GGUF propio del ensayo y revisión de derechos sobre sus salidas."
+  },
+  {
+    "id": "qwen35-9b",
+    "nombre": "Qwen3.5 9B",
+    "estado": "pendiente",
+    "backend": null,
+    "evidencia": "https://huggingface.co/Qwen/Qwen3.5-9B",
+    "fecha_evidencia": "2026-12-15",
+    "licencia_pesos_declarada": "Apache-2.0",
+    "licencia_coleccion": null,
+    "licencia_contenido": null,
+    "salidas_autorizadas": false,
+    "revision": null,
+    "sha256": null,
+    "cuantizacion": null,
+    "idiomas_objetivo": [
+      "es",
+      "ca",
+      "en"
+    ],
+    "motivo": "Faltan revisión inmutable, GGUF propio del ensayo y revisión de derechos sobre sus salidas."
+  },
+  {
+    "id": "salamandra-7b",
+    "nombre": "Salamandra 7B Instruct",
+    "estado": "pendiente",
+    "backend": null,
+    "evidencia": "https://huggingface.co/BSC-LT/salamandra-7b-instruct",
+    "fecha_evidencia": "2026-12-15",
+    "licencia_pesos_declarada": "Apache-2.0",
+    "licencia_coleccion": null,
+    "licencia_contenido": null,
+    "salidas_autorizadas": false,
+    "revision": null,
+    "sha256": null,
+    "cuantizacion": null,
+    "idiomas_objetivo": [
+      "es",
+      "ca",
+      "en"
+    ],
+    "motivo": "Faltan revisión inmutable, GGUF propio del ensayo y revisión de derechos sobre sus salidas."
+  },
+  {
+    "id": "qwen4",
+    "estado": "pendiente",
+    "salidas_autorizadas": false,
+    "motivo": "Intención futura sin revisión, licencia ni archivo para un ensayo."
+  },
+  {
+    "id": "claude",
+    "estado": "rechazada",
+    "salidas_autorizadas": false,
+    "motivo": "Servicio externo sin autorización para producir el corpus."
+  },
+  {
+    "id": "gpt",
+    "estado": "rechazada",
+    "salidas_autorizadas": false,
+    "motivo": "Servicio externo sin autorización para producir el corpus."
+  },
+  {
+    "id": "gemini",
+    "estado": "rechazada",
+    "salidas_autorizadas": false,
+    "motivo": "Servicio externo sin autorización para producir el corpus."
+  }
+]

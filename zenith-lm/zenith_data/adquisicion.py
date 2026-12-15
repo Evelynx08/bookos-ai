@@ -8,8 +8,9 @@ import hashlib
 import os
 import re
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from urllib.parse import urlsplit
-from urllib.request import Request, build_opener
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from zenith_lm.procedencia import exigir_leible
 
@@ -20,6 +21,11 @@ _COMMIT_EN_RUTA = re.compile(r"/[0-9a-f]{40}(?:/|$)")
 
 class ErrorAdquisicion(ValueError):
     pass
+
+
+class _SinRedireccion(HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
 
 
 def descargar(fuente: dict, url: str, sha256_esperado: str, destino: Path,
@@ -33,15 +39,19 @@ def descargar(fuente: dict, url: str, sha256_esperado: str, destino: Path,
         raise ErrorAdquisicion("La URL debe fijar un commit completo de 40 caracteres")
     if not re.fullmatch(r"[0-9a-f]{64}", sha256_esperado):
         raise ErrorAdquisicion("Falta la huella SHA-256 esperada")
+    revision = fuente["revision"]
+    if revision.startswith("sha256:"):
+        if revision != f"sha256:{sha256_esperado}":
+            raise ErrorAdquisicion("La huella pedida no coincide con la revisión de la fuente")
+    elif revision not in partes.path.split("/"):
+        raise ErrorAdquisicion("El commit de la URL no coincide con la revisión de la fuente")
     if destino.exists():
         raise FileExistsError(destino)
-    abrir = abrir or build_opener().open
+    abrir = abrir or build_opener(_SinRedireccion()).open
     resumen, total = hashlib.sha256(), 0
     destino.parent.mkdir(parents=True, exist_ok=True)
-    temporal = destino.with_name(f".{destino.name}.tmp")
-    try:
-        with abrir(Request(url, headers={"User-Agent": "zenith-data"}), timeout=30) as respuesta, \
-                temporal.open("wb") as salida:
+    with NamedTemporaryFile(dir=destino.parent, prefix=f".{destino.name}.") as salida:
+        with abrir(Request(url, headers={"User-Agent": "zenith-data"}), timeout=30) as respuesta:
             while bloque := respuesta.read(1 << 16):
                 total += len(bloque)
                 if total > maximo_bytes:
@@ -50,7 +60,6 @@ def descargar(fuente: dict, url: str, sha256_esperado: str, destino: Path,
                 salida.write(bloque)
         if resumen.hexdigest() != sha256_esperado:
             raise ErrorAdquisicion("La huella SHA-256 no coincide con la fijada")
-        os.replace(temporal, destino)
-    finally:
-        temporal.unlink(missing_ok=True)
+        salida.flush()
+        os.link(salida.name, destino)
     return destino

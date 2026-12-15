@@ -23,7 +23,7 @@ from zenith_lm.configuracion import PRESETS, ConfigZenith, presupuesto_entrenami
 from zenith_lm.entrenamiento import (ConfigEntrenamiento, Entrenador, ErrorNumerico, clasificar_salto,
                                       huella_pesos)
 from zenith_lm.humo import escribir_cadena
-from zenith_lm.lotes import IGNORAR, ConjuntoTokens, escribir_fragmento, escribir_indice
+from zenith_lm.lotes import IGNORAR, ConjuntoTokens, MezclaTokens, escribir_fragmento, escribir_indice
 from zenith_lm.modelo import ZenithModelo
 from zenith_lm.tokenizador import entrenar as entrenar_bpe
 
@@ -211,6 +211,28 @@ class Gradientes(unittest.TestCase):
 
 
 class Lotes(unittest.TestCase):
+    def test_mezcla_respeta_pesos_idiomas_y_posicion_entera(self):
+        with TemporaryDirectory() as d:
+            raiz = Path(d)
+            escribir_cadena(raiz / "a", "a", 64, 1, 200, "es")
+            escribir_cadena(raiz / "b", "b", 64, 29, 200, "en")
+            fuentes = [{"ruta": str(raiz / "a"), "peso": 3, "fuente": "a"},
+                       {"ruta": str(raiz / "b"), "peso": 2, "idiomas": ["en"], "fuente": "b"}]
+            mezcla = MezclaTokens(fuentes, 8, 7)
+            x, y, procedencias = mezcla.lote_con_procedencia(0, 60)
+            self.assertEqual(len(mezcla.indices_por_idioma()["en"]), 24)
+            for periodo in range(0, 60, 5):
+                self.assertEqual(procedencias[periodo:periodo + 5].count(("a", "es")), 3)
+                self.assertEqual(procedencias[periodo:periodo + 5].count(("b", "en")), 2)
+            otra = MezclaTokens(fuentes, 8, 7)
+            x2, y2, p2 = otra.lote_con_procedencia(23, 37)
+            np.testing.assert_array_equal(x[23:], x2)
+            np.testing.assert_array_equal(y[23:], y2)
+            self.assertEqual(procedencias[23:], p2)
+            self.assertEqual(mezcla.huella_muestras(), otra.huella_muestras())
+            with self.assertRaisesRegex(ValueError, "ventana"):
+                ConjuntoTokens(raiz / "b", 8, 7, idiomas=("es",))
+
     def test_ventanas_mascara_posicion_entera_y_huellas(self):
         with TemporaryDirectory() as d:
             directorio = Path(d)
@@ -432,7 +454,7 @@ class PuntosDeControl(unittest.TestCase):
             for cambios in ({"lr": 1e-3}, {"semilla": 8}, {"micro_lote": 2}, {"trozo_perdida": 16}):
                 with self.subTest(cambios=cambios), self.assertRaisesRegex(ValueError, "configuración"):
                     Entrenador(replace(cfg, **cambios)).restaurar(ruta)
-            Entrenador(replace(cfg, pasos=500, cada_punto_control=10)).restaurar(ruta)
+            Entrenador(replace(cfg, cada_punto_control=10, conservar_puntos=3)).restaurar(ruta)
             datos = bytearray(ruta.read_bytes())
             datos[len(datos) // 2] ^= 0xFF
             ruta.write_bytes(bytes(datos))
@@ -446,6 +468,38 @@ class PuntosDeControl(unittest.TestCase):
             punto_control.guardar(incompatible, {"versiones": {"torch": torch.torch_version.TorchVersion("2.15")}})
             with self.assertRaisesRegex(pickle.UnpicklingError, "TorchVersion"):
                 punto_control.cargar(incompatible)
+
+    def test_cambiar_el_horizonte_exige_bandera_y_queda_registrado(self):
+        with TemporaryDirectory() as d:
+            raiz = Path(d)
+            cfg = self._preparar(raiz)
+            e = Entrenador(cfg)
+            e.entrenar(2)
+            ruta = e.guardar()
+            ampliado = replace(cfg, pasos=500)
+            with self.assertRaisesRegex(ValueError, "horizonte"):
+                Entrenador(ampliado).restaurar(ruta)
+            otro = Entrenador(ampliado)
+            otro.restaurar(ruta, nuevo_horizonte=True)
+            # Fuera del calentamiento (10 pasos) la tasa depende del horizonte: lo que la bandera deja a la vista.
+            self.assertNotEqual(otro.lr(11), e.lr(11))
+            eventos = [json.loads(l) for l in (raiz / "s" / "metricas.jsonl").read_text().splitlines()
+                       if '"nuevo_horizonte"' in l]
+            self.assertEqual([(v["paso"], v["pasos_anterior"], v["pasos_nuevo"]) for v in eventos], [(2, 12, 500)])
+
+    def test_rotacion_conserva_solo_los_ultimos_puntos_y_nunca_el_incompleto(self):
+        with TemporaryDirectory() as d:
+            raiz = Path(d)
+            cfg = replace(self._preparar(raiz), cada_punto_control=1, conservar_puntos=2)
+            Entrenador(cfg).entrenar(4)
+            salida = raiz / "s"
+            self.assertEqual(sorted(p.name for p in salida.glob("punto-*.pt")),
+                             [punto_control.nombre(3), punto_control.nombre(4)])
+            self.assertEqual(sorted(p.name for p in salida.glob("punto-*.sha256")),
+                             [punto_control.nombre(3) + ".sha256", punto_control.nombre(4) + ".sha256"])
+            self.assertEqual(punto_control.ultimo(salida), salida / punto_control.nombre(4))
+            with self.assertRaisesRegex(ValueError, "al menos"):
+                punto_control.rotar(salida, 0)
 
     def test_restaura_posicion_estado_y_pesos(self):
         with TemporaryDirectory() as d:
