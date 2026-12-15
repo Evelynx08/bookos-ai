@@ -93,6 +93,21 @@ class Estado:
     consecutivos: int = 0
 
 
+def clasificar_salto(perdida_finita: bool, norma_finita: bool, escala_previa: float | None) -> str | None:
+    """Motivo por el que un paso con objetivos no actualiza los pesos, o None si es válido.
+
+    Con GradScaler, un gradiente infinito mientras la escala aún puede bajar es el mecanismo normal
+    del escalador (la escala inicial 65536 suele desbordar los primeros pasos): se salta el paso sin
+    contarlo como fallo. Con la escala ya en 1 o menos, reducirla no arregla nada y es un fallo real,
+    igual que una pérdida no finita, que el escalador no puede causar porque no la toca.
+    """
+    if not perdida_finita:
+        return "no_finito"
+    if norma_finita:
+        return None
+    return "desbordamiento_fp16" if escala_previa is not None and escala_previa > 1.0 else "no_finito"
+
+
 def huella_pesos(modelo: ZenithModelo) -> str:
     resumen = hashlib.sha256()
     for nombre, matriz in modelo.pesos_numpy().items():
@@ -195,8 +210,10 @@ class Entrenador:
 
         perdida = torch.zeros((), dtype=torch.float32, device=self.dispositivo)
         norma = torch.zeros((), dtype=torch.float32, device=self.dispositivo)
-        finito = validos > 0
-        if finito:
+        # Un lote sin objetivos (todo enmascarado) no es un fallo numérico.
+        motivo = "sin_objetivos" if validos == 0 else None
+        escala_previa = self.escalador.get_scale() if self.escalador else None
+        if validos > 0:
             self.modelo.train()
             self.optimizador.zero_grad(set_to_none=True)
             for xm, ym in zip(x.split(cfg.micro_lote), y.split(cfg.micro_lote), strict=True):
@@ -208,8 +225,8 @@ class Entrenador:
             if self.escalador:
                 self.escalador.unscale_(self.optimizador)
             norma = torch.nn.utils.clip_grad_norm_(self.modelo.parameters(), cfg.recorte)
-            finito = bool(torch.isfinite(norma) & torch.isfinite(perdida))
-            if finito:
+            motivo = clasificar_salto(bool(torch.isfinite(perdida)), bool(torch.isfinite(norma)), escala_previa)
+            if motivo is None:
                 if self.escalador:
                     self.escalador.step(self.optimizador)
                 else:
@@ -222,14 +239,18 @@ class Entrenador:
             torch.cuda.synchronize()
         segundos = time.perf_counter() - inicio
 
-        saltado = not finito
+        saltado = motivo is not None
         estado.paso += 1
         # La posición avanza también en un paso saltado: repetir el mismo lote lo saltaría para siempre.
         estado.muestras += global_
         if saltado:
             estado.saltados += 1
-            # Un lote sin objetivos (todo enmascarado) no es un fallo numérico.
-            estado.consecutivos = estado.consecutivos + 1 if validos else 0
+            # Solo los no finitos reales acercan al aborto; un desbordamiento del escalador deja la
+            # racha como estaba y un lote sin objetivos la corta.
+            if motivo == "no_finito":
+                estado.consecutivos += 1
+            elif motivo == "sin_objetivos":
+                estado.consecutivos = 0
         else:
             estado.tokens += validos
             estado.consecutivos = 0
@@ -239,7 +260,8 @@ class Entrenador:
             "lr": lr, "norma_gradiente": float(norma) if math.isfinite(float(norma)) else None,
             "tokens_validos": validos,
             "tokens_s": validos / segundos if segundos > 0 else None, "segundos_paso": segundos,
-            "saltado": saltado, "saltados_total": estado.saltados, "muestras": estado.muestras,
+            "saltado": saltado, "motivo_salto": motivo, "saltados_total": estado.saltados,
+            "muestras": estado.muestras,
             "escala_fp16": self.escalador.get_scale() if self.escalador else None,
             **_memoria_proceso_mib(),
         }
@@ -300,7 +322,9 @@ class Entrenador:
             "huella_datos": self.conjunto.huella,
             "huella_muestras": self.conjunto.huella_muestras(),
             "huella_pesos": huella_pesos(self.modelo),
-            "versiones": {"torch": torch.__version__, "numpy": np.__version__},
+            # Solo informativo: reanudar en otro dispositivo es legítimo, pero no es idéntico bit a bit.
+            "dispositivo": self.dispositivo.type,
+            "versiones": {"torch": str(torch.__version__), "numpy": str(np.__version__)},
             "commit": _commit(),
         })
         self._guardado_en = self.estado.paso
@@ -311,9 +335,10 @@ class Entrenador:
         anterior = json.loads(punto["configuracion"])
         actual = asdict(self.cfg)
         # Solo se exige lo que cambiaría la trayectoria; alargar `pasos` o los intervalos es legítimo.
+        # `trozo_perdida` cambia el orden de la suma de la entropía cruzada y con ello los últimos bits.
         for clave in ("modelo", "semilla", "micro_lote", "acumulacion", "contexto", "precision",
                       "lr", "lr_minimo_ratio", "calentamiento", "beta1", "beta2", "epsilon_adam",
-                      "weight_decay", "recorte"):
+                      "weight_decay", "recorte", "trozo_perdida"):
             if anterior[clave] != actual[clave]:
                 raise ValueError(f"El punto de control se hizo con otra configuración: {clave}")
         if punto["huella_datos"] != self.conjunto.huella or punto["huella_muestras"] != self.conjunto.huella_muestras():

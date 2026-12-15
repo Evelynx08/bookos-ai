@@ -1,8 +1,12 @@
-# RTX 4060 (Ada, capacidad 8.9): BF16 nativo. Sustituye cu128 por la rueda CUDA que ofrezca
-# https://download.pytorch.org/whl/ para la versión de torch fijada y verifícala con
+# RTX 4060 (Ada, capacidad 8.9): BF16 nativo.
+# El índice cu128 solo llega a torch 2.11.0, así que no contiene la versión fijada abajo; la ronda 0
+# del Ciclo 1 comprobó que torch 2.15.0 está en cu132. Esa comprobación NO se repitió en la ronda 1
+# (sin red en la sesión): antes de instalar, confirma en el sobremesa que el índice la ofrece y que el
+# controlador admite CUDA 13.2 (`nvidia-smi`). Si no lo admite, usa cu130 con torch 2.14.1 y cambia
+# la línea de abajo. Verifica el resultado con
 #   python -m zenith_lm.entorno
 # Instalar con:
-#   uv pip install --python zenith-lm/.venv/bin/python --index-url https://download.pytorch.org/whl/cu128 -r zenith-lm/requisitos/cuda.txt
+#   uv pip install --python zenith-lm/.venv/bin/python --index-url https://download.pytorch.org/whl/cu132 -r zenith-lm/requisitos/cuda.txt
 torch==2.15.0
 numpy
 tokenizers

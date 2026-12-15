@@ -15,12 +15,14 @@ MODULO = 61
 
 def escribir_cadena(directorio: Path, nombre: str, vocabulario: int, inicio: int, longitud: int,
                     idioma: str | None = None, mascara=None) -> None:
-    """Tokens con una regla determinista aprendible: siguiente = (5·anterior + 3) mod 61."""
+    """Tokens con una regla determinista aprendible: siguiente = (2·anterior + 3) mod 61."""
     if vocabulario < MODULO:
         raise ValueError("El vocabulario debe cubrir los 61 símbolos de la regla")
     pasos = [inicio]
+    # Los inicios 1 y 29 comparten las 60 transiciones. El desfase de 3 impide que sus
+    # ventanas de paso 32 empiecen en la misma fase, porque mcd(32, 60) = 4.
     for _ in range(longitud - 1):
-        pasos.append((5 * pasos[-1] + 3) % MODULO)
+        pasos.append((2 * pasos[-1] + 3) % MODULO)
     entrada = escribir_fragmento(directorio, nombre, np.array(pasos), mascara=mascara, idioma=idioma)
     escribir_indice(directorio, [entrada], vocabulario)
 

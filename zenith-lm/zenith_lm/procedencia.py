@@ -21,8 +21,11 @@ def evaluar(fuente: dict) -> tuple[str, str]:
     """Clasifica una fuente en uno de `ESTADOS`.
 
     aprobada: licencias y evidencia conformes y sin obligaciones. condicionada: conformes, pero con
-    una obligación que el corpus debe cumplir (atribución CC BY 4.0). pendiente: cuarentena, falta
-    una decisión sobre los derechos de contenido. rechazada: fuera de la política.
+    una obligación que el corpus debe cumplir (atribución CC BY 4.0). pendiente: cuarentena, hay
+    duda sobre los derechos (licencia sin declarar, lote sin verificar, web rastreada) y puede
+    resolverse con evidencia. rechazada: fuera de la política (licencia declarada e incompatible) o
+    sin evidencia, revisión o atribución que la sostengan. Dudar no es rechazar: una fuente dudosa
+    no se lee, pero tampoco se descarta sin que alguien la revise.
     """
     coleccion = fuente.get("licencia_coleccion")
     contenido = fuente.get("licencia_contenido")
@@ -42,6 +45,8 @@ def evaluar(fuente: dict) -> tuple[str, str]:
         return "rechazada", "Falta evidencia fechada y comprobable"
     if fecha > date.today() or not (propia or (url.scheme == "https" and url.hostname)):
         return "rechazada", "Falta evidencia fechada y comprobable"
+    if coleccion is None:
+        return "pendiente", "Licencia de colección sin declarar"
     if not isinstance(coleccion, str) or coleccion not in PERMITIDAS:
         return "rechazada", "Licencia de colección fuera de la política"
     if contenido is not None and (not isinstance(contenido, str) or contenido not in PERMITIDAS):
@@ -49,9 +54,11 @@ def evaluar(fuente: dict) -> tuple[str, str]:
     if fuente.get("tipo") == "web_rastreada":
         return "pendiente", "La ficha de colección no acredita los derechos de cada página"
     if fuente.get("verificacion_pendiente", False) is not False:
-        return "rechazada", "Falta verificar el alcance o los derechos del lote"
-    if contenido is None or contenido == "ODC-By-1.0":
-        return "rechazada", "Licencia del contenido fuera de la política o sin acreditar"
+        return "pendiente", "Falta verificar el alcance o los derechos del lote"
+    if contenido is None:
+        return "pendiente", "Licencia del contenido sin acreditar"
+    if contenido == "ODC-By-1.0":
+        return "rechazada", "ODC-By licencia la base de datos, no el contenido"
     if not isinstance(revision, str) or not re.fullmatch(r"[0-9a-f]{40}|sha256:[0-9a-f]{64}", revision):
         return "rechazada", "Falta fijar el lote con un commit o su huella SHA-256"
     if "CC-BY-4.0" in (coleccion, contenido):

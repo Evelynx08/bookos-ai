@@ -16,9 +16,14 @@ class Procedencia(unittest.TestCase):
         base = FUENTE
         for licencia in ("Apache-2.0", "MIT", "CC0-1.0"):
             self.assertEqual(evaluar(dict(base, licencia_contenido=licencia))[0], "aprobada")
-        for licencia in (None, "CC-BY-SA-4.0", "CC-BY-NC-4.0", "CC-BY-ND-4.0",
+        for licencia in ("CC-BY-SA-4.0", "CC-BY-NC-4.0", "CC-BY-ND-4.0",
                          "GPL-3.0-only", "Gemma-ToS", "Llama-Community", "ODC-By-1.0"):
             self.assertEqual(evaluar(dict(base, licencia_contenido=licencia))[0], "rechazada")
+        # Sin declarar no es incompatible: cuarentena hasta que alguien aporte la licencia.
+        self.assertEqual(evaluar(dict(base, licencia_contenido=None))[0], "pendiente")
+        self.assertEqual(evaluar(dict(base, licencia_coleccion=None))[0], "pendiente")
+        # Una licencia declarada e incompatible sigue siendo un rechazo.
+        self.assertEqual(evaluar(dict(base, licencia_coleccion="CC-BY-SA-4.0"))[0], "rechazada")
         self.assertEqual(evaluar(dict(base, fecha_evidencia=""))[0], "rechazada")
         self.assertEqual(evaluar(dict(base, evidencia="https://"))[0], "rechazada")
         self.assertEqual(evaluar(dict(base, evidencia=123))[0], "rechazada")
@@ -37,12 +42,14 @@ class Procedencia(unittest.TestCase):
                 self.assertEqual(evaluar(dict(FUENTE, revision=revision))[0], "rechazada")
         self.assertEqual(evaluar(dict(FUENTE, revision="sha256:" + "b" * 64))[0], "aprobada")
 
-    def test_verificacion_pendiente_bloquea_incluso_con_licencia(self):
+    def test_verificacion_pendiente_deja_en_cuarentena_incluso_con_licencia(self):
         for pendiente in (True, "false", None):
             with self.subTest(pendiente=pendiente):
                 estado, motivo = evaluar(dict(FUENTE, verificacion_pendiente=pendiente))
-                self.assertEqual(estado, "rechazada")
+                self.assertEqual(estado, "pendiente")
                 self.assertIn("verificar", motivo)
+                with self.assertRaises(PermissionError):
+                    exigir_leible(dict(FUENTE, verificacion_pendiente=pendiente))
 
     def test_atribucion_obligatoria_para_cc_by_en_ambos_niveles(self):
         for campo in ("licencia_coleccion", "licencia_contenido"):
@@ -64,8 +71,12 @@ class Procedencia(unittest.TestCase):
                          {"catalog-dogc-ca", "catalog-dogv-ca", "catalog-les-corts-ca"})
         self.assertEqual({i for i, estado in estados.items() if estado == "condicionada"},
                          {"alia-dogv-es", "carpentries-shell-en"})
-        self.assertEqual(estados["bookos-acciones-existentes"], "rechazada")
-        self.assertEqual(estados["fineweb-2-es-ca"], "pendiente")
+        # En cuarentena: hay duda sobre los derechos, no una licencia incompatible.
+        self.assertEqual({i for i, estado in estados.items() if estado == "pendiente"},
+                         {"bookos-acciones-existentes", "fineweb-2-es-ca", "catalog-completo", "lexboe-es",
+                          "pressbooks-en", "pg19-en"})
+        self.assertEqual({i for i, estado in estados.items() if estado == "rechazada"},
+                         {"wikipedia-es-ca-en"})
         self.assertTrue(set(estados.values()) <= set(ESTADOS))
 
     def test_el_pipeline_solo_lee_fuentes_aprobadas_o_condicionadas(self):

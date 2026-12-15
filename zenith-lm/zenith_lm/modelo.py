@@ -49,7 +49,8 @@ def rotar(x: torch.Tensor, coseno: torch.Tensor, seno: torch.Tensor) -> torch.Te
 
 
 def _suma_ce(oculto: torch.Tensor, embedding: torch.Tensor, etiquetas: torch.Tensor) -> torch.Tensor:
-    logits = F.linear(oculto, embedding).float()
+    logits = F.linear(oculto, embedding)
+    logits = logits.to(_precision_calculo(logits))
     return F.cross_entropy(logits, etiquetas, ignore_index=IGNORAR, reduction="sum")
 
 
@@ -158,7 +159,7 @@ class ZenithModelo(nn.Module):
         oculto = self.ocultos(ids).reshape(-1, self.cfg.dim)
         etiquetas = etiquetas.reshape(-1)
         embedding = self.peso("token_embd.weight")
-        suma = torch.zeros((), dtype=torch.float32, device=oculto.device)
+        suma = oculto.new_zeros((), dtype=_precision_calculo(oculto))
         for h, y in zip(oculto.split(trozo), etiquetas.split(trozo), strict=True):
             if torch.is_grad_enabled():
                 suma = suma + checkpoint(_suma_ce, h, embedding, y, use_reentrant=False)

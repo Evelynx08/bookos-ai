@@ -3,6 +3,7 @@
 import json
 import math
 import os
+import pickle
 import struct
 import subprocess
 import sys
@@ -19,7 +20,8 @@ import torch
 import test_exportacion
 from zenith_lm import entorno, modelo as modelo_pt, punto_control, referencia
 from zenith_lm.configuracion import PRESETS, ConfigZenith, presupuesto_entrenamiento, tabla_entrenamiento
-from zenith_lm.entrenamiento import ConfigEntrenamiento, Entrenador, ErrorNumerico, huella_pesos
+from zenith_lm.entrenamiento import (ConfigEntrenamiento, Entrenador, ErrorNumerico, clasificar_salto,
+                                      huella_pesos)
 from zenith_lm.humo import escribir_cadena
 from zenith_lm.lotes import IGNORAR, ConjuntoTokens, escribir_fragmento, escribir_indice
 from zenith_lm.modelo import ZenithModelo
@@ -130,6 +132,15 @@ class Gradientes(unittest.TestCase):
 
     def test_diferencias_finitas_en_fp64(self):
         m, _ = modelo_con_pesos_de_numpy(self.cfg, np.float64)
+        with torch.no_grad():
+            suma, validos = m.suma_perdida(self.ids, self.etiquetas, trozo=5)
+            mascara = self.etiquetas != IGNORAR
+            logits = m(self.ids)[mascara]
+            elegidos = logits.gather(1, self.etiquetas[mascara][:, None]).squeeze(1)
+            esperado = (logits.logsumexp(dim=-1) - elegidos).sum()
+            self.assertEqual(suma.dtype, torch.float64)
+            self.assertEqual(int(validos), int(mascara.sum()))
+            torch.testing.assert_close(suma, esperado, atol=1e-12, rtol=0)
         analiticos = self._gradientes(m)
         azar = np.random.default_rng(3)
 
@@ -181,6 +192,7 @@ class Gradientes(unittest.TestCase):
             with torch.autocast("cpu", dtype=torch.bfloat16):
                 suma16, validos16 = m.suma_perdida(self.ids, self.etiquetas)
         self.assertTrue(torch.isfinite(suma16))
+        self.assertEqual(suma16.dtype, torch.float32)
         self.assertEqual(int(validos), int(validos16))
         self.assertLess(abs(float(suma - suma16) / int(validos)), 0.05)
 
@@ -254,6 +266,14 @@ class Entrenamiento(unittest.TestCase):
             escribir_cadena(raiz / "val", "v", 64, inicio=29, longitud=1024, idioma="es")
             cfg = config_diminuta(raiz / "train", raiz / "salida", datos_validacion=str(raiz / "val"))
             entrenador = Entrenador(cfg)
+            validacion = ConjuntoTokens(raiz / "val", 32, 7)
+            ventanas_train = [entrenador.conjunto.ventana(i) for i in range(entrenador.conjunto.n_muestras)]
+            ventanas_val = [validacion.ventana(i) for i in range(validacion.n_muestras)]
+            self.assertTrue({tuple(x) for x, _ in ventanas_train}.isdisjoint(tuple(x) for x, _ in ventanas_val))
+            pares_train = {(a, b) for x, y in ventanas_train for a, b in zip(x, y, strict=True)}
+            pares_val = {(a, b) for x, y in ventanas_val for a, b in zip(x, y, strict=True)}
+            self.assertEqual(len(pares_train), 60)
+            self.assertEqual(pares_train, pares_val)
             self.assertLess(sum(p.numel() for p in entrenador.modelo.parameters()), 1_000_000)
             inicio = time.perf_counter()
             primera = entrenador.paso()
@@ -263,8 +283,10 @@ class Entrenamiento(unittest.TestCase):
             registros = [json.loads(l) for l in (raiz / "salida/metricas.jsonl").read_text().splitlines()]
             ultimo = [r for r in registros if "perdida" in r][-1]
             self.assertLess(ultimo["perdida"], 0.05)
-            validacion = entrenador.evaluar(ConjuntoTokens(raiz / "val", 32, 7))
-            self.assertLess(validacion["es"]["perdida"], 0.05)
+            self.assertLess(entrenador.evaluar(validacion)["es"]["perdida"], 0.05)
+            completa = entrenador.evaluar(validacion, max_por_idioma=validacion.n_muestras)
+            self.assertEqual(completa["es"]["tokens"], validacion.n_muestras * validacion.contexto)
+            self.assertLess(completa["es"]["perdida"], 0.05)
             self.assertEqual(entrenador.estado.saltados, 0)
             # Cada métrica pedida está en el registro.
             for clave in ("perplexity", "lr", "norma_gradiente", "tokens_s", "segundos_paso", "ram_mib"):
@@ -335,6 +357,17 @@ class Entrenamiento(unittest.TestCase):
             with self.assertRaises(ErrorNumerico):
                 e.paso()
 
+    def test_un_desbordamiento_fp16_se_salta_sin_acercar_al_aborto_pero_un_nan_real_si(self):
+        # fp16 solo se admite en CUDA, así que se prueba la regla pura que usa el bucle.
+        self.assertIsNone(clasificar_salto(True, True, 65536.0))
+        self.assertEqual(clasificar_salto(True, False, 65536.0), "desbordamiento_fp16")
+        # Sin escalador o con la escala agotada no hay nada que reducir: es un fallo real.
+        self.assertEqual(clasificar_salto(True, False, None), "no_finito")
+        self.assertEqual(clasificar_salto(True, False, 1.0), "no_finito")
+        # El escalador no toca la pérdida: si no es finita, el fallo es del modelo.
+        self.assertEqual(clasificar_salto(False, True, 65536.0), "no_finito")
+        self.assertEqual(clasificar_salto(False, False, 65536.0), "no_finito")
+
     def test_un_lote_sin_objetivos_no_cuenta_como_fallo_numerico(self):
         with TemporaryDirectory() as d:
             raiz = Path(d)
@@ -378,10 +411,15 @@ class PuntosDeControl(unittest.TestCase):
                 a = punto_control.cargar(raiz / "s" / punto_control.nombre(paso))
                 b = punto_control.cargar(raiz / "s2" / punto_control.nombre(paso))
                 self.assertEqual(a["huella_pesos"], b["huella_pesos"])
+                self.assertEqual(a["estado"], b["estado"])
+                self.assertEqual(a["optimizador"]["param_groups"], b["optimizador"]["param_groups"])
                 for estado_a, estado_b in zip(a["optimizador"]["state"].values(),
                                               b["optimizador"]["state"].values(), strict=True):
                     for clave in ("exp_avg", "exp_avg_sq", "step"):
                         torch.testing.assert_close(estado_a[clave], estado_b[clave], atol=0, rtol=0)
+                        self.assertEqual(estado_a[clave].numpy().tobytes(), estado_b[clave].numpy().tobytes())
+            corte = punto_control.cargar(raiz / "s2" / punto_control.nombre(6))
+            torch.testing.assert_close(corte["rng"]["cpu"], b["rng"]["cpu"], atol=0, rtol=0)
 
     def test_rechaza_puntos_manipulados_incompletos_o_de_otra_configuracion(self):
         with TemporaryDirectory() as d:
@@ -391,7 +429,7 @@ class PuntosDeControl(unittest.TestCase):
             e.entrenar(2)
             ruta = e.guardar()
             Entrenador(cfg).restaurar(ruta)
-            for cambios in ({"lr": 1e-3}, {"semilla": 8}, {"micro_lote": 2}):
+            for cambios in ({"lr": 1e-3}, {"semilla": 8}, {"micro_lote": 2}, {"trozo_perdida": 16}):
                 with self.subTest(cambios=cambios), self.assertRaisesRegex(ValueError, "configuración"):
                     Entrenador(replace(cfg, **cambios)).restaurar(ruta)
             Entrenador(replace(cfg, pasos=500, cada_punto_control=10)).restaurar(ruta)
@@ -404,6 +442,10 @@ class PuntosDeControl(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "incompleto"):
                 punto_control.cargar(ruta)
             self.assertIsNone(punto_control.ultimo(raiz / "s"))
+            incompatible = raiz / "metadatos-antiguos.pt"
+            punto_control.guardar(incompatible, {"versiones": {"torch": torch.torch_version.TorchVersion("2.15")}})
+            with self.assertRaisesRegex(pickle.UnpicklingError, "TorchVersion"):
+                punto_control.cargar(incompatible)
 
     def test_restaura_posicion_estado_y_pesos(self):
         with TemporaryDirectory() as d:
@@ -418,6 +460,10 @@ class PuntosDeControl(unittest.TestCase):
             self.assertEqual(otro.estado.muestras, 5 * 8)
             self.assertEqual(huella_pesos(otro.modelo), huella_pesos(e.modelo))
             self.assertEqual(punto_control.ultimo(raiz / "s"), ruta)
+            contenido = punto_control.cargar(ruta)
+            self.assertEqual(contenido["dispositivo"], "cpu")
+            self.assertIs(type(contenido["versiones"]["torch"]), str)
+            self.assertEqual(contenido["versiones"]["torch"], str(torch.__version__))
 
 
 class Exportacion(unittest.TestCase):

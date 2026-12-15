@@ -13,6 +13,5 @@
   "cada_punto_control": 25,
   "precision": "fp16",
   "recomputar": true,
-  "dispositivo": "cuda",
-  "nan_max_consecutivos": 50
+  "dispositivo": "cuda"
 }

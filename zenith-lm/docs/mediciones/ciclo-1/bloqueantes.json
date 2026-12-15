@@ -1,0 +1,161 @@
+{
+  "entorno": {
+    "python": "3.14.10",
+    "plataforma": "Linux-7.3.3-200.fc44.x86_64-x86_64-with-glibc2.43",
+    "numpy": "2.5.3",
+    "tokenizers": "0.23.3",
+    "torch": "2.15.0+cpu",
+    "ram_mib": {
+      "total": 31581,
+      "disponible": 15294
+    },
+    "disco_libre_mib": 118809,
+    "cuda": {
+      "compilado": null,
+      "disponible": false,
+      "dispositivos": []
+    },
+    "hilos_cpu": 2
+  },
+  "gradientes": {
+    "con_redondeo_fp32": {
+      "diferencias": 105,
+      "fallos": 105,
+      "max_error_absoluto": 0.04992398199208019,
+      "max_error_sobre_tolerancia": 1360299.5773095936
+    },
+    "fp64": {
+      "diferencias": 105,
+      "fallos": 0,
+      "max_error_absoluto": 1.3400223118631427e-10,
+      "max_error_sobre_tolerancia": 0.012507011956197606
+    }
+  },
+  "aprendizaje": {
+    "regla_anterior": {
+      "parametros": 20672,
+      "pasos": 300,
+      "saltados": 0,
+      "segundos": 2.339269760002935,
+      "tokens": 76800,
+      "perdida_inicial": 4.180665493011475,
+      "perdida_entrenamiento_final": 0.0013079557102173567,
+      "lr": {
+        "1": 0.00030000000000000003,
+        "10": 0.003,
+        "11": 0.003,
+        "150": 0.0017376861595306047,
+        "300": 0.0003000792142427973
+      },
+      "norma_gradiente_inicial": 1.4728302955627441,
+      "ventanas_train": 127,
+      "ventanas_val": 31,
+      "transiciones_train": 30,
+      "transiciones_val": 30,
+      "transiciones_val_vistas": 0,
+      "ventanas_iguales": 0,
+      "validacion_prueba": {
+        "perdida": 3.5342874825000763,
+        "tokens": 256,
+        "perplexity": 34.27058761948449
+      },
+      "validacion_completa": {
+        "perdida": 3.5339546511250157,
+        "tokens": 992,
+        "perplexity": 34.2591831906641
+      }
+    },
+    "regla_corregida": {
+      "parametros": 20672,
+      "pasos": 300,
+      "saltados": 0,
+      "segundos": 2.29771791299936,
+      "tokens": 76800,
+      "perdida_inicial": 4.205075740814209,
+      "perdida_entrenamiento_final": 0.002222613897174597,
+      "lr": {
+        "1": 0.00030000000000000003,
+        "10": 0.003,
+        "11": 0.003,
+        "150": 0.0017376861595306047,
+        "300": 0.0003000792142427973
+      },
+      "norma_gradiente_inicial": 1.105234980583191,
+      "ventanas_train": 127,
+      "ventanas_val": 31,
+      "transiciones_train": 60,
+      "transiciones_val": 60,
+      "transiciones_val_vistas": 60,
+      "ventanas_iguales": 0,
+      "validacion_prueba": {
+        "perdida": 0.00225234663230367,
+        "tokens": 256,
+        "perplexity": 1.002254885070436
+      },
+      "validacion_completa": {
+        "perdida": 0.0022521915905658278,
+        "tokens": 992,
+        "perplexity": 1.0022547296791091
+      }
+    }
+  },
+  "reanudacion": {
+    "procesos": {
+      "continua": {
+        "pid": 13,
+        "paso": 12,
+        "tokens": 3072,
+        "saltados": 0,
+        "huella_pesos": "d952c209974addb43357743aba2fe1ca14071f9a764a9ac45b8a31c14f7f48a3"
+      },
+      "corte": {
+        "pid": 18,
+        "paso": 6,
+        "tokens": 1536,
+        "saltados": 0,
+        "huella_pesos": "a8542cff1a66eedb3fc2a86cb344f902b82aef0fd5e6104ead9fd2075443f490"
+      },
+      "reanudada": {
+        "pid": 22,
+        "paso": 12,
+        "tokens": 3072,
+        "saltados": 0,
+        "huella_pesos": "d952c209974addb43357743aba2fe1ca14071f9a764a9ac45b8a31c14f7f48a3"
+      }
+    },
+    "coincidencias": {
+      "6": {
+        "contadores": {
+          "paso": 6,
+          "muestras": 48,
+          "tokens": 1536,
+          "saltados": 0,
+          "consecutivos": 0
+        },
+        "versiones": {
+          "torch": "2.15.0+cpu",
+          "numpy": "2.5.3"
+        },
+        "pesos_sha256": "a8542cff1a66eedb3fc2a86cb344f902b82aef0fd5e6104ead9fd2075443f490",
+        "adamw_sha256": "713841dd873c9aa945a6dc385df471b795b81cc0412651f503805545a57cc2a6",
+        "rng_partida_sha256": "23424a910280e613cb8ed7be09ac87c010783346bcab17a4c1dad860a9c35755"
+      },
+      "12": {
+        "contadores": {
+          "paso": 12,
+          "muestras": 96,
+          "tokens": 3072,
+          "saltados": 0,
+          "consecutivos": 0
+        },
+        "versiones": {
+          "torch": "2.15.0+cpu",
+          "numpy": "2.5.3"
+        },
+        "pesos_sha256": "d952c209974addb43357743aba2fe1ca14071f9a764a9ac45b8a31c14f7f48a3",
+        "adamw_sha256": "8eae3fa9b4ce951af121571174963dab2b3d30113942ed1cc8b53e68577cecbd",
+        "rng_partida_sha256": "23424a910280e613cb8ed7be09ac87c010783346bcab17a4c1dad860a9c35755"
+      }
+    }
+  }
+}

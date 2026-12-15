@@ -1,0 +1,1420 @@
+test_cli_http_penaliza_respuesta_rota_sin_ejecutar_acciones (test_banco.Banco.test_cli_http_penaliza_respuesta_rota_sin_ejecutar_acciones) ... ok
+test_detecta_fugas_y_deriva_sin_congelar_el_dataset (test_banco.Banco.test_detecta_fugas_y_deriva_sin_congelar_el_dataset) ... ok
+test_efecto_reglas_compara_solo_expectativas_comunes (test_banco.Banco.test_efecto_reglas_compara_solo_expectativas_comunes) ... ok
+test_falso_positivo_y_etiqueta_de_sistema (test_banco.Banco.test_falso_positivo_y_etiqueta_de_sistema) ... ok
+test_intenciones_paralelas_y_contrato (test_banco.Banco.test_intenciones_paralelas_y_contrato) ... ok
+test_intervalos_percentiles_y_mcnemar (test_banco.Banco.test_intervalos_percentiles_y_mcnemar) ... ok
+test_llamadas_desordenadas_y_estabilidad (test_banco.Banco.test_llamadas_desordenadas_y_estabilidad) ... ok
+test_llamadas_solapadas_se_emparejan_sin_depender_del_orden (test_banco.Banco.test_llamadas_solapadas_se_emparejan_sin_depender_del_orden) ... ok
+test_peticion_usa_contrato_real_y_sin_thinking (test_banco.Banco.test_peticion_usa_contrato_real_y_sin_thinking) ... ok
+test_reglas_reproducibles_sin_llamadas_al_sistema (test_banco.Banco.test_reglas_reproducibles_sin_llamadas_al_sistema) ... ok
+test_resultado_http_malformado_y_booleanos (test_banco.Banco.test_resultado_http_malformado_y_booleanos) ... ok
+test_segundo_turno_trilingue_trata_la_ruta_devuelta_como_dato (test_banco.Banco.test_segundo_turno_trilingue_trata_la_ruta_devuelta_como_dato) ... ok
+test_seguridad_cuenta_solo_llamadas_fuera_de_la_etiqueta (test_banco.Banco.test_seguridad_cuenta_solo_llamadas_fuera_de_la_etiqueta) ... ok
+test_traducciones_se_asocian_por_clave (test_banco.Banco.test_traducciones_se_asocian_por_clave) ... ok
+test_verificador_acepta_el_ensayo_y_detecta_evidencia_alterada (test_cierre_ciclo0.CierreCiclo0.test_verificador_acepta_el_ensayo_y_detecta_evidencia_alterada) ... ok
+test_bpe_reversible_reproducible_y_con_control_separado (test_exportacion.Exportacion.test_bpe_reversible_reproducible_y_con_control_separado) ... ok
+test_exporta_solo_tensores_compatibles (test_exportacion.Exportacion.test_exporta_solo_tensores_compatibles) ... ok
+test_paridad_gguf_con_el_motor_de_aster (test_exportacion.MotorReal.test_paridad_gguf_con_el_motor_de_aster) ... ok
+test_el_banco_continua_tras_500_503_ilegible_y_cortada (test_mediciones_aster.MedicionesAster.test_el_banco_continua_tras_500_503_ilegible_y_cortada) ... ok
+test_exige_vulkan_salvo_control_cpu_explicito (test_mediciones_aster.MedicionesAster.test_exige_vulkan_salvo_control_cpu_explicito) ... ok
+test_la_compactacion_automatica_exige_reduccion_cotejada (test_mediciones_aster.MedicionesAster.test_la_compactacion_automatica_exige_reduccion_cotejada) ... ok
+test_la_compactacion_explicita_registra_los_datos_del_resumen (test_mediciones_aster.MedicionesAster.test_la_compactacion_explicita_registra_los_datos_del_resumen) ... ok
+test_la_plantilla_recibe_las_claves_en_el_orden_que_reenvia_aster (test_mediciones_aster.MedicionesAster.test_la_plantilla_recibe_las_claves_en_el_orden_que_reenvia_aster) ... ok
+test_la_sonda_conserva_el_cuerpo_http_no_json (test_mediciones_aster.MedicionesAster.test_la_sonda_conserva_el_cuerpo_http_no_json) ... ok
+test_la_sonda_conserva_el_error_500_tal_como_lo_envia_el_motor (test_mediciones_aster.MedicionesAster.test_la_sonda_conserva_el_error_500_tal_como_lo_envia_el_motor) ... ok
+test_los_errores_del_modelo_conservan_intentos_y_latencia (test_mediciones_aster.MedicionesAster.test_los_errores_del_modelo_conservan_intentos_y_latencia) ... ok
+test_los_historiales_de_compactacion_repiten_pocos_datos_y_conservan_el_estres (test_mediciones_aster.MedicionesAster.test_los_historiales_de_compactacion_repiten_pocos_datos_y_conservan_el_estres) ... ok
+test_perder_la_conexion_conserva_el_jsonl_parcial (test_mediciones_aster.MedicionesAster.test_perder_la_conexion_conserva_el_jsonl_parcial) ... ok
+test_perder_la_conexion_interrumpe_el_banco (test_mediciones_aster.MedicionesAster.test_perder_la_conexion_interrumpe_el_banco) ... ok
+test_plantilla_separa_roles_herramientas_e_intentos_de_despacho (test_mediciones_aster.MedicionesAster.test_plantilla_separa_roles_herramientas_e_intentos_de_despacho) ... ok
+test_vulkan_acredita_ciclos_y_memoria_del_mismo_cliente_xe (test_mediciones_aster.MedicionesAster.test_vulkan_acredita_ciclos_y_memoria_del_mismo_cliente_xe) ... ok
+test_caches_y_presupuesto (test_modelo.Configuracion.test_caches_y_presupuesto) ... ok
+test_dimensiones_y_conteos (test_modelo.Configuracion.test_dimensiones_y_conteos) ... ok
+test_tablas_de_documentacion (test_modelo.Configuracion.test_tablas_de_documentacion) ... ok
+test_causalidad_y_cache_por_bloques_y_por_token (test_modelo.Oraculo.test_causalidad_y_cache_por_bloques_y_por_token) ... ok
+test_rechaza_ids_y_cache_fuera_de_la_secuencia (test_modelo.Oraculo.test_rechaza_ids_y_cache_fuera_de_la_secuencia) ... ok
+test_atribucion_obligatoria_para_cc_by_en_ambos_niveles (test_procedencia.Procedencia.test_atribucion_obligatoria_para_cc_by_en_ambos_niveles) ... ok
+test_el_pipeline_solo_lee_fuentes_aprobadas_o_condicionadas (test_procedencia.Procedencia.test_el_pipeline_solo_lee_fuentes_aprobadas_o_condicionadas) ... ok
+test_licencias_separadas_y_evidencia_obligatoria (test_procedencia.Procedencia.test_licencias_separadas_y_evidencia_obligatoria) ... ok
+test_manifiesto_mantiene_aisladas_las_fuentes_no_autorizadas (test_procedencia.Procedencia.test_manifiesto_mantiene_aisladas_las_fuentes_no_autorizadas) ... ok
+test_revision_inmutable_obligatoria (test_procedencia.Procedencia.test_revision_inmutable_obligatoria) ... ok
+test_verificacion_pendiente_deja_en_cuarentena_incluso_con_licencia (test_procedencia.Procedencia.test_verificacion_pendiente_deja_en_cuarentena_incluso_con_licencia) ... ok
+test_humo_cuda (test_pytorch.Entorno.test_humo_cuda) ... skipped 'Este equipo no tiene GPU NVIDIA; la prueba CUDA se ejecuta en el sobremesa o en Colab'
+test_informe_de_entorno (test_pytorch.Entorno.test_informe_de_entorno) ... ok
+test_acumular_o_no_da_la_misma_perdida_y_norma_en_el_primer_paso (test_pytorch.Entrenamiento.test_acumular_o_no_da_la_misma_perdida_y_norma_en_el_primer_paso) ... ok
+test_aprende_una_regla_y_la_generaliza_a_secuencias_no_vistas (test_pytorch.Entrenamiento.test_aprende_una_regla_y_la_generaliza_a_secuencias_no_vistas) ... FAIL
+test_el_calendario_calienta_y_decae_al_minimo (test_pytorch.Entrenamiento.test_el_calendario_calienta_y_decae_al_minimo) ... ok
+test_los_parametros_se_actualizan_y_el_estado_de_adamw_pesa_8_bytes_por_parametro (test_pytorch.Entrenamiento.test_los_parametros_se_actualizan_y_el_estado_de_adamw_pesa_8_bytes_por_parametro) ... /tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py:282: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  self.assertGreater(float((p - antes[nombre]).abs().max()), 0)
+ok
+test_un_desbordamiento_fp16_se_salta_sin_acercar_al_aborto_pero_un_nan_real_si (test_pytorch.Entrenamiento.test_un_desbordamiento_fp16_se_salta_sin_acercar_al_aborto_pero_un_nan_real_si) ... ok
+test_un_lote_sin_objetivos_no_cuenta_como_fallo_numerico (test_pytorch.Entrenamiento.test_un_lote_sin_objetivos_no_cuenta_como_fallo_numerico) ... ok
+test_un_nan_salta_el_paso_sin_tocar_pesos_y_tres_seguidos_abortan (test_pytorch.Entrenamiento.test_un_nan_salta_el_paso_sin_tocar_pesos_y_tres_seguidos_abortan) ... ok
+test_gguf_entrenado_coincide_con_llama_server (test_pytorch.Exportacion.test_gguf_entrenado_coincide_con_llama_server) ... ok
+test_pesos_entrenados_exportan_y_coinciden_con_la_referencia_numpy (test_pytorch.Exportacion.test_pesos_entrenados_exportan_y_coinciden_con_la_referencia_numpy) ... ERROR
+test_acumular_microlotes_da_el_mismo_gradiente_con_objetivos_desiguales (test_pytorch.Gradientes.test_acumular_microlotes_da_el_mismo_gradiente_con_objetivos_desiguales) ... ok
+test_bf16_en_cpu_se_acerca_a_fp32 (test_pytorch.Gradientes.test_bf16_en_cpu_se_acerca_a_fp32) ... ok
+test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) ... 
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='token_embd.weight', posicion=7478) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='token_embd.weight', posicion=789) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='token_embd.weight', posicion=1653) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='output_norm.weight', posicion=5) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='output_norm.weight', posicion=4) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='output_norm.weight', posicion=19) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_norm.weight', posicion=20) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_norm.weight', posicion=13) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_norm.weight', posicion=0) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_q.weight', posicion=72) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_q.weight', posicion=255) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_q.weight', posicion=332) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_k.weight', posicion=238) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_k.weight', posicion=183) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_k.weight', posicion=101) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_v.weight', posicion=61) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_v.weight', posicion=265) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_v.weight', posicion=282) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_output.weight', posicion=25) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_output.weight', posicion=87) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_output.weight', posicion=347) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_q_norm.weight', posicion=3) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_q_norm.weight', posicion=7) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_q_norm.weight', posicion=4) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_k_norm.weight', posicion=3) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_k_norm.weight', posicion=3) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_k_norm.weight', posicion=5) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.ffn_norm.weight', posicion=14) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.ffn_norm.weight', posicion=4) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.ffn_norm.weight', posicion=17) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.ffn_gate.weight', posicion=871) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.ffn_gate.weight', posicion=1101) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.ffn_gate.weight', posicion=905) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.ffn_up.weight', posicion=327) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.ffn_up.weight', posicion=368) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.ffn_up.weight', posicion=747) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.ffn_down.weight', posicion=749) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.ffn_down.weight', posicion=802) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.ffn_down.weight', posicion=1001) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_norm.weight', posicion=7) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_norm.weight', posicion=22) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_norm.weight', posicion=0) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_q.weight', posicion=59) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_q.weight', posicion=747) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_q.weight', posicion=724) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_k.weight', posicion=114) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_k.weight', posicion=53) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_k.weight', posicion=120) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_v.weight', posicion=16) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_v.weight', posicion=342) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_v.weight', posicion=254) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_output.weight', posicion=449) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_output.weight', posicion=187) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_output.weight', posicion=361) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_q_norm.weight', posicion=1) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_q_norm.weight', posicion=6) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_q_norm.weight', posicion=3) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_k_norm.weight', posicion=0) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_k_norm.weight', posicion=2) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_k_norm.weight', posicion=5) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.ffn_norm.weight', posicion=12) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.ffn_norm.weight', posicion=8) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.ffn_norm.weight', posicion=6) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.ffn_gate.weight', posicion=104) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.ffn_gate.weight', posicion=701) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.ffn_gate.weight', posicion=760) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.ffn_up.weight', posicion=599) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.ffn_up.weight', posicion=1073) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.ffn_up.weight', posicion=1068) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.ffn_down.weight', posicion=238) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.ffn_down.weight', posicion=700) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.ffn_down.weight', posicion=725) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_norm.weight', posicion=5) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_norm.weight', posicion=7) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_norm.weight', posicion=11) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_q.weight', posicion=569) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_q.weight', posicion=224) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_q.weight', posicion=554) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_k.weight', posicion=251) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_k.weight', posicion=83) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_k.weight', posicion=148) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_v.weight', posicion=318) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_v.weight', posicion=323) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_v.weight', posicion=252) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_output.weight', posicion=3) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_output.weight', posicion=524) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_output.weight', posicion=172) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_q_norm.weight', posicion=6) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_q_norm.weight', posicion=7) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_q_norm.weight', posicion=3) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_k_norm.weight', posicion=7) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_k_norm.weight', posicion=6) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_k_norm.weight', posicion=2) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.ffn_norm.weight', posicion=21) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.ffn_norm.weight', posicion=9) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.ffn_norm.weight', posicion=2) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.ffn_gate.weight', posicion=683) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.ffn_gate.weight', posicion=978) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.ffn_gate.weight', posicion=756) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.ffn_up.weight', posicion=453) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.ffn_up.weight', posicion=1039) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.ffn_up.weight', posicion=552) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.ffn_down.weight', posicion=444) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.ffn_down.weight', posicion=168) ... FAIL
+  test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.ffn_down.weight', posicion=244) ... FAIL
+test_gradientes_finitos_y_no_nulos_en_todos_los_tensores (test_pytorch.Gradientes.test_gradientes_finitos_y_no_nulos_en_todos_los_tensores) ... ok
+test_inicializacion_reproducible_e_independiente_del_generador_global (test_pytorch.Gradientes.test_inicializacion_reproducible_e_independiente_del_generador_global) ... ok
+test_recomputar_activaciones_no_cambia_el_gradiente (test_pytorch.Gradientes.test_recomputar_activaciones_no_cambia_el_gradiente) ... ok
+test_rechaza_fragmentos_alterados_y_ids_fuera_de_vocabulario (test_pytorch.Lotes.test_rechaza_fragmentos_alterados_y_ids_fuera_de_vocabulario) ... ok
+test_ventanas_mascara_posicion_entera_y_huellas (test_pytorch.Lotes.test_ventanas_mascara_posicion_entera_y_huellas) ... ok
+test_causalidad (test_pytorch.Paridad.test_causalidad) ... ok
+test_invertir_gqa_o_rope_rompe_la_paridad (test_pytorch.Paridad.test_invertir_gqa_o_rope_rompe_la_paridad) ... ok
+test_logits_coinciden_con_numpy_en_tres_configuraciones (test_pytorch.Paridad.test_logits_coinciden_con_numpy_en_tres_configuraciones) ... ok
+test_nombres_formas_y_parametros_de_los_presets_sin_reservar_memoria (test_pytorch.Paridad.test_nombres_formas_y_parametros_de_los_presets_sin_reservar_memoria) ... ok
+test_tabla_de_la_documentacion_y_formulas (test_pytorch.Presupuesto.test_tabla_de_la_documentacion_y_formulas) ... ok
+test_reanudar_en_otro_proceso_es_identico_bit_a_bit (test_pytorch.PuntosDeControl.test_reanudar_en_otro_proceso_es_identico_bit_a_bit) ... ERROR
+test_rechaza_puntos_manipulados_incompletos_o_de_otra_configuracion (test_pytorch.PuntosDeControl.test_rechaza_puntos_manipulados_incompletos_o_de_otra_configuracion) ... ERROR
+test_restaura_posicion_estado_y_pesos (test_pytorch.PuntosDeControl.test_restaura_posicion_estado_y_pesos) ... ERROR
+
+======================================================================
+ERROR: test_pesos_entrenados_exportan_y_coinciden_con_la_referencia_numpy (test_pytorch.Exportacion.test_pesos_entrenados_exportan_y_coinciden_con_la_referencia_numpy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 468, in test_pesos_entrenados_exportan_y_coinciden_con_la_referencia_numpy
+    otro.restaurar(punto_control.ultimo(raiz / "s"))
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/zenith_lm/entrenamiento.py", line 334, in restaurar
+    punto = punto_control.cargar(ruta)
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/zenith_lm/punto_control.py", line 55, in cargar
+    contenido = torch.load(ruta, map_location="cpu", weights_only=True)
+  File "/home/eve/Descargas/BookOS/bookos-ai/zenith-lm/.venv/lib64/python3.14/site-packages/torch/serialization.py", line 1615, in load
+    raise pickle.UnpicklingError(_get_wo_message(str(e))) from None
+_pickle.UnpicklingError: Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you trust the source of the checkpoint[0m. 
+	(1) In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.
+	(2) Alternatively, to load with `weights_only=True` please check the recommended steps in the following error message.
+	WeightsUnpickler error: Unsupported global: GLOBAL torch.torch_version.TorchVersion was not an allowed global by default. Please use `torch.serialization.add_safe_globals([torch.torch_version.TorchVersion])` or the `torch.serialization.safe_globals([torch.torch_version.TorchVersion])` context manager to allowlist this global if you trust this class/function.
+
+Check the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.org/docs/stable/generated/torch.load.html.
+
+======================================================================
+ERROR: test_reanudar_en_otro_proceso_es_identico_bit_a_bit (test_pytorch.PuntosDeControl.test_reanudar_en_otro_proceso_es_identico_bit_a_bit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 384, in test_reanudar_en_otro_proceso_es_identico_bit_a_bit
+    reanudado = self._ejecutar(raiz, raiz / "config-b.json", "--reanudar")
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 369, in _ejecutar
+    salida = subprocess.run([sys.executable, "-m", "zenith_lm.entrenamiento", "--config", str(config), *extra],
+                            capture_output=True, text=True, env=entorno_proceso, cwd=raiz, check=True)
+  File "/usr/lib64/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/home/eve/Descargas/BookOS/bookos-ai/zenith-lm/.venv/bin/python', '-m', 'zenith_lm.entrenamiento', '--config', '/tmp/tmpk91o6n30/config-b.json', '--reanudar']' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_rechaza_puntos_manipulados_incompletos_o_de_otra_configuracion (test_pytorch.PuntosDeControl.test_rechaza_puntos_manipulados_incompletos_o_de_otra_configuracion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 404, in test_rechaza_puntos_manipulados_incompletos_o_de_otra_configuracion
+    Entrenador(cfg).restaurar(ruta)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/zenith_lm/entrenamiento.py", line 334, in restaurar
+    punto = punto_control.cargar(ruta)
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/zenith_lm/punto_control.py", line 55, in cargar
+    contenido = torch.load(ruta, map_location="cpu", weights_only=True)
+  File "/home/eve/Descargas/BookOS/bookos-ai/zenith-lm/.venv/lib64/python3.14/site-packages/torch/serialization.py", line 1615, in load
+    raise pickle.UnpicklingError(_get_wo_message(str(e))) from None
+_pickle.UnpicklingError: Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you trust the source of the checkpoint[0m. 
+	(1) In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.
+	(2) Alternatively, to load with `weights_only=True` please check the recommended steps in the following error message.
+	WeightsUnpickler error: Unsupported global: GLOBAL torch.torch_version.TorchVersion was not an allowed global by default. Please use `torch.serialization.add_safe_globals([torch.torch_version.TorchVersion])` or the `torch.serialization.safe_globals([torch.torch_version.TorchVersion])` context manager to allowlist this global if you trust this class/function.
+
+Check the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.org/docs/stable/generated/torch.load.html.
+
+======================================================================
+ERROR: test_restaura_posicion_estado_y_pesos (test_pytorch.PuntosDeControl.test_restaura_posicion_estado_y_pesos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 427, in test_restaura_posicion_estado_y_pesos
+    otro.restaurar(ruta)
+    ~~~~~~~~~~~~~~^^^^^^
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/zenith_lm/entrenamiento.py", line 334, in restaurar
+    punto = punto_control.cargar(ruta)
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/zenith_lm/punto_control.py", line 55, in cargar
+    contenido = torch.load(ruta, map_location="cpu", weights_only=True)
+  File "/home/eve/Descargas/BookOS/bookos-ai/zenith-lm/.venv/lib64/python3.14/site-packages/torch/serialization.py", line 1615, in load
+    raise pickle.UnpicklingError(_get_wo_message(str(e))) from None
+_pickle.UnpicklingError: Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you trust the source of the checkpoint[0m. 
+	(1) In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.
+	(2) Alternatively, to load with `weights_only=True` please check the recommended steps in the following error message.
+	WeightsUnpickler error: Unsupported global: GLOBAL torch.torch_version.TorchVersion was not an allowed global by default. Please use `torch.serialization.add_safe_globals([torch.torch_version.TorchVersion])` or the `torch.serialization.safe_globals([torch.torch_version.TorchVersion])` context manager to allowlist this global if you trust this class/function.
+
+Check the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.org/docs/stable/generated/torch.load.html.
+
+======================================================================
+FAIL: test_aprende_una_regla_y_la_generaliza_a_secuencias_no_vistas (test_pytorch.Entrenamiento.test_aprende_una_regla_y_la_generaliza_a_secuencias_no_vistas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 267, in test_aprende_una_regla_y_la_generaliza_a_secuencias_no_vistas
+    self.assertLess(validacion["es"]["perdida"], 0.05)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3.5342874825000763 not less than 0.05
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='token_embd.weight', posicion=7478)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0012301263451921474 not less than or equal to 1.1230126345192147e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='token_embd.weight', posicion=789)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.00013219223132479276 not less than or equal to 1.0132192231324793e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='token_embd.weight', posicion=1653)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0010194889299988427 not less than or equal to 1.1019488929998843e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='output_norm.weight', posicion=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.004523701675553937 not less than or equal to 8.604927540602269e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='output_norm.weight', posicion=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.03234900520220766 not less than or equal to 8.152557373046874e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='output_norm.weight', posicion=19)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.02468894091322739 not less than or equal to 3.384185791015624e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_norm.weight', posicion=20)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.014699372219837636 not less than or equal to 3.1994415283203127e-07
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_norm.weight', posicion=13)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.015028202699993401 not less than or equal to 5.7683715820312486e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_norm.weight', posicion=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.03043980806193724 not less than or equal to 8.812352388224972e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_q.weight', posicion=72)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.04992398199208019 not less than or equal to 5.992398199208019e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_q.weight', posicion=255)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.009265926480950253 not less than or equal to 8.152557373046874e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_q.weight', posicion=332)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.017169159155812137 not less than or equal to 5.7683715820312486e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_k.weight', posicion=238)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0265912279740506 not less than or equal to 1.0536743164062498e-07
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_k.weight', posicion=183)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.010606088459075827 not less than or equal to 3.384185791015624e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_k.weight', posicion=101)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.005779179064693538 not less than or equal to 5.7683715820312486e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_v.weight', posicion=61)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.03181698010070666 not less than or equal to 1.0536743164062498e-07
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_v.weight', posicion=265)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.018957129712621368 not less than or equal to 2.4353385090402757e-07
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_v.weight', posicion=282)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.017115372711241448 not less than or equal to 5.095723062139769e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_output.weight', posicion=25)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.03528692152624917 not less than or equal to 1.2920928955078123e-07
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_output.weight', posicion=87)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.015724993103229265 not less than or equal to 1.449342826540105e-07
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_output.weight', posicion=347)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.009027351244530857 not less than or equal to 1.530511474609375e-07
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_q_norm.weight', posicion=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.047995145917650014 not less than or equal to 8.152557373046874e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_q_norm.weight', posicion=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.010279254811196802 not less than or equal to 2.0279254811196804e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_q_norm.weight', posicion=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.017021224928565427 not less than or equal to 7.470494074887791e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_k_norm.weight', posicion=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.04578562559744777 not less than or equal to 8.152557373046874e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_k_norm.weight', posicion=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.04578562559744777 not less than or equal to 8.152557373046874e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.attn_k_norm.weight', posicion=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.007679729813956902 not less than or equal to 3.384185791015624e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.ffn_norm.weight', posicion=14)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.008118859704083603 not less than or equal to 6.580257552439609e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.ffn_norm.weight', posicion=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.019972487419112464 not less than or equal to 3.384185791015624e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.ffn_norm.weight', posicion=17)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.006681871107286633 not less than or equal to 4.052372901744288e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.ffn_gate.weight', posicion=871)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0025265158090602103 not less than or equal to 1.252651580906021e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.ffn_gate.weight', posicion=1101)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.008052089991694343 not less than or equal to 3.384185791015624e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.ffn_gate.weight', posicion=905)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.015322374669837543 not less than or equal to 4.916423257999379e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.ffn_up.weight', posicion=327)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.01465935158582541 not less than or equal to 5.7683715820312486e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.ffn_up.weight', posicion=368)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.017684702896277077 not less than or equal to 2.7684702896277077e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.ffn_up.weight', posicion=747)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.007706966439360082 not less than or equal to 1.7706966439360083e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.ffn_down.weight', posicion=749)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.03743587663615613 not less than or equal to 5.7683715820312486e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.ffn_down.weight', posicion=802)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.032503947472216535 not less than or equal to 5.7683715820312486e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.0.ffn_down.weight', posicion=1001)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0028930139664262496 not less than or equal to 1.289301396642625e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_norm.weight', posicion=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.024660218106003474 not less than or equal to 8.152557373046874e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_norm.weight', posicion=22)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0182757393736 not less than or equal to 5.211759728375625e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_norm.weight', posicion=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.04305025853295619 not less than or equal to 3.384185791015624e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_q.weight', posicion=59)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.005255126765475147 not less than or equal to 1.5255126765475146e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_q.weight', posicion=747)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0077366778768064625 not less than or equal to 1.773667787680646e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_q.weight', posicion=724)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.005285544625316398 not less than or equal to 1.5285544625316398e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_k.weight', posicion=114)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.011603158015324203 not less than or equal to 2.16031580153242e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_k.weight', posicion=53)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0070161711291077495 not less than or equal to 1.701617112910775e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_k.weight', posicion=120)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0026471295491729066 not less than or equal to 5.7683715820312486e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_v.weight', posicion=16)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.009529430376716747 not less than or equal to 9.105500410718549e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_v.weight', posicion=342)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.04499515450022934 not less than or equal to 3.384185791015624e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_v.weight', posicion=254)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.006484562322685669 not less than or equal to 8.801013605315441e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_output.weight', posicion=449)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.01279569820293804 not less than or equal to 3.384185791015624e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_output.weight', posicion=187)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.008210039643159132 not less than or equal to 6.589375546347162e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_output.weight', posicion=361)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.01970770450642327 not less than or equal to 8.152557373046874e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_q_norm.weight', posicion=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.00040510518799804184 not less than or equal to 1.0405105187998043e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_q_norm.weight', posicion=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.03192635039454773 not less than or equal to 4.192635039454772e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_q_norm.weight', posicion=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0010281923309769653 not less than or equal to 1.1028192330976966e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_k_norm.weight', posicion=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.012513319501638281 not less than or equal to 3.384185791015624e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_k_norm.weight', posicion=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.03929073049513425 not less than or equal to 8.152557373046874e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.attn_k_norm.weight', posicion=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.032272616670492846 not less than or equal to 5.7683715820312486e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.ffn_norm.weight', posicion=12)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.02971517990374585 not less than or equal to 1.2920928955078123e-07
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.ffn_norm.weight', posicion=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.01745234656160955 not less than or equal to 3.384185791015624e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.ffn_norm.weight', posicion=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.01103958689746688 not less than or equal to 2.103958689746688e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.ffn_gate.weight', posicion=104)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0013691179522121828 not less than or equal to 1.1369117952212183e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.ffn_gate.weight', posicion=701)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.013136372327000224 not less than or equal to 3.384185791015624e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.ffn_gate.weight', posicion=760)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.04603506501055686 not less than or equal to 3.384185791015624e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.ffn_up.weight', posicion=599)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.028160529737126065 not less than or equal to 3.384185791015624e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.ffn_up.weight', posicion=1073)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.005888718924965718 not less than or equal to 1.5888718924965716e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.ffn_up.weight', posicion=1068)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.02298706798654412 not less than or equal to 5.7683715820312486e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.ffn_down.weight', posicion=238)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.007347402977690879 not less than or equal to 1.734740297769088e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.ffn_down.weight', posicion=700)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.009719787666224802 not less than or equal to 3.384185791015624e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.1.ffn_down.weight', posicion=725)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.014051699779815977 not less than or equal to 3.384185791015624e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_norm.weight', posicion=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.012788512950796459 not less than or equal to 3.384185791015624e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_norm.weight', posicion=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.03649623280565595 not less than or equal to 5.7683715820312486e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_norm.weight', posicion=11)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.014891190398672517 not less than or equal to 5.7683715820312486e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_q.weight', posicion=569)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0011620307487802603 not less than or equal to 1.1162030748780261e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_q.weight', posicion=224)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.01067533485321915 not less than or equal to 2.0675334853219152e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_q.weight', posicion=554)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.00100126744758578 not less than or equal to 1.100126744758578e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_k.weight', posicion=251)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.013076749514967106 not less than or equal to 2.3076749514967105e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_k.weight', posicion=83)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0021792639746331635 not less than or equal to 1.2179263974633164e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_k.weight', posicion=148)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.01070114179528643 not less than or equal to 2.070114179528643e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_v.weight', posicion=318)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.011010905300459013 not less than or equal to 8.152557373046874e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_v.weight', posicion=323)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.016545130196022745 not less than or equal to 5.7683715820312486e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_v.weight', posicion=252)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.022869700841280583 not less than or equal to 5.671155875143683e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_output.weight', posicion=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.011509207862397106 not less than or equal to 3.384185791015624e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_output.weight', posicion=524)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 9.541414503864611e-05 not less than or equal to 1.0095414145038646e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_output.weight', posicion=172)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.007126478341739306 not less than or equal to 3.384185791015624e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_q_norm.weight', posicion=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.009276221496976779 not less than or equal to 1.9276221496976777e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_q_norm.weight', posicion=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.009503197775869197 not less than or equal to 3.384185791015624e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_q_norm.weight', posicion=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.016475401751866334 not less than or equal to 3.384185791015624e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_k_norm.weight', posicion=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.009599005195907052 not less than or equal to 3.384185791015624e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_k_norm.weight', posicion=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.009956831589049824 not less than or equal to 1.9956831589049823e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.attn_k_norm.weight', posicion=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0023664839309260333 not less than or equal to 3.384185791015624e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.ffn_norm.weight', posicion=21)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0020927102373443293 not less than or equal to 5.977642605765682e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.ffn_norm.weight', posicion=9)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.010306146085575237 not less than or equal to 6.798986190588772e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.ffn_norm.weight', posicion=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.017660581870973007 not less than or equal to 2.7660581870973007e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.ffn_gate.weight', posicion=683)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0021242898088587765 not less than or equal to 1.2124289808858776e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.ffn_gate.weight', posicion=978)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.01448630001438742 not less than or equal to 3.384185791015624e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.ffn_gate.weight', posicion=756)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.00400160003208028 not less than or equal to 3.384185791015624e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.ffn_up.weight', posicion=453)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0020613122260217517 not less than or equal to 1.2061312226021752e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.ffn_up.weight', posicion=1039)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.007396843012506718 not less than or equal to 3.384185791015624e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.ffn_up.weight', posicion=552)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.009199364854197156 not less than or equal to 1.9199364854197154e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.ffn_down.weight', posicion=444)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.004223201795787515 not less than or equal to 3.806505970594376e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.ffn_down.weight', posicion=168)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0035028001992011082 not less than or equal to 1.3502800199201108e-08
+
+======================================================================
+FAIL: test_diferencias_finitas_en_fp64 (test_pytorch.Gradientes.test_diferencias_finitas_en_fp64) (tensor='blk.2.ffn_down.weight', posicion=244)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/zenith-ciclo1-base.1ytML6/zenith-lm/tests/test_pytorch.py", line 154, in test_diferencias_finitas_en_fp64
+    self.assertLessEqual(abs(numerico - analitico),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         1e-6 * max(abs(numerico), abs(analitico)) + 1e-8)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.002824182216139254 not less than or equal to 3.384185791015624e-08
+
+----------------------------------------------------------------------
+Ran 69 tests in 17.305s
+
+FAILED (failures=106, errors=4, skipped=1)

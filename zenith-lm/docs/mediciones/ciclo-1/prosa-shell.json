@@ -1,0 +1,99 @@
+{
+  "fuente": "carpentries-shell-en",
+  "revision": "a50591f0a6519cf3d45f0c3ce155248dd4bbe648",
+  "licencia": "https://raw.githubusercontent.com/swcarpentry/shell-novice/a50591f0a6519cf3d45f0c3ce155248dd4bbe648/LICENSE.md",
+  "obligaciones": [
+    "Atribución CC BY 4.0: The Unix Shell, Copyright (c) The Carpentries (https://carpentries.org/), CC BY 4.0."
+  ],
+  "vocabulario_solicitado": 24576,
+  "vocabulario_obtenido": 1676,
+  "descartes_de_prosa": {
+    "calidad": 24
+  },
+  "total": {
+    "bytes_brutos": 154922,
+    "bytes_prosa": 10797,
+    "parrafos": 46,
+    "palabras": 1892,
+    "tokens_bpe_provisional": 2430
+  },
+  "episodios": [
+    {
+      "ruta": "_episodes/01-intro.md",
+      "sha256_original": "3d6380d96f3b4e1995764f4a69d4fdb2e5ee93781df473453884c45897742eaa",
+      "sha256_prosa": "a6b76942cf233d7521490a990dc738b925d4ad1ad60e559edd7deadb3a30114f",
+      "bytes_brutos": 7749,
+      "bytes_prosa": 3521,
+      "parrafos": 9,
+      "palabras": 597,
+      "particion": "entrenamiento",
+      "tokens_bpe_provisional": 686
+    },
+    {
+      "ruta": "_episodes/02-filedir.md",
+      "sha256_original": "2a7322bfe299b130c9b11738be52c6ffbe368d56e3fbd6df6f7e37988f34442e",
+      "sha256_prosa": "e085aab2ef72707054a3de16b7942a78f254240569446a81072997bcd37c0d43",
+      "bytes_brutos": 29555,
+      "bytes_prosa": 2183,
+      "parrafos": 13,
+      "palabras": 384,
+      "particion": "entrenamiento",
+      "tokens_bpe_provisional": 467
+    },
+    {
+      "ruta": "_episodes/03-create.md",
+      "sha256_original": "e9998973e246c23823387aac76af6dc0bc48f4577eb6e288e407073c32d8e176",
+      "sha256_prosa": "98c390a3f45cfd1bbc0bc10f97498bf941d650fd43320b4940f51689f2b50e33",
+      "bytes_brutos": 30468,
+      "bytes_prosa": 311,
+      "parrafos": 1,
+      "palabras": 51,
+      "particion": "entrenamiento",
+      "tokens_bpe_provisional": 55
+    },
+    {
+      "ruta": "_episodes/04-pipefilter.md",
+      "sha256_original": "9bb1fc34df564a9c716adb83474568f48e02c11f1c41f693b7dd098a5dce9982",
+      "sha256_prosa": "06fde20567f0d9953dc35cda3325a989dc344fc8eafd8fb6696eabc5dbcec913",
+      "bytes_brutos": 20034,
+      "bytes_prosa": 1184,
+      "parrafos": 5,
+      "palabras": 217,
+      "particion": "entrenamiento",
+      "tokens_bpe_provisional": 269
+    },
+    {
+      "ruta": "_episodes/05-loop.md",
+      "sha256_original": "8c01a05b4c2cac317bf0c585968448cf5fd331596e312f925fff830936c4f209",
+      "sha256_prosa": "768b526806abf9140d5821258a116de99623d6ffc0c3d9d69ca0e342b8640710",
+      "bytes_brutos": 25693,
+      "bytes_prosa": 703,
+      "parrafos": 4,
+      "palabras": 128,
+      "particion": "entrenamiento",
+      "tokens_bpe_provisional": 158
+    },
+    {
+      "ruta": "_episodes/06-script.md",
+      "sha256_original": "a5b79ee414b888339161c67c8fbf4ee1d25dc9f61f67bea90271153689c0f936",
+      "sha256_prosa": "f987e71632fc8fa83f7a20f2e23e37bc3352b86a12d713779091075a93db2667",
+      "bytes_brutos": 20272,
+      "bytes_prosa": 1348,
+      "parrafos": 7,
+      "palabras": 249,
+      "particion": "entrenamiento",
+      "tokens_bpe_provisional": 294
+    },
+    {
+      "ruta": "_episodes/07-find.md",
+      "sha256_original": "36a6f0c529a31694bcc45e56aecd0c55d0cffe4715bf41169e6c517a9b3fc87a",
+      "sha256_prosa": "1531f4ab0249e2ff183331f47a1ef4bd9107e2e8a6a1fb6a464b6d370952fc95",
+      "bytes_brutos": 21151,
+      "bytes_prosa": 1547,
+      "parrafos": 7,
+      "palabras": 266,
+      "particion": "validacion",
+      "tokens_bpe_provisional": 501
+    }
+  ]
+}
