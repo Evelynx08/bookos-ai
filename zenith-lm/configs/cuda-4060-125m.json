@@ -1,0 +1,17 @@
+{
+  "modelo": "125m",
+  "datos": "RUTA/A/LOS/FRAGMENTOS",
+  "salida": "RUTA/DE/SALIDA",
+  "tokenizador": "RUTA/AL/tokenizer.json",
+  "semilla": 0,
+  "contexto": 2048,
+  "micro_lote": 1,
+  "acumulacion": 32,
+  "pasos": 100,
+  "lr": 0.0006,
+  "calentamiento": 10,
+  "cada_punto_control": 50,
+  "precision": "bf16",
+  "recomputar": true,
+  "dispositivo": "cuda"
+}

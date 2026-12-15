@@ -12,7 +12,7 @@ Empezar por acciones acota el objetivo. Google declara que FunctionGemma, de 270
 
 ## Adquisición y autorización
 
-El manifiesto separa la licencia de colección de los derechos del contenido. Para admitir una entrada, el validador exige evidencia fechada, revisión inmutable mediante commit o SHA-256, atribución cuando cualquiera de las licencias es CC BY 4.0 y ausencia de verificaciones pendientes. Para cada lote adquirido queda cotejar los archivos con la revisión y registrar la procedencia por documento, el alcance, las exclusiones y la atribución que acompañará el corpus. Las fuentes en `requiere_decision` o `rechazada` quedan fuera. [Política](../zenith_lm/procedencia.py) · [Manifiesto](../datos/fuentes.json) · [ODC-By §2](https://opendatacommons.org/licenses/by/1-0/)
+El manifiesto separa la licencia de colección de los derechos del contenido. Para admitir una entrada, el validador exige evidencia fechada, revisión inmutable mediante commit o SHA-256, atribución cuando cualquiera de las licencias es CC BY 4.0 y ausencia de verificaciones pendientes. Para cada lote adquirido queda cotejar los archivos con la revisión y registrar la procedencia por documento, el alcance, las exclusiones y la atribución que acompañará el corpus. Cada fuente queda en uno de cuatro estados: `aprobada`, `condicionada` (conforme, con una obligación como la atribución CC BY 4.0, que `procedencia.obligaciones` registra), `pendiente` (cuarentena, a la espera de una decisión sobre los derechos del contenido) o `rechazada`. El pipeline de datos solo lee las dos primeras: `procedencia.exigir_leible` lanza `PermissionError` con las demás. [Política](../zenith_lm/procedencia.py) · [Manifiesto](../datos/fuentes.json) · [ODC-By §2](https://opendatacommons.org/licenses/by/1-0/)
 
 - Priorizar ejemplos propios escritos para cada idioma, manuales propios autorizados y subconjuntos concretos con licencia compatible. Los lotes de CATalog mezclan fuentes CC0, BY, BY-SA, NC-ND y acuerdos particulares. Evaluar por separado las fuentes CC0 declaradas, como DOGC, DOGV y Les Corts, antes de admitir un lote. [CATalog](https://huggingface.co/datasets/projecte-aina/CATalog)
 - FineWeb-2 parte de contenido no inglés extraído de Common Crawl. ODC-By cubre la base en sus términos. Los documentos ES y CA quedan pendientes de cobertura de derechos. Cualquier corpus EN rastreado exige el mismo criterio por lote y fuente. [FineWeb-2](https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/blob/main/README.md) · [ODC-By](https://opendatacommons.org/licenses/by/1-0/)
@@ -62,3 +62,14 @@ El subtotal siguiente presupone microlote 1 a 2.048 tokens, una activación resi
 | ≈1,2B (hipótesis) | 17,81 GiB | 192 MiB | 256 MiB | 18,25 GiB | −10,25 GiB |
 
 El escenario de 1,2B usa geometría analítica de 32 bloques, dimensión 1.536, 24/8 cabezas Q/KV de 64 y FFN de 6.400. Da 1.195.480.576 parámetros con la fórmula de GQA. La cifra redonda de 1.200 M se usa en la estimación de FLOP. Para 400m, comparar recomputación y pérdida por bloques si se agota el margen de la RTX 4060. Para la actualización completa de 1,2B, 8 GiB obligan a evaluar offload o cómputo externo autorizado. Los 32 GB de RAM permiten preparar lotes y ensayar offload, cuyo coste de transferencia queda por medir.
+
+## Presupuesto del pipeline PyTorch (Ciclo 1)
+
+Es una **estimación** calculada por `zenith_lm.configuracion.presupuesto_entrenamiento`, con todos los tensores en FP32 y sin contar el contexto CUDA, el caché de asignaciones ni la fragmentación. El estado son 16 bytes por parámetro: pesos, gradientes y los dos momentos de AdamW. Las activaciones cuentan los tensores que el backward conserva por bloque (`_activaciones_por_token_y_capa`); con recomputación solo se guarda la entrada de cada bloque y se rehace un bloque cada vez. Los logits se calculan por trozos de 1.024 tokens y se recomputan en el backward, así que solo hay un trozo y su gradiente vivos. La prueba `Presupuesto` coteja esta tabla con el código.
+
+| Modelo | Parámetros | Pesos + gradientes + AdamW MiB | Activaciones 1×2048 sin recomputar MiB | Activaciones 1×2048 recomputando MiB | Logits por trozo MiB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 125m | 125081664 | 1908.59 | 2970.00 | 234.00 | 256.00 |
+| 400m | 394335232 | 6017.08 | 5632.00 | 432.00 | 256.00 |
+
+Sin recomputar, el 125m a microlote 1 y 2.048 tokens sumaría ≈5,0 GiB y no dejaría margen en 8 GiB; recomputando, ≈2,3 GiB. Esa diferencia es lo que se mide en la calibración de la RTX 4060, no un resultado. Qué está medido y qué no consta en [`mediciones/ciclo-1/ESTADO.md`](mediciones/ciclo-1/ESTADO.md).

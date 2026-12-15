@@ -1,0 +1,6 @@
+# Versiones comprobadas en el Galaxy Book5 Pro (Python 3.14.10) antes del Ciclo 1:
+#   numpy 2.5.3, tokenizers 0.23.3. torch es la única dependencia nueva del ciclo.
+# Instalar con:
+#   uv venv --python 3.14 --system-site-packages zenith-lm/.venv
+#   uv pip install --python zenith-lm/.venv/bin/python --index-url https://download.pytorch.org/whl/cpu -r zenith-lm/requisitos/cpu.txt
+torch==2.15.0

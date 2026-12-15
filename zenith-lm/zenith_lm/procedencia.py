@@ -12,7 +12,18 @@ PERMITIDAS = frozenset({
 })
 
 
+ESTADOS = ("aprobada", "condicionada", "pendiente", "rechazada")
+# Solo estos estados permiten leer el contenido de una fuente. `pendiente` es la cuarentena.
+LEIBLES = frozenset({"aprobada", "condicionada"})
+
+
 def evaluar(fuente: dict) -> tuple[str, str]:
+    """Clasifica una fuente en uno de `ESTADOS`.
+
+    aprobada: licencias y evidencia conformes y sin obligaciones. condicionada: conformes, pero con
+    una obligación que el corpus debe cumplir (atribución CC BY 4.0). pendiente: cuarentena, falta
+    una decisión sobre los derechos de contenido. rechazada: fuera de la política.
+    """
     coleccion = fuente.get("licencia_coleccion")
     contenido = fuente.get("licencia_contenido")
     enlace = fuente.get("evidencia")
@@ -36,7 +47,7 @@ def evaluar(fuente: dict) -> tuple[str, str]:
     if contenido is not None and (not isinstance(contenido, str) or contenido not in PERMITIDAS):
         return "rechazada", "Licencia del contenido fuera de la política"
     if fuente.get("tipo") == "web_rastreada":
-        return "requiere_decision", "La ficha de colección no acredita los derechos de cada página"
+        return "pendiente", "La ficha de colección no acredita los derechos de cada página"
     if fuente.get("verificacion_pendiente", False) is not False:
         return "rechazada", "Falta verificar el alcance o los derechos del lote"
     if contenido is None or contenido == "ODC-By-1.0":
@@ -47,7 +58,22 @@ def evaluar(fuente: dict) -> tuple[str, str]:
         atribucion = fuente.get("atribucion")
         if not isinstance(atribucion, str) or not atribucion.strip():
             return "rechazada", "Falta el crédito de atribución para CC BY 4.0"
-    return "apta", "Licencias y evidencia declaradas conforme a la política"
+        return "condicionada", "Conforme a la política con la obligación de atribuir CC BY 4.0"
+    return "aprobada", "Licencias y evidencia declaradas conforme a la política"
+
+
+def obligaciones(fuente: dict) -> list[str]:
+    """Obligaciones que el corpus y los modelos derivados deben conservar para esta fuente."""
+    if "CC-BY-4.0" in (fuente.get("licencia_coleccion"), fuente.get("licencia_contenido")):
+        return [f"Atribución CC BY 4.0: {fuente['atribucion']}"]
+    return []
+
+
+def exigir_leible(fuente: dict) -> None:
+    """Puerta del pipeline de datos: ninguna fuente en cuarentena o rechazada se lee."""
+    estado, motivo = evaluar(fuente)
+    if estado not in LEIBLES:
+        raise PermissionError(f"Fuente {fuente.get('id')} {estado}: {motivo}")
 
 
 def main():
@@ -61,7 +87,7 @@ def main():
         estado, motivo = evaluar(fuente)
         resultados.append({"id": fuente["id"], "estado": estado, "motivo": motivo})
     print(json.dumps(resultados, ensure_ascii=False, indent=2))
-    if args.exigir_aptas and (not resultados or any(r["estado"] != "apta" for r in resultados)):
+    if args.exigir_aptas and (not resultados or any(r["estado"] not in LEIBLES for r in resultados)):
         parser.exit(1)
 
 

@@ -1,0 +1,17 @@
+{
+  "modelo": {"dim": 32, "capas": 2, "cabezas": 4, "cabezas_kv": 2, "dim_cabeza": 8, "ffn": 64,
+             "vocabulario": 64, "contexto": 32, "theta": 1000.0},
+  "datos": "/tmp/zenith-humo/entrenamiento",
+  "datos_validacion": "/tmp/zenith-humo/validacion",
+  "salida": "/tmp/zenith-humo/salida",
+  "semilla": 7,
+  "micro_lote": 4,
+  "acumulacion": 2,
+  "pasos": 300,
+  "lr": 0.003,
+  "calentamiento": 10,
+  "cada_punto_control": 100,
+  "cada_evaluacion": 100,
+  "precision": "fp32",
+  "dispositivo": "cpu"
+}

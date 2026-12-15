@@ -1,0 +1,8 @@
+# RTX 4060 (Ada, capacidad 8.9): BF16 nativo. Sustituye cu128 por la rueda CUDA que ofrezca
+# https://download.pytorch.org/whl/ para la versión de torch fijada y verifícala con
+#   python -m zenith_lm.entorno
+# Instalar con:
+#   uv pip install --python zenith-lm/.venv/bin/python --index-url https://download.pytorch.org/whl/cu128 -r zenith-lm/requisitos/cuda.txt
+torch==2.15.0
+numpy
+tokenizers

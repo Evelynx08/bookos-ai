@@ -70,6 +70,46 @@ class ConfigZenith:
         }
 
 
+def _activaciones_por_token_y_capa(cfg: ConfigZenith) -> int:
+    """Elementos que el backward conserva por token y capa sin recomputar: entrada, dos normas y
+    su salida (4·dim); Q, su norma y su rotación (3·q); K igual (3·kv); V (kv); K y V repetidos por
+    grupo y la salida de atención (3·q); y puerta, subida, SiLU y producto (4·ffn)."""
+    q, kv = cfg.cabezas * cfg.dim_cabeza, cfg.cabezas_kv * cfg.dim_cabeza
+    return 4 * cfg.dim + 6 * q + 4 * kv + 4 * cfg.ffn
+
+
+def presupuesto_entrenamiento(cfg: ConfigZenith, contexto: int, micro_lote: int = 1,
+                              recomputar: bool = False, trozo_perdida: int = 1024) -> dict[str, int]:
+    """ESTIMACIÓN en bytes con tensores FP32. No incluye el contexto CUDA, el caché de asignaciones
+    ni la fragmentación; sirve para dimensionar, no sustituye a una medición."""
+    p = cfg.parametros()
+    tokens = micro_lote * contexto
+    por_capa = _activaciones_por_token_y_capa(cfg)
+    # Con recomputación solo se guarda la entrada de cada bloque y se rehace un bloque cada vez.
+    elementos = tokens * (cfg.capas * cfg.dim + por_capa) if recomputar else tokens * cfg.capas * por_capa
+    return {
+        "pesos_f32": 4 * p, "gradientes_f32": 4 * p, "adamw_f32": 8 * p,
+        "activaciones_f32": 4 * elementos,
+        # Un trozo de logits en FP32 y su gradiente; el resto se recomputa en el backward.
+        "logits_f32": 2 * 4 * trozo_perdida * cfg.vocabulario,
+    }
+
+
+def tabla_entrenamiento() -> str:
+    filas = [
+        "| Modelo | Parámetros | Pesos + gradientes + AdamW MiB | Activaciones 1×2048 sin recomputar MiB "
+        "| Activaciones 1×2048 recomputando MiB | Logits por trozo MiB |",
+        "| --- | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for nombre, cfg in PRESETS.items():
+        sin = presupuesto_entrenamiento(cfg, 2048)
+        con = presupuesto_entrenamiento(cfg, 2048, recomputar=True)
+        estado = sin["pesos_f32"] + sin["gradientes_f32"] + sin["adamw_f32"]
+        filas.append(f"| {nombre} | {cfg.parametros()} | {estado / MIB:.2f} | {sin['activaciones_f32'] / MIB:.2f} "
+                     f"| {con['activaciones_f32'] / MIB:.2f} | {sin['logits_f32'] / MIB:.2f} |")
+    return "\n".join(filas)
+
+
 PRESETS = {
     "125m": ConfigZenith(576, 30, 9, 3, 64, 1536, 32768),
     "400m": ConfigZenith(1024, 32, 16, 4, 64, 2816, 32768),
@@ -107,4 +147,4 @@ def tabla_computo() -> str:
 
 
 if __name__ == "__main__":
-    print(tabla_memoria(), tabla_computo(), sep="\n\n")
+    print(tabla_memoria(), tabla_computo(), tabla_entrenamiento(), sep="\n\n")

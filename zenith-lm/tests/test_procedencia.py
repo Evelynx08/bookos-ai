@@ -2,7 +2,7 @@ import json
 import unittest
 from pathlib import Path
 
-from zenith_lm.procedencia import evaluar
+from zenith_lm.procedencia import ESTADOS, evaluar, exigir_leible, obligaciones
 
 FUENTE = {
     "licencia_coleccion": "ODC-By-1.0", "licencia_contenido": "MIT",
@@ -15,7 +15,7 @@ class Procedencia(unittest.TestCase):
     def test_licencias_separadas_y_evidencia_obligatoria(self):
         base = FUENTE
         for licencia in ("Apache-2.0", "MIT", "CC0-1.0"):
-            self.assertEqual(evaluar(dict(base, licencia_contenido=licencia))[0], "apta")
+            self.assertEqual(evaluar(dict(base, licencia_contenido=licencia))[0], "aprobada")
         for licencia in (None, "CC-BY-SA-4.0", "CC-BY-NC-4.0", "CC-BY-ND-4.0",
                          "GPL-3.0-only", "Gemma-ToS", "Llama-Community", "ODC-By-1.0"):
             self.assertEqual(evaluar(dict(base, licencia_contenido=licencia))[0], "rechazada")
@@ -24,7 +24,7 @@ class Procedencia(unittest.TestCase):
         self.assertEqual(evaluar(dict(base, evidencia=123))[0], "rechazada")
         for licencia in (None, "ODC-By-1.0", "CC-BY-4.0"):
             self.assertEqual(evaluar(dict(base, tipo="web_rastreada", licencia_contenido=licencia))[0],
-                             "requiere_decision")
+                             "pendiente")
         self.assertEqual(evaluar(dict(base, tipo="web_rastreada", licencia_contenido="CC-BY-SA-4.0"))[0],
                          "rechazada")
         self.assertEqual(evaluar(dict(base, licencia_coleccion="LicenseRef-BookOS"))[0], "rechazada")
@@ -35,7 +35,7 @@ class Procedencia(unittest.TestCase):
         for revision in (None, "", "main", "latest", "a" * 39):
             with self.subTest(revision=revision):
                 self.assertEqual(evaluar(dict(FUENTE, revision=revision))[0], "rechazada")
-        self.assertEqual(evaluar(dict(FUENTE, revision="sha256:" + "b" * 64))[0], "apta")
+        self.assertEqual(evaluar(dict(FUENTE, revision="sha256:" + "b" * 64))[0], "aprobada")
 
     def test_verificacion_pendiente_bloquea_incluso_con_licencia(self):
         for pendiente in (True, "false", None):
@@ -51,13 +51,29 @@ class Procedencia(unittest.TestCase):
             for atribucion in (None, " ", 42):
                 with self.subTest(campo=campo, atribucion=atribucion):
                     self.assertEqual(evaluar(dict(fuente, atribucion=atribucion))[0], "rechazada")
-            self.assertEqual(evaluar(dict(fuente, atribucion="Crédito de la fuente"))[0], "apta")
+            fuente = dict(fuente, atribucion="Crédito de la fuente")
+            self.assertEqual(evaluar(fuente)[0], "condicionada")
+            self.assertEqual(obligaciones(fuente), ["Atribución CC BY 4.0: Crédito de la fuente"])
+        self.assertEqual(obligaciones(dict(FUENTE, licencia_contenido="MIT")), [])
 
     def test_manifiesto_mantiene_aisladas_las_fuentes_no_autorizadas(self):
         fuentes = Path(__file__).resolve().parents[1] / "datos" / "fuentes.json"
-        estados = {f["id"]: evaluar(f)[0] for f in json.loads(fuentes.read_text(encoding="utf-8"))}
-        self.assertEqual({id_fuente for id_fuente, estado in estados.items() if estado == "apta"}, {
-            "catalog-dogc-ca", "catalog-dogv-ca", "catalog-les-corts-ca", "alia-dogv-es", "carpentries-shell-en",
-        })
+        manifiesto = {f["id"]: f for f in json.loads(fuentes.read_text(encoding="utf-8"))}
+        estados = {id_fuente: evaluar(f)[0] for id_fuente, f in manifiesto.items()}
+        self.assertEqual({i for i, estado in estados.items() if estado == "aprobada"},
+                         {"catalog-dogc-ca", "catalog-dogv-ca", "catalog-les-corts-ca"})
+        self.assertEqual({i for i, estado in estados.items() if estado == "condicionada"},
+                         {"alia-dogv-es", "carpentries-shell-en"})
         self.assertEqual(estados["bookos-acciones-existentes"], "rechazada")
-        self.assertEqual(estados["fineweb-2-es-ca"], "requiere_decision")
+        self.assertEqual(estados["fineweb-2-es-ca"], "pendiente")
+        self.assertTrue(set(estados.values()) <= set(ESTADOS))
+
+    def test_el_pipeline_solo_lee_fuentes_aprobadas_o_condicionadas(self):
+        for fuente, lee in ((FUENTE, True), (dict(FUENTE, licencia_contenido="CC-BY-4.0", atribucion="x"), True),
+                            (dict(FUENTE, tipo="web_rastreada"), False), (dict(FUENTE, revision=None), False)):
+            with self.subTest(fuente=fuente):
+                if lee:
+                    exigir_leible(fuente)
+                else:
+                    with self.assertRaises(PermissionError):
+                        exigir_leible(fuente)

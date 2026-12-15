@@ -1,0 +1,209 @@
+"""Canal de Zenith Data: limpieza, idioma, calidad, deduplicación, contaminación, tokenización y
+fragmentos, con estado en SQLite para reanudar.
+
+Garantía de reanudación: el progreso de una fuente solo avanza cuando todos los documentos
+anteriores ya están en fragmentos escritos, y el índice de duplicados, las filas de documentos, los
+fragmentos y el progreso se confirman en una única transacción. Si el proceso muere antes del
+`commit`, la reanudación vuelve a procesar esos documentos de forma determinista y los fragmentos
+se reescriben con el mismo nombre y contenido.
+
+Cuatro recuentos de tokens, por documento: `original` (todo lo leído, tras normalizar), `unico`
+(descartados los duplicados exactos y aproximados), `aceptado` (superó además idioma, calidad y
+contaminación y está en un fragmento). Los `consumidos` los registra el entrenamiento.
+"""
+
+import json
+import sqlite3
+from collections import defaultdict
+from pathlib import Path
+from typing import Iterable
+
+import numpy as np
+
+from zenith_lm.lotes import escribir_fragmento, escribir_indice
+from zenith_lm.procedencia import exigir_leible, obligaciones
+from zenith_lm.tokenizador import ESPECIALES, cargar
+
+from .contaminacion import Detector
+from .conversaciones import tokenizar_conversacion
+from .filtros import anonimizar, identificar_idioma, motivos_de_baja_calidad, normalizar
+from .similitud import IndiceDuplicados, huella_exacta
+
+# Separa el preentrenamiento natural, las instrucciones sintéticas y la especialización en BookOS.
+CORPUS = ("preentrenamiento", "instrucciones", "bookos")
+PARTICIONES = ("entrenamiento", "validacion")
+EOS = ESPECIALES.index("<|eos|>")
+ESQUEMA = """
+CREATE TABLE IF NOT EXISTS progreso (fuente TEXT PRIMARY KEY, documentos INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS docs (
+    fuente TEXT, doc TEXT, corpus TEXT, estado TEXT, motivo TEXT, idioma TEXT, particion TEXT,
+    original INTEGER, unico INTEGER, aceptado INTEGER, pii INTEGER, fragmento TEXT,
+    PRIMARY KEY (fuente, doc));
+CREATE TABLE IF NOT EXISTS fragmentos (nombre TEXT PRIMARY KEY, corpus TEXT, particion TEXT, entrada TEXT);
+CREATE TABLE IF NOT EXISTS contadores (clave TEXT PRIMARY KEY, siguiente INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS fuentes (id TEXT PRIMARY KEY, revision TEXT, obligaciones TEXT);
+"""
+
+
+class Canal:
+    def __init__(self, salida: Path, ruta_tokenizador: Path, detector: Detector | None,
+                 tam_fragmento: int = 1_000_000, pct_validacion: int = 2,
+                 idiomas: tuple[str, ...] = ("es", "ca", "en")):
+        self.salida, self.detector = salida, detector
+        self.tam_fragmento, self.pct_validacion, self.idiomas = tam_fragmento, pct_validacion, idiomas
+        salida.mkdir(parents=True, exist_ok=True)
+        self.tokenizador = cargar(ruta_tokenizador)
+        self.vocabulario = self.tokenizador.get_vocab_size()
+        self.db = sqlite3.connect(salida / "estado.db")
+        self.db.executescript(ESQUEMA)
+        self.db.commit()
+        self.indice = IndiceDuplicados(self.db)
+        self._pendientes: dict[tuple[str, str, str], list] = defaultdict(list)
+        self._filas: list[tuple] = []
+        self._tokens_pendientes = 0
+
+    def _evaluar(self, fuente: str, corpus: str, item: dict, idioma_declarado: str | None) -> tuple:
+        doc = str(item["id"])
+        mensajes = item.get("mensajes")
+        if mensajes is not None:
+            usuario = "\n".join(m["content"] for m in mensajes if m["role"] == "user" and m["content"])
+            texto = normalizar("\n".join(m["content"] or json.dumps(m.get("tool_calls"), sort_keys=True)
+                                         for m in mensajes))
+        else:
+            usuario, texto = None, normalizar(item["texto"])
+        texto, pii = anonimizar(texto)
+        if mensajes is not None:
+            # La conversación se tokeniza sin anonimizar sus mensajes: los generadores sintéticos no
+            # introducen datos personales y alterar un JSON de herramienta lo invalidaría.
+            ids, mascara = tokenizar_conversacion(self.tokenizador, mensajes)
+            ids, mascara = np.append(ids, EOS), np.append(mascara, 0)
+        else:
+            ids = np.append(self.tokenizador.encode(texto).ids, EOS).astype(np.int64)
+            mascara = None
+        original = len(ids)
+        base = {"fuente": fuente, "doc": doc, "corpus": corpus, "original": original, "pii": pii,
+                "idioma": None, "particion": None}
+
+        def fila(estado, motivo, unico=0, aceptado=0, **extra):
+            return {**base, "estado": estado, "motivo": motivo, "unico": unico, "aceptado": aceptado, **extra}
+
+        if (duplicado := self.indice.buscar(texto)) is not None:
+            return fila(f"duplicado_{duplicado[0]}", duplicado[1]), None
+        self.indice.registrar(f"{fuente}:{doc}", texto)
+        unico = original
+        analizado = usuario if usuario is not None else texto
+        if motivos := motivos_de_baja_calidad(analizado, min_caracteres=8 if usuario is not None else 64):
+            return fila("rechazado", "calidad:" + ",".join(motivos), unico), None
+        idioma, _ = identificar_idioma(analizado)
+        if idioma is None:
+            return fila("rechazado", "idioma_indeterminado", unico), None
+        if idioma not in self.idiomas:
+            return fila("rechazado", "idioma_no_objetivo", unico, idioma=idioma), None
+        if idioma_declarado and idioma != idioma_declarado:
+            return fila("rechazado", f"idioma_discrepante:{idioma_declarado}", unico, idioma=idioma), None
+        if self.detector and (hallazgos := self.detector.revisar(analizado)):
+            return fila("rechazado", f"contaminacion:{hallazgos[0].tipo}", unico, idioma=idioma), None
+        particion = item.get("particion") or (
+            "validacion" if int(huella_exacta(texto)[:8], 16) % 100 < self.pct_validacion else "entrenamiento")
+        if particion not in PARTICIONES:
+            raise ValueError(f"Partición desconocida: {particion}")
+        return (fila("aceptado", "", unico, original, idioma=idioma, particion=particion),
+                (corpus, particion, idioma, ids, mascara))
+
+    def procesar(self, fuente: dict, documentos: Iterable[dict], corpus: str,
+                 idioma_declarado: str | None = None) -> None:
+        """Procesa `documentos` (dicts con `id` y `texto` o `mensajes`) en un orden determinista."""
+        exigir_leible(fuente)
+        if corpus not in CORPUS:
+            raise ValueError(f"Corpus desconocido: {corpus}")
+        id_fuente = fuente["id"]
+        self.db.execute("INSERT OR REPLACE INTO fuentes VALUES (?, ?, ?)",
+                        (id_fuente, fuente.get("revision"), json.dumps(obligaciones(fuente), ensure_ascii=False)))
+        fila = self.db.execute("SELECT documentos FROM progreso WHERE fuente = ?", (id_fuente,)).fetchone()
+        hechos = fila[0] if fila else 0
+        leidos = hechos
+        try:
+            for n, item in enumerate(documentos):
+                if n < hechos:
+                    continue
+                resultado, aceptado = self._evaluar(id_fuente, corpus, item, idioma_declarado)
+                self._filas.append(resultado)
+                if aceptado:
+                    *clave, ids, mascara = aceptado
+                    self._pendientes[tuple(clave)].append((resultado["doc"], ids, mascara))
+                    self._tokens_pendientes += len(ids)
+                leidos = n + 1
+                if self._tokens_pendientes >= self.tam_fragmento:
+                    self._publicar(id_fuente, leidos)
+            self._publicar(id_fuente, leidos)
+        except BaseException:
+            # Como si el proceso hubiera muerto aquí: lo no publicado se descarta y se rehace al reanudar.
+            self.db.rollback()
+            self._pendientes.clear()
+            self._filas.clear()
+            self._tokens_pendientes = 0
+            raise
+
+    def _publicar(self, id_fuente: str, leidos: int) -> None:
+        asignados = {}
+        for (corpus, particion, idioma), items in sorted(self._pendientes.items()):
+            clave = f"{corpus}-{particion}-{idioma}"
+            fila = self.db.execute("SELECT siguiente FROM contadores WHERE clave = ?", (clave,)).fetchone()
+            numero = fila[0] if fila else 0
+            nombre = f"{clave}-{numero:05d}"
+            tokens = np.concatenate([i[1] for i in items])
+            con_mascara = any(i[2] is not None for i in items)
+            # Los documentos sin máscara entrenan completos dentro de un fragmento mixto.
+            mascara = (np.concatenate([i[2] if i[2] is not None else np.ones(len(i[1]), np.uint8) for i in items])
+                       if con_mascara else None)
+            directorio = self.salida / "corpus" / corpus / particion
+            entrada = escribir_fragmento(directorio, nombre, tokens, mascara, idioma=idioma, corpus=corpus)
+            self.db.execute("INSERT OR REPLACE INTO fragmentos VALUES (?, ?, ?, ?)",
+                            (nombre, corpus, particion, json.dumps(entrada, sort_keys=True)))
+            self.db.execute("INSERT OR REPLACE INTO contadores VALUES (?, ?)", (clave, numero + 1))
+            for doc, *_ in items:
+                asignados[(id_fuente, doc)] = nombre
+        self.db.executemany(
+            "INSERT OR REPLACE INTO docs VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+            [(f["fuente"], f["doc"], f["corpus"], f["estado"], f["motivo"], f["idioma"], f["particion"],
+              f["original"], f["unico"], f["aceptado"], f["pii"], asignados.get((f["fuente"], f["doc"])))
+             for f in self._filas])
+        self.db.execute("INSERT OR REPLACE INTO progreso VALUES (?, ?)", (id_fuente, leidos))
+        self.db.commit()
+        self._pendientes.clear()
+        self._filas.clear()
+        self._tokens_pendientes = 0
+        self._escribir_indices()
+
+    def _escribir_indices(self) -> None:
+        agrupadas = defaultdict(list)
+        for corpus, particion, entrada in self.db.execute(
+                "SELECT corpus, particion, entrada FROM fragmentos ORDER BY nombre"):
+            agrupadas[(corpus, particion)].append(json.loads(entrada))
+        for (corpus, particion), entradas in agrupadas.items():
+            escribir_indice(self.salida / "corpus" / corpus / particion, entradas, self.vocabulario)
+
+    def informe(self, consumidos: int | None = None) -> dict:
+        """Recuentos por corpus, idioma, fuente y motivo. `consumidos` viene del punto de control."""
+        def agregados(columnas: str, donde: str = "") -> list[dict]:
+            consulta = (f"SELECT {columnas}, COUNT(*), SUM(original), SUM(unico), SUM(aceptado) "
+                        f"FROM docs {donde} GROUP BY {columnas} ORDER BY {columnas}")
+            nombres = [c.strip() for c in columnas.split(",")]
+            return [dict(zip(nombres + ["documentos", "originales", "unicos", "aceptados"], fila, strict=True))
+                    for fila in self.db.execute(consulta)]
+
+        total = self.db.execute("SELECT COALESCE(SUM(original),0), COALESCE(SUM(unico),0), "
+                                "COALESCE(SUM(aceptado),0) FROM docs").fetchone()
+        return {
+            "tokens": {"originales": total[0], "unicos": total[1], "aceptados": total[2],
+                       "consumidos": consumidos},
+            "por_corpus_e_idioma": agregados("corpus, idioma"),
+            "por_fuente": agregados("fuente"),
+            "por_particion": agregados("corpus, particion"),
+            "por_estado_y_motivo": agregados("estado, motivo"),
+            "fuentes": {i: {"revision": r, "obligaciones": json.loads(o)}
+                        for i, r, o in self.db.execute("SELECT id, revision, obligaciones FROM fuentes")},
+        }
+
+    def cerrar(self) -> None:
+        self.db.close()
