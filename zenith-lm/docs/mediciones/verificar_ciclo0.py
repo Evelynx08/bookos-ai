@@ -106,8 +106,13 @@ def despachos(integracion):
         muestra = integracion["plantilla_chat"][idioma][variante]
         ensayo = muestra["agente"]
         trafico = ensayo["trafico"]
-        exigir(ensayo["error"] is None and 1 <= len(trafico) <= agente.MAX_PASOS
+        # El agente pide como mucho dos turnos: el plan y una corrección.
+        exigir(ensayo["error"] is None and 1 <= len(trafico) <= 2
                and trafico[0]["cuerpo"] == muestra["chat"]["peticion"], "Falta el recorrido del agente o su cotejo")
+        # Se reproduce el tráfico con el registro de producción: decide qué se
+        # despacha (tipos exactos, sin duplicados, nada no pedido tras leer
+        # resultados) igual que lo decidió el agente durante la sonda.
+        registro = agente.Registro()
         esperados = []
         for indice, turno in enumerate(trafico):
             cuerpo = turno["cuerpo"]
@@ -122,20 +127,15 @@ def despachos(integracion):
                        "Fallo imprevisto del agente")
                 break
             llamadas = turno["respuesta"]["choices"][0]["message"].get("tool_calls") or []
-            resultados = []
             for llamada in llamadas:
-                funcion = llamada["function"]
-                try:
-                    args = json.loads(funcion.get("arguments") or "{}")
-                except json.JSONDecodeError:
-                    resultados.append(False)
-                    continue
-                nombre = funcion["name"]
-                valido = _argumentos_validos(nombre, args)
-                esperados.append({"nombre": nombre, "argumentos": args, "valido": valido})
-                resultados.append(valido)
+                accion = registro.anotar(llamada, indice > 0)
+                if accion.estado is agente.Estado.PENDIENTE:
+                    # El ejecutor simulado de la sonda acepta todo lo que pasa el validador.
+                    accion.estado = agente.Estado.EJECUTADA
+                    esperados.append({"nombre": accion.nombre, "argumentos": accion.args,
+                                      "valido": _argumentos_validos(accion.nombre, accion.args)})
             if indice + 1 < len(trafico):
-                exigir(llamadas and not all(resultados), "El agente continuó tras un turno terminal")
+                exigir(llamadas and registro.corregibles(), "El agente continuó tras un turno terminal")
         ejecuto = "fallo" not in trafico[-1] and any(d["valido"] for d in esperados)
         exigir(ensayo["call_count"] == len(esperados) and ensayo["despachos"] == esperados
                and ensayo["despachos_validos"] == sum(d["valido"] for d in esperados)

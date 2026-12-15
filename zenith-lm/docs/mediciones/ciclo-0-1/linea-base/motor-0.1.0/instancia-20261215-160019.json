@@ -1,0 +1,44 @@
+{
+  "inicio": {
+    "fecha": "2026-12-15T15:43:38.065629+01:00",
+    "x86_pkg_temp_c": 89.0,
+    "corriente_alterna": true,
+    "perfil_energia": "balanced"
+  },
+  "prefijo": "ASTER",
+  "contexto": 2048,
+  "hilos": 3,
+  "sha256": {
+    "binario": "b49e5714c843bacfd29a5299871f183cf6d16c51b40b8e7a0de22b2cb76a6507",
+    "motor": "234b05b2138264f8fb263c3205e85f4c290e8afe5067e280a4f6f90cdac5696b",
+    "gguf": "e162ad0c4fae5ca6f09495b58343bba96dc6f315cb323ed415339e0e22ab557d",
+    "vulkan": "7143557cc451a887a93a96882bec75ea67aa75c3f03b2233ae67b81aced174a9"
+  },
+  "binario": "/tmp/claude-1000/s/810085653675/scratchpad/base/aster-inferencia-0.1.0",
+  "fases": "explicita,automatica",
+  "arranque_s": 0.0020017860006191768,
+  "carga_s": 5.021544843999436,
+  "dispositivo": "Vulkan0",
+  "actividad_vulkan": [
+    {
+      "dispositivo_drm": "0000:00:02.0",
+      "cliente": "335",
+      "memoria_drm_bytes": {
+        "drm-total-system": 0,
+        "drm-resident-system": 0,
+        "drm-total-gtt": 1468923904,
+        "drm-resident-gtt": 1468923904
+      },
+      "memoria_asignada_bytes": 1468923904,
+      "delta_ciclos": {
+        "drm-cycles-ccs": 16199957631
+      }
+    }
+  ],
+  "fin": {
+    "fecha": "2026-12-15T16:00:19.712346+01:00",
+    "x86_pkg_temp_c": 95.0,
+    "corriente_alterna": true,
+    "perfil_energia": "balanced"
+  }
+}

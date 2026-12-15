@@ -1,0 +1,22 @@
+{
+  "archivo_bytes": 552960,
+  "backend": "CPU alderlake",
+  "commit_produccion": "ab220e139ce1a3a42c0d983f0d1fc5314f776c19",
+  "controles_plantilla_segmentada": [
+    3,
+    4,
+    3
+  ],
+  "delta_min_sin_qk_norm": 0.24142944812774658,
+  "delta_min_theta": 0.5059832334518433,
+  "error_max_abs_logits": 2.2649765014648438e-06,
+  "fecha": "2026-12-15T16:36:57.358111+01:00",
+  "flash_attention": false,
+  "frases_tokenizacion_exacta": 396,
+  "ids_comparados": 10152,
+  "libllama_sha256": "657d7be70a784fd1ae0ab247f6a82031e71de06b0a5e8ed0a5b2e0bd3acc564a",
+  "logits_comparados": 3072,
+  "parametros": 135712,
+  "pico_rss_proceso_kib": 69484,
+  "revision_motor": "39febd2ad"
+}

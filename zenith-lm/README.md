@@ -14,12 +14,12 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=assistant python3 -m unittest discover -s a
 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=zenith-lm:assistant python3 -m unittest discover -s zenith-lm/tests -v
 ```
 
-Para usar el motor real, define `ASTER_LLAMA_SERVER` con la ruta del ejecutable usado por Aster y repite la última orden. La prueba crea un GGUF pequeño en un temporal y arranca un servidor independiente en un puerto libre. ZenithBench HTTP consulta un servidor de loopback ya disponible y evalúa decisiones sin invocar herramientas.
+Para usar el motor real, define `ZENITH_INFERENCE_LLAMA_SERVER` (antes `ASTER_LLAMA_SERVER`, que sigue valiendo) con la ruta del ejecutable usado por Zenith Inference y repite la última orden. La prueba crea un GGUF pequeño en un temporal y arranca un servidor independiente en un puerto libre. ZenithBench HTTP consulta un servidor de loopback ya disponible y evalúa decisiones sin invocar herramientas.
 
 La prueba con el motor real pide las probabilidades de cada prefijo con y sin `logit_bias`. llama-server `39febd2ad` omite `completion_probabilities` cuando el único token generado deja un carácter UTF-8 a medias ([incidencia 31451](https://github.com/ggml-org/llama.cpp/issues/31451)), y forzar el token `a` conserva el registro. Para repetir la comparación y guardar lo observado:
 
 ```bash
-ASTER_LLAMA_SERVER="$HOME/.local/opt/ollama-upstream/lib/ollama/llama-server" \
+ZENITH_INFERENCE_LLAMA_SERVER="$HOME/.local/opt/ollama-upstream/lib/ollama/llama-server" \
   PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=zenith-lm:zenith-lm/tests python3 \
   zenith-lm/docs/mediciones/reproducir_http.py > /tmp/zenith-http.json
 ```
@@ -56,14 +56,14 @@ Para acreditar el cierre del Ciclo 0 desde una terminal normal, con loopback y V
 bash zenith-lm/docs/mediciones/cerrar_ciclo0.sh
 ```
 
-La sonda arranca una instancia aislada. El agente llama a Aster con un ejecutor simulado y registra sus despachos. El banco guarda agregados y evidencia individual para desarrollo. `--cpu` sirve de control explícito y deja pendiente el criterio Vulkan. La orden de cierre fija tres repeticiones por frase y verifica la carpeta de evidencias.
+La sonda arranca una instancia aislada. El agente llama a Zenith Inference (antes Aster) con un ejecutor simulado y registra sus despachos. El banco guarda agregados y evidencia individual para desarrollo. `--cpu` sirve de control explícito y deja pendiente el criterio Vulkan. La orden de cierre fija tres repeticiones por frase y verifica la carpeta de evidencias.
 
 ```bash
 motor_zenith="$HOME/.local/opt/ollama-upstream/lib/ollama"
 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=zenith-lm:assistant python3 \
   zenith-lm/docs/mediciones/reproducir_aster.py \
-  --aster ../aster-studio/target/release/aster-inferencia --motor "$motor_zenith/llama-server" \
-  --gguf "$HOME/.local/share/aster/modelos/zenith-1.7b-Q4_K_M.gguf" \
+  --zenith-inference ../zenith-inference/target/release/zenith-inference --motor "$motor_zenith/llama-server" \
+  --gguf "$HOME/.local/share/zenith-inference/modelos/zenith-1.7b-Q4_K_M.gguf" \
   --vulkan "$motor_zenith/vulkan/libggml-vulkan.so" --commit "$(git rev-parse HEAD)" \
   --salida zenith-lm/docs/mediciones/ensayo-aster
 ```

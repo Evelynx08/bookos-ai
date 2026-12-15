@@ -1,0 +1,56 @@
+{
+  "fecha": "2026-12-15T14:22:25+01:00",
+  "aster_studio": {
+    "git": "sin repositorio (no hay .git ni remoto)",
+    "paquete": "aster-inferencia 0.1.0",
+    "fuentes_sha256": {
+      "Cargo.lock": "d732803c510b897da1528b2e076d5440f159cd3b09f8770d424fdf32fef39181",
+      "Cargo.toml": "f613f137fc180e5e4ed9532965f5ba1df08908f0ff8bc4a23284315c958a7173",
+      "src/compactacion.rs": "269500fbb8da998224fc30ba3e50650a6464fc311ce88a941f3f3ea8e9fc45da",
+      "src/configuracion.rs": "facc3c95b20c9b827524030a47d4087da79ab4a6026e535fac15d6d056f93d33",
+      "src/http.rs": "18daf19de437a054debb42624ee6942de6b11af7cc95a659ede754e348982a50",
+      "src/main.rs": "80efb123689045a4205ac71d71b45d08a92515effd04c7cb3f27026e50adb6f4",
+      "src/memoria.rs": "94b66d68f7c98de2c8f50692a878677d13011b049a1e669bf3b1f26429dd1b10",
+      "src/motor.rs": "ae8b6eaf3542f19bd9955bd01f9c836229e2b5d7ddf45561886655db96ebc283",
+      "systemd/aster-inferencia.service": "32f8aac3945b7b63fdd47035eff334c17b3d76dd558510126459fc637c28185f",
+      "tests/probar_servicio.py": "a6b5d793ce6dff93339652a7c5feb66a0d7d91828e548b592b7b8e58786bc49f"
+    },
+    "tar_fuentes_sha256": "b601ad627594b44ffdb0e2ed1823ef37d3dde68696c40ccccf7ddda1988dab1a",
+    "binario_release_sha256": "b49e5714c843bacfd29a5299871f183cf6d16c51b40b8e7a0de22b2cb76a6507"
+  },
+  "bookos_ai": {
+    "rama": "master",
+    "head": "ab220e139ce1a3a42c0d983f0d1fc5314f776c19",
+    "remoto": "https://github.com/Evelynx08/bookos-ai.git",
+    "cambios_sin_confirmar": []
+  },
+  "instalacion": {
+    "servicio": "aster-inferencia.service (usuario, enabled, active)",
+    "binario": "/home/eve/.local/bin/aster-inferencia",
+    "binario_sha256": "b49e5714c843bacfd29a5299871f183cf6d16c51b40b8e7a0de22b2cb76a6507",
+    "binario_anterior": "/home/eve/.local/bin/aster-inferencia.anterior",
+    "entorno": "/home/eve/.config/aster.env",
+    "gguf": "/home/eve/.local/share/aster/modelos/zenith-1.7b-Q4_K_M.gguf",
+    "gguf_sha256": "e162ad0c4fae5ca6f09495b58343bba96dc6f315cb323ed415339e0e22ab557d",
+    "gguf_bytes": 1107408736,
+    "conversaciones": "no existe ~/.local/share/aster/conversaciones",
+    "cliente": "bookos-assistant.service usa http://127.0.0.1:1235/v1"
+  },
+  "dependencias_cruzadas": {
+    "bookos-ai -> aster-studio": [
+      "zenith-lm/README.md",
+      "zenith-lm/docs/mediciones/cerrar_ciclo0.sh (../aster-studio/target/release/aster-inferencia)",
+      "zenith-lm/docs/mediciones/seguimiento-ciclo-0.md (enlaces relativos)",
+      "zenith-lm/docs/mediciones/reproducir_aster.py (variables ASTER_*, cabeceras x-aster-*)",
+      "assistant/bookos_assistant/agente.py (puerto 1235, /api/load)"
+    ],
+    "aster-studio-windows -> aster-studio": [
+      "construir.sh (../aster-studio)",
+      "iniciar-aster.bat (ASTER_*)"
+    ]
+  },
+  "motor": {
+    "llama_server": "/home/eve/.local/opt/ollama-upstream/lib/ollama/llama-server",
+    "version": "0.8.0-dev, commit 39febd2ad"
+  }
+}

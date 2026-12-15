@@ -1,4 +1,7 @@
-"""Mide Aster con un GGUF local y una instancia aislada que solo escucha en loopback."""
+"""Mide Zenith Inference (antes Aster) con un GGUF local y una instancia aislada que solo escucha en loopback.
+
+Los nombres de archivo de evidencia (`aster-*.json`) y la clave `aster` de los informes se mantienen:
+el verificador del ciclo 0 los lee así y las evidencias antiguas no se reescriben."""
 
 import argparse
 import json
@@ -479,7 +482,9 @@ def comprobar_motor(base, motor, registro, cpu):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for nombre in ("aster", "motor", "gguf", "vulkan", "salida"):
+    parser.add_argument("--zenith-inference", "--aster", dest="aster", type=Path, required=True,
+                        help="Binario del motor; --aster se mantiene por compatibilidad")
+    for nombre in ("motor", "gguf", "vulkan", "salida"):
         parser.add_argument(f"--{nombre}", type=Path, required=True)
     parser.add_argument("--commit", required=True, help="Revisión de producción usada por las reglas")
     parser.add_argument("--repeticiones", type=int, default=1)
@@ -533,13 +538,19 @@ def medir_aster(args, registro, fase):
         escucha = f"127.0.0.1:{reserva.getsockname()[1]}"
     base = f"http://{escucha}"
     with TemporaryDirectory(prefix="aster-ensayo-", dir=args.salida) as dir_temporal:
+        motor = {
+            "BIBLIOTECAS": str(args.vulkan.resolve()),
+            "MEMORIA": str(Path(dir_temporal).resolve() / "conversaciones"), "ESCUCHA": escucha,
+            "IDENTIFICADOR": MODELO, "LLAMA_SERVER": str(args.motor.resolve()),
+            "MODELO": str(args.gguf.resolve()), "DISPOSITIVO": "none" if args.cpu else "auto",
+            "CONTEXTO": str(CONTEXTO), "HILOS": "3", "TTL": "300",
+        }
+        # Con los dos prefijos sirve igual para el binario de Aster 0.1.0, que solo lee ASTER_*, y
+        # para Zenith Inference, que prefiere ZENITH_INFERENCE_* y no avisa de obsolescencia.
         entorno = {
             "PATH": os.defpath, "HOME": dir_temporal, "XDG_CACHE_HOME": dir_temporal,
-            "GGML_BACKEND_PATH": str(args.vulkan.resolve()), "ASTER_BIBLIOTECAS": str(args.vulkan.resolve()),
-            "ASTER_MEMORIA": str(Path(dir_temporal).resolve() / "conversaciones"), "ASTER_ESCUCHA": escucha,
-            "ASTER_IDENTIFICADOR": MODELO, "ASTER_LLAMA_SERVER": str(args.motor.resolve()),
-            "ASTER_MODELO": str(args.gguf.resolve()), "ASTER_DISPOSITIVO": "none" if args.cpu else "auto",
-            "ASTER_CONTEXTO": str(CONTEXTO), "ASTER_HILOS": "3", "ASTER_TTL": "300",
+            "GGML_BACKEND_PATH": str(args.vulkan.resolve()),
+            **{f"{prefijo}_{clave}": valor for prefijo in ("ASTER", "ZENITH_INFERENCE") for clave, valor in motor.items()},
         }
         if os.environ.get("LLAMA_SERVER_SLOTS_DEBUG") == "1":
             entorno["LLAMA_SERVER_SLOTS_DEBUG"] = "1"

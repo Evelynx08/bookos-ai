@@ -82,7 +82,7 @@ cambiarlo rompería las instalaciones existentes sin aportar nada.
 ## Agente con modelo local (opcional)
 
 Si ninguna regla reconoce la orden, Zenith la pasa a un modelo con tool calling
-servido por Aster o cualquier servidor compatible con OpenAI. Además de las
+servido por Zenith Inference (antes Aster) o cualquier servidor compatible con OpenAI. Además de las
 acciones de arriba, el modelo puede cambiar el volumen o silenciarlo, encender
 y apagar wifi, bluetooth y modo avión (`nmcli`, `bluetoothctl`) y elegir el
 perfil de energía (`powerprofilesctl`). Sin servidor todo funciona como antes.
@@ -90,13 +90,21 @@ perfil de energía (`powerprofilesctl`). Sin servidor todo funciona como antes.
 ```bash
 BOOKOS_LLM_URL=http://127.0.0.1:1235/v1   # por defecto
 BOOKOS_LLM_MODEL=...                      # por defecto, el primero que liste /models
-BOOKOS_LLM_PRELOAD=0                      # opcional: evita precargar Aster al empezar a hablar
+BOOKOS_LLM_PRELOAD=0                      # opcional: evita precargar el modelo al empezar a hablar
 ```
 
 - **Privacidad.** Zenith no consulta internet. No busca ni lee páginas: lo que
   dices no sale del equipo. «Abre la web de Apple» abre `https://www.apple.com`
   en tu navegador con la dirección que conoce el modelo; si se equivoca, lo ves
   tú en la pestaña, no lo descarga él.
+- **Lo que hace el modelo, lo comprueba el programa.** Cada llamada se valida
+  contra su esquema antes de ejecutarse: tipos exactos (`"false"` no es un
+  booleano), argumentos obligatorios y valores permitidos. Las acciones válidas
+  se ejecutan todas, una vez cada una. Si alguna tenía argumentos inválidos, el
+  modelo tiene un único turno para corregirla; en ese turno solo se acepta la
+  misma herramienta que falló. Una orden que aparezca dentro del resultado de una
+  herramienta (un nombre de archivo que diga «abre la calculadora») no se
+  ejecuta: el modelo puede obedecerla, pero el programa la descarta y lo dice.
 - **Banco de pruebas.** `evaluar_modelo.py <url/v1>` mide la primera llamada a
   herramienta sobre órdenes fijas, sin ejecutar ninguna acción.
 
@@ -194,9 +202,9 @@ el fallback de seis temperaturas: una transcripción con confianza media
 ponderada inferior a -1 pide repetir la orden. Esto reduce los reintentos de
 audio dudoso; su precisión con voz natural todavía necesita validación.
 
-Al comenzar a escuchar, Zenith pide a Aster local `POST /api/load` en segundo
+Al comenzar a escuchar, Zenith pide a Zenith Inference `POST /api/load` en segundo
 plano. Así solapa la carga del modelo con la frase. Puede cargar el modelo
-aunque la orden termine resolviéndose por una regla local; Aster aplica su TTL
+aunque la orden termine resolviéndose por una regla local; el motor aplica su TTL
 de inactividad. `BOOKOS_LLM_PRELOAD=0` desactiva esta precarga.
 
 Las trazas separan detección de fin de voz, cierre de captura, transcripción,

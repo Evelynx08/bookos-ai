@@ -4,9 +4,9 @@
 | --- | --- | --- |
 | 0. Base verificable | Auditoría, modelo de referencia, BPE, GGUF, política de datos y ZenithBench. | Hay evidencia de paridad nativa y HTTP, regresión histórica sin omisiones y referencia trilingüe en CPU. Quedan por medir en una pasada aislada el banco por Aster, el chat con delimitadores y la compactación con Vulkan para Zenith. [Seguimiento](mediciones/seguimiento-ciclo-0.md) |
 | 1. Selección de arquitectura | PyTorch en RTX 4060 y ablación GQA/GDN, con SWA como control si el contexto lo pide. Selección de vocabulario y de mezcla por idioma. | Reproducir el oráculo, calibrar el presupuesto, publicar BPB y recuperación por longitud en tres semillas. GDN avanza si gana fuera de la dispersión y mantiene latencia en Arc. |
-| 2. Especialista 125m | Preentrenamiento pequeño y ajuste de acciones trilingüe. Comparación desde cero y con destilación autorizada por secuencias. PTQ y prueba de carga en Aster de una revisión firmada. | En un conjunto nuevo revisado, fijar antes el margen de no inferioridad y estimar un intervalo para la diferencia pareada contra Qwen3. Exigir mejoras observadas en memoria y latencia y superar el umbral [ZB-Safety](07-zenithbench.md). |
+| 2. Especialista 125m | Preentrenamiento pequeño y ajuste de acciones trilingüe. Comparación desde cero y con destilación autorizada por secuencias. PTQ y prueba de carga en Zenith Inference de una revisión firmada. | En un conjunto nuevo revisado, fijar antes el margen de no inferioridad y estimar un intervalo para la diferencia pareada contra Qwen3. Exigir mejoras observadas en memoria y latencia y superar el umbral [ZB-Safety](07-zenithbench.md). |
 | 3. Escalado condicionado | Probar 400m si la curva de 125m se satura. Preparar un escenario de cómputo para 1,2B únicamente con autorización. | Ganancia verificable por coste y por idioma. Conservar 125m si llega al objetivo de producto con menor energía y memoria. |
-| 4. Integración | Aster en modalidad optativa con reversión, políticas de ejecución, estados de UI, cancelación, y ASR/reglas ES/CA/EN. | Pruebas de BookOS en los dos equipos, con rutas de error, navegación asistida, tiempos de interfaz y política de energía. Evaluar de nuevo cada versión cuantizada distribuida. |
+| 4. Integración | Zenith Inference en modalidad optativa con reversión, políticas de ejecución, estados de UI, cancelación, y ASR/reglas ES/CA/EN. | Pruebas de BookOS en los dos equipos, con rutas de error, navegación asistida, tiempos de interfaz y política de energía. Evaluar de nuevo cada versión cuantizada distribuida. |
 | 5. Especialización | Ampliar capacidades, idiomas y longitud a partir de resultados y derechos de datos disponibles. | Una necesidad medida justifica nuevos tamaños o MoE. Registrar nuevo presupuesto y contrastar con el modelo denso vigente. |
 
 El conjunto reservado de este ciclo tiene ocho intenciones nuevas por idioma. Sirve para comprobar el protocolo y carece de tamaño para una puerta de publicación. Con 200 frases independientes y un IC bilateral de Wilson del 95 %, 197 aciertos dejan el límite inferior en 95,68 %. Con 196 queda en 94,97 %. El tamaño para no inferioridad se calcula con el margen y la frecuencia de desacuerdos del piloto. McNemar bilateral examina la asimetría de desacuerdos. La no inferioridad requiere su propio intervalo pareado y margen. [Estadística implementada](../zenith_bench/medida.py)
@@ -25,3 +25,15 @@ Antes de entrenar habrá que fijar presupuesto, versión de PyTorch y CUDA autor
 | AC-6 · ZenithBench offline | Cumplido | Banco trilingüe con auditoría y dimensionamiento. La referencia CPU del modelo y la superficie HTTP del despliegue son mediciones distintas. |
 | AC-7 · Tablas reproducibles | Cumplido | Los presets 125m y 400m sustituyen los cuatro tamaños iniciales. La prueba de documentación coteja los valores publicados con el módulo de configuración. |
 | AC-8 · Documentación y decisiones | Cumplido con la estructura vigente | Siete documentos cubren los ocho entregables iniciales. Hay cinco ADR y un manifiesto bajo `zenith-lm/`. ZB-Long se especifica en el protocolo y se implementará para la ablación. |
+
+## Estado del ciclo 0.1
+
+Aster pasa a llamarse **Zenith Inference** (0.2.1). La compactación es híbrida (lo verificable, literal; el modelo
+solo condensa conversación antigua) y el agente valida tipos exactos, sigue cada acción y responde desde su registro.
+Criterios ZI-01 a ZI-11 acreditados con evidencia en Vulkan; ZI-12 (125M/400M) queda prevista, no demostrada, hasta
+tener modelos entrenados. C1–C9 se repitieron con las rutas nuevas: acreditados, 20/20 arranques.
+[Informe](mediciones/ciclo-0-1/INFORME.md) · [Estado](mediciones/ciclo-0-1/ESTADO.md)
+
+Entrada al Ciclo 1 sin cambios en el GGUF ni entrenamiento. Pendientes que pasan al Ciclo 1: anclas deterministas
+para días y horas con un conjunto de evaluación nuevo, corpus por idioma (sobre todo inglés), fugas semánticas,
+revisión lingüística humana y conjunto reservado independiente.

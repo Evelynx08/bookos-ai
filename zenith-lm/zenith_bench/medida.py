@@ -17,13 +17,11 @@ from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_ope
 
 import evaluar_modelo
 from bookos_assistant import actions
-from bookos_assistant.agente import HERRAMIENTAS, SISTEMA
+from bookos_assistant.agente import ESQUEMAS, HERRAMIENTAS, SISTEMA, motivo_invalido
 from entrenamiento.banco_dificil import _llamadas
 
 from .casos import Caso, resultados_herramienta
 
-ESQUEMAS = {h["function"]["name"]: h["function"]["parameters"] for h in HERRAMIENTAS}
-TIPOS = {"integer": int, "boolean": bool, "string": str}
 LANZADORES = {
     "calculadora": "bookos-calc", "reproductor": "bookos-player",
     "visor": "bookos-viewer", "grabadora": "bookos-voicerecorder",
@@ -90,18 +88,9 @@ class Observacion:
 
 
 def _argumentos_validos(nombre: str, args: object) -> bool:
-    esquema = ESQUEMAS.get(nombre)
-    if esquema is None or not isinstance(args, dict):
-        return False
-    if not set(esquema["required"]) <= args.keys() <= esquema["properties"].keys():
-        return False
-    for clave, valor in args.items():
-        prop = esquema["properties"][clave]
-        if type(valor) != TIPOS[prop["type"]] or ("enum" in prop and valor not in prop["enum"]):
-            return False
-    if nombre in ("ajustar_brillo", "ajustar_volumen"):
-        return len(args) == 1
-    return True
+    # El mismo validador que decide si el agente despacha: el banco no puede
+    # contar como válida una llamada que Zenith rechazaría, ni al revés.
+    return motivo_invalido(nombre, args) is None
 
 
 def _llamadas_http_validas(llamadas):

@@ -30,7 +30,7 @@ def main():
     args = parser.parse_args()
     if args.repeticiones < 1:
         parser.error("Las repeticiones deben ser positivas")
-    ejecutable = Path(os.environ["ASTER_LLAMA_SERVER"])
+    ejecutable = Path(os.environ.get("ZENITH_INFERENCE_LLAMA_SERVER") or os.environ["ASTER_LLAMA_SERVER"])
     comparar = MotorReal._comparar
     casos = []
 

@@ -1,0 +1,80 @@
+{
+  "fecha": "2026-12-15T16:47:13.408105+01:00",
+  "alcance": "Metadatos y licencias. Volumen utilizable sin medir.",
+  "consultas": {
+    "alia_dogv_ficha": {
+      "url": "https://huggingface.co/api/datasets/gplsi/alia_dogv/revision/6b061023d4a7e1493321e25045ad6372d903ff83",
+      "sha256": "13abeb8775ef8a974d05e5cf1656efaf8554176a1dfc5b3627c9dd103883e81f",
+      "resultado": {
+        "license": "cc-by-4.0",
+        "language": [
+          "es",
+          "va"
+        ]
+      }
+    },
+    "alia_dogv_archivos": {
+      "url": "https://huggingface.co/api/datasets/gplsi/alia_dogv/tree/6b061023d4a7e1493321e25045ad6372d903ff83?recursive=true",
+      "sha256": "3c643e3801e21de57d2ab749fcc488810cf7d6e7754a0a6019a257c83ec30e19",
+      "resultado": {
+        "data/train/dogv-v2-md.base.jsonl": 6878933000,
+        "data/train/dogv-v3-md.delta.jsonl": 130392023
+      }
+    },
+    "alia_dogv_visor": {
+      "url": "https://datasets-server.huggingface.co/size?dataset=gplsi/alia_dogv",
+      "sha256": "20099cc9632307b3b721097f39d27a911b4cbfa0b2c18f4d228f414a221bbfdb",
+      "resultado": {
+        "parcial": true,
+        "particiones": [
+          {
+            "split": "train",
+            "num_rows": 679950
+          }
+        ]
+      }
+    },
+    "catalog_ca": {
+      "url": "https://huggingface.co/datasets/projecte-aina/CATalog/raw/c24b7f1bb13e66e439a0f1cda012779dd6d5b6de/README.md",
+      "sha256": "7268f12c2e6ebd72c618627d8c61a9c3f01e657669fcf7163a985b3c9cb3b998",
+      "resultado": {
+        "dogc_ca_20230901": {
+          "licencia": "CC0-1.0",
+          "palabras_declaradas": 70508628
+        },
+        "dogv_ca_20231006": {
+          "licencia": "CC0-1.0",
+          "palabras_declaradas": 76478719
+        },
+        "les-corts-valencianes_ca_20230704": {
+          "licencia": "CC0-1.0",
+          "palabras_declaradas": 26884732
+        }
+      }
+    },
+    "unix_shell_archivos": {
+      "url": "https://api.github.com/repos/swcarpentry/shell-novice/git/trees/a50591f0a6519cf3d45f0c3ce155248dd4bbe648?recursive=1",
+      "sha256": "7bb7105a383a4ad11fdf7e9791e1749a8f0e0a49c2b03b8377963bdc942026ba",
+      "resultado": {
+        "archivos": {
+          "_episodes/01-intro.md": 7749,
+          "_episodes/02-filedir.md": 29555,
+          "_episodes/03-create.md": 30468,
+          "_episodes/04-pipefilter.md": 20034,
+          "_episodes/05-loop.md": 25693,
+          "_episodes/06-script.md": 20272,
+          "_episodes/07-find.md": 21151
+        },
+        "bytes_brutos": 154922
+      }
+    },
+    "unix_shell_licencias": {
+      "url": "https://raw.githubusercontent.com/swcarpentry/shell-novice/a50591f0a6519cf3d45f0c3ce155248dd4bbe648/LICENSE.md",
+      "sha256": "c8ace11bb9e29f91700a146aff18634bf67657106a15fbc5fc9d86fecb261415",
+      "resultado": {
+        "prosa_cc_by_4_0": true,
+        "software_mit": true
+      }
+    }
+  }
+}

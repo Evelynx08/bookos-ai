@@ -1,0 +1,127 @@
+{
+  "inicio": {
+    "fecha": "2026-12-15T16:32:20.332384+01:00",
+    "x86_pkg_temp_c": 73.0,
+    "corriente_alterna": true,
+    "perfil_energia": "performance"
+  },
+  "prefijo": "ASTER",
+  "contexto": 2048,
+  "hilos": 3,
+  "sha256": {
+    "binario": "b49e5714c843bacfd29a5299871f183cf6d16c51b40b8e7a0de22b2cb76a6507",
+    "motor": "234b05b2138264f8fb263c3205e85f4c290e8afe5067e280a4f6f90cdac5696b",
+    "gguf": "e162ad0c4fae5ca6f09495b58343bba96dc6f315cb323ed415339e0e22ab557d",
+    "vulkan": "7143557cc451a887a93a96882bec75ea67aa75c3f03b2233ae67b81aced174a9"
+  },
+  "binario": "/tmp/claude-1000/s/810085653675/scratchpad/base/aster-inferencia-0.1.0",
+  "fases": "rendimiento",
+  "arranque_s": 0.001774525000655558,
+  "carga_s": 4.504038973998831,
+  "dispositivo": "Vulkan0",
+  "rendimiento": {
+    "chat_corto_s": {
+      "n": 30,
+      "p50": 0.046881325000867946,
+      "p95": 0.048769741002615774,
+      "p99": 0.5289861899982498,
+      "max": 0.5289861899982498
+    },
+    "primer_token_s": {
+      "n": 10,
+      "p50": 0.01749866899990593,
+      "p95": 0.018822709997039055,
+      "p99": 0.018822709997039055,
+      "max": 0.018822709997039055
+    },
+    "generacion": [
+      {
+        "segundos": 3.4698936049971962,
+        "generados": 227,
+        "tokens_s": 67.37445619721278,
+        "prompt_tokens_s": 298.85836106074794
+      },
+      {
+        "segundos": 3.863501053998334,
+        "generados": 252,
+        "tokens_s": 67.13182872450595,
+        "prompt_tokens_s": 52.11047420531526
+      },
+      {
+        "segundos": 3.886357360999682,
+        "generados": 252,
+        "tokens_s": 66.89612125095213,
+        "prompt_tokens_s": 52.083333333333336
+      },
+      {
+        "segundos": 3.7759756819978065,
+        "generados": 252,
+        "tokens_s": 66.81011766033629,
+        "prompt_tokens_s": 63.16321374431531
+      },
+      {
+        "segundos": 3.7840667300006317,
+        "generados": 252,
+        "tokens_s": 66.67100515172966,
+        "prompt_tokens_s": 62.027043791092915
+      }
+    ],
+    "tokens_s": {
+      "n": 5,
+      "p50": 66.89612125095213,
+      "p95": 67.37445619721278,
+      "p99": 67.37445619721278,
+      "max": 67.37445619721278
+    },
+    "orden_agente_s": {
+      "n": 30,
+      "p50": 0.8536365349973494,
+      "p95": 0.8661401190001925,
+      "p99": 1.9306082439979946,
+      "max": 1.9306082439979946
+    },
+    "orden_agente_prompt_tokens": [
+      956
+    ],
+    "memoria_motor": [
+      "Rss:              832168 kB",
+      "Pss:              798682 kB"
+    ],
+    "memoria_supervisor_kib": 5304,
+    "drm": [
+      {
+        "cliente": "455",
+        "drm-total-system": 0,
+        "drm-resident-system": 0,
+        "drm-total-gtt": 1468915712,
+        "drm-resident-gtt": 1468915712,
+        "drm-cycles-rcs": 1671,
+        "drm-cycles-vcs": 0,
+        "drm-cycles-vecs": 0,
+        "drm-cycles-bcs": 501,
+        "drm-cycles-ccs": 862861007
+      },
+      {
+        "cliente": "452",
+        "drm-total-system": 0,
+        "drm-resident-system": 0,
+        "drm-total-gtt": 0,
+        "drm-resident-gtt": 0,
+        "drm-cycles-rcs": 0,
+        "drm-cycles-vcs": 0,
+        "drm-cycles-vecs": 0,
+        "drm-cycles-bcs": 0,
+        "drm-cycles-ccs": 0
+      }
+    ],
+    "descarga_http": 200,
+    "reposo_cambios_contexto_60s": 137
+  },
+  "actividad_vulkan": [],
+  "fin": {
+    "fecha": "2026-12-15T16:34:13.794041+01:00",
+    "x86_pkg_temp_c": 62.0,
+    "corriente_alterna": true,
+    "perfil_energia": "performance"
+  }
+}

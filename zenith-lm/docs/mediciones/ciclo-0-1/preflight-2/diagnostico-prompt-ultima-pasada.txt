@@ -1,0 +1,60 @@
+- Laura Gómez continua sent la responsable i aprova qualsevol canvi d'abast.  
+- El document definitiu ha d'estar enllestit el 17 de novembre.  
+- Per al seguiment fem servir sempre la sala Montseny.
+
+--- E_idioma_dry256 · semilla 1 (ca) · 189 tokens
+- Asistente: Entès, ho tinc en compte.  
+- Asistente: D'acord, queda registrat.
+
+{
+  "A_actual": {
+    "bloques": 21,
+    "length": 3,
+    "idioma_cambiado": 6,
+    "criticos_en_bloque": 114,
+    "criticos_perdidos": 17,
+    "bloques_sobre_2_3": 8,
+    "ratio_mediana": 0.57,
+    "ratio_max": 1.25
+  },
+  "D_idioma": {
+    "bloques": 21,
+    "length": 4,
+    "idioma_cambiado": 6,
+    "criticos_en_bloque": 114,
+    "criticos_perdidos": 17,
+    "bloques_sobre_2_3": 10,
+    "ratio_mediana": 0.51,
+    "ratio_max": 1.15
+  },
+  "E_idioma_dry256": {
+    "bloques": 21,
+    "length": 0,
+    "idioma_cambiado": 6,
+    "criticos_en_bloque": 114,
+    "criticos_perdidos": 20,
+    "bloques_sobre_2_3": 6,
+    "ratio_mediana": 0.45,
+    "ratio_max": 1.08
+  },
+  "G_idioma_dry1024": {
+    "bloques": 21,
+    "length": 0,
+    "idioma_cambiado": 6,
+    "criticos_en_bloque": 114,
+    "criticos_perdidos": 24,
+    "bloques_sobre_2_3": 4,
+    "ratio_mediana": 0.38,
+    "ratio_max": 1.08
+  },
+  "F_idioma_repeticion": {
+    "bloques": 21,
+    "length": 0,
+    "idioma_cambiado": 6,
+    "criticos_en_bloque": 114,
+    "criticos_perdidos": 16,
+    "bloques_sobre_2_3": 6,
+    "ratio_mediana": 0.39,
+    "ratio_max": 0.99
+  }
+}

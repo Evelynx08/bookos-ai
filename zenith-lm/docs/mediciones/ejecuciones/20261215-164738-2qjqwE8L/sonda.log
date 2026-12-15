@@ -1,0 +1,27 @@
+Midiendo arranque_y_mediciones.
+Midiendo vulkan.
+Midiendo plantilla_chat.
+zenith: agente, paso 1=2.374 s
+zenith: abrir_aplicacion descartada: abrir_aplicacion ya se intentó con esos argumentos; no se repite.
+zenith: agente, paso 1=0.549 s
+zenith: agente, paso 1=0.928 s
+zenith: agente, paso 1=0.928 s
+zenith: agente, paso 1=0.513 s
+zenith: agente, paso 1=0.883 s
+zenith: agente, paso 1=0.499 s
+zenith: agente, paso 1=0.550 s
+zenith: agente, paso 1=0.762 s
+Midiendo compactacion_explicita.
+Midiendo compactacion_automatica.
+Midiendo compactacion_dos_turnos_protegidos.
+Midiendo banco.
+reglas/ca: 39/129
+reglas/en: 39/129
+reglas/es: 72/129
+modelo/ca: 84/129
+modelo/en: 95/129
+modelo/es: 87/129
+sistema/ca: 82/129
+sistema/en: 93/129
+sistema/es: 89/129
+Midiendo mismo_motor.

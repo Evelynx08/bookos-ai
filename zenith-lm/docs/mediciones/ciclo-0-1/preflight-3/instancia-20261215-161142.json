@@ -1,0 +1,44 @@
+{
+  "inicio": {
+    "fecha": "2026-12-15T16:10:26.916455+01:00",
+    "x86_pkg_temp_c": 96.0,
+    "corriente_alterna": true,
+    "perfil_energia": "performance"
+  },
+  "prefijo": "ZENITH_INFERENCE",
+  "contexto": 2048,
+  "hilos": 3,
+  "sha256": {
+    "binario": "294c0065d9ff86e1a78fb1d559eb196d2f08664c6100e3868c364ee5e0f6fab5",
+    "motor": "234b05b2138264f8fb263c3205e85f4c290e8afe5067e280a4f6f90cdac5696b",
+    "gguf": "e162ad0c4fae5ca6f09495b58343bba96dc6f315cb323ed415339e0e22ab557d",
+    "vulkan": "7143557cc451a887a93a96882bec75ea67aa75c3f03b2233ae67b81aced174a9"
+  },
+  "binario": "/tmp/claude-1000/s/810085653675/scratchpad/bin/zenith-inference-0.2.1",
+  "fases": "estres,explicita",
+  "arranque_s": 0.0019020370000362163,
+  "carga_s": 4.711379823998868,
+  "dispositivo": "Vulkan0",
+  "actividad_vulkan": [
+    {
+      "dispositivo_drm": "0000:00:02.0",
+      "cliente": "387",
+      "memoria_drm_bytes": {
+        "drm-total-system": 0,
+        "drm-resident-system": 0,
+        "drm-total-gtt": 1468915712,
+        "drm-resident-gtt": 1468915712
+      },
+      "memoria_asignada_bytes": 1468915712,
+      "delta_ciclos": {
+        "drm-cycles-ccs": 1139213062
+      }
+    }
+  ],
+  "fin": {
+    "fecha": "2026-12-15T16:11:42.099117+01:00",
+    "x86_pkg_temp_c": 82.0,
+    "corriente_alterna": true,
+    "perfil_energia": "performance"
+  }
+}

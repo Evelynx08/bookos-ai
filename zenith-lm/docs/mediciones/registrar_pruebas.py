@@ -21,7 +21,7 @@ SUITES = {"asistente": RAIZ / "assistant/tests", "zenith": ZENITH / "tests"}
 def ejecutar_suite(nombre, salida):
     inicio = datetime.now().astimezone()
     permitidos = [sys.executable] if nombre == "asistente" else []
-    motor = os.environ.get("ASTER_LLAMA_SERVER")
+    motor = os.environ.get("ZENITH_INFERENCE_LLAMA_SERVER") or os.environ.get("ASTER_LLAMA_SERVER")
     if motor and nombre == "zenith":
         permitidos.append(motor)
     control = control_positivo()
@@ -58,6 +58,7 @@ def main():
         entorno = {**os.environ, "PYTHONPATH": f"{ZENITH}:{RAIZ / 'assistant'}",
                    "PYTHONDONTWRITEBYTECODE": "1"}
         if nombre == "asistente":
+            entorno.pop("ZENITH_INFERENCE_LLAMA_SERVER", None)
             entorno.pop("ASTER_LLAMA_SERVER", None)
         with log.open("x", encoding="utf-8") as salida, TemporaryDirectory(prefix="qa-", dir=ZENITH) as temporal:
             entorno["TMPDIR"] = temporal

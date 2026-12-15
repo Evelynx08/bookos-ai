@@ -1,0 +1,5 @@
+Zenith Inference 0.2.0 escucha en http://127.0.0.1:52699; modelo descargado hasta la primera petición
+Modelo cargado en 4.777 s; dispositivo Vulkan0
+Resumen de bloque descartado: truncado
+Resumen de bloque descartado: truncado
+Conexión HTTP terminada: connection closed before message completed

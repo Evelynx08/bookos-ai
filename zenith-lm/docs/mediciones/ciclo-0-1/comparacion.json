@@ -1,0 +1,315 @@
+{
+  "comparable": {
+    "aster-0.1.0": {
+      "explicita_1_20": {
+        "n": 20,
+        "clasificacion": {
+          "perdida_informacion": 14,
+          "exito_primer_intento": 4,
+          "error_modelo": 2
+        },
+        "criticos_perdidos": 15,
+        "ejecuciones_con_criticos_perdidos": 10,
+        "herramientas_rotas": 9,
+        "controles_en_resumen": 0,
+        "semanticos_marcados": 20,
+        "semanticos_reales": 12,
+        "http_503": 2,
+        "segundos_p50": 14.635,
+        "segundos_p95": 22.363,
+        "reduccion_mediana": 0.318,
+        "llamadas_resumen_mediana": 5.0,
+        "hechos_densos": []
+      },
+      "automatica_1_20": {
+        "n": 20,
+        "clasificacion": {
+          "perdida_informacion": 11,
+          "exito_primer_intento": 4,
+          "error_modelo": 5
+        },
+        "criticos_perdidos": 12,
+        "ejecuciones_con_criticos_perdidos": 9,
+        "herramientas_rotas": 6,
+        "controles_en_resumen": 0,
+        "semanticos_marcados": 14,
+        "semanticos_reales": 9,
+        "http_503": 5,
+        "segundos_p50": 35.243,
+        "segundos_p95": 50.996,
+        "reduccion_mediana": 0.163,
+        "llamadas_resumen_mediana": null,
+        "hechos_densos": []
+      },
+      "referencia_x5": {
+        "n": 10,
+        "clasificacion": {
+          "exito_primer_intento": 8,
+          "perdida_informacion": 2
+        },
+        "criticos_perdidos": 10,
+        "ejecuciones_con_criticos_perdidos": 2,
+        "herramientas_rotas": 0,
+        "controles_en_resumen": 0,
+        "semanticos_marcados": 11,
+        "semanticos_reales": 4,
+        "http_503": 0,
+        "segundos_p50": 17.707,
+        "segundos_p95": 31.377,
+        "reduccion_mediana": 0.181,
+        "llamadas_resumen_mediana": 6,
+        "hechos_densos": []
+      },
+      "estres_x3": {
+        "n": 6,
+        "clasificacion": {
+          "exito_primer_intento": 4,
+          "error_modelo": 2
+        },
+        "criticos_perdidos": 0,
+        "ejecuciones_con_criticos_perdidos": 0,
+        "herramientas_rotas": 0,
+        "controles_en_resumen": 0,
+        "semanticos_marcados": 0,
+        "semanticos_reales": 0,
+        "http_503": 2,
+        "segundos_p50": 21.376,
+        "segundos_p95": 44.329,
+        "reduccion_mediana": 0.361,
+        "llamadas_resumen_mediana": 4,
+        "hechos_densos": [
+          {
+            "total": 24,
+            "conservados": 7
+          },
+          {
+            "total": 24,
+            "conservados": 7
+          },
+          {
+            "total": 24,
+            "conservados": 7
+          },
+          {
+            "total": 72,
+            "conservados": 7
+          }
+        ]
+      }
+    },
+    "zenith-inference-0.2.1": {
+      "explicita_1_20": {
+        "n": 20,
+        "clasificacion": {
+          "exito_primer_intento": 19,
+          "exito_tras_recuperacion": 1
+        },
+        "criticos_perdidos": 0,
+        "ejecuciones_con_criticos_perdidos": 0,
+        "herramientas_rotas": 0,
+        "controles_en_resumen": 0,
+        "semanticos_marcados": 2,
+        "semanticos_reales": 2,
+        "http_503": 0,
+        "segundos_p50": 4.405,
+        "segundos_p95": 7.755,
+        "reduccion_mediana": 0.498,
+        "llamadas_resumen_mediana": 1.0,
+        "hechos_densos": []
+      },
+      "automatica_1_20": {
+        "n": 20,
+        "clasificacion": {
+          "exito_primer_intento": 17,
+          "exito_tras_recuperacion": 3
+        },
+        "criticos_perdidos": 0,
+        "ejecuciones_con_criticos_perdidos": 0,
+        "herramientas_rotas": 0,
+        "controles_en_resumen": 0,
+        "semanticos_marcados": 1,
+        "semanticos_reales": 0,
+        "http_503": 0,
+        "segundos_p50": 6.28,
+        "segundos_p95": 11.045,
+        "reduccion_mediana": 0.217,
+        "llamadas_resumen_mediana": 2.0,
+        "hechos_densos": []
+      },
+      "referencia_x5": {
+        "n": 10,
+        "clasificacion": {
+          "exito_primer_intento": 10
+        },
+        "criticos_perdidos": 0,
+        "ejecuciones_con_criticos_perdidos": 0,
+        "herramientas_rotas": 0,
+        "controles_en_resumen": 0,
+        "semanticos_marcados": 10,
+        "semanticos_reales": 0,
+        "http_503": 0,
+        "segundos_p50": 2.843,
+        "segundos_p95": 4.067,
+        "reduccion_mediana": 0.174,
+        "llamadas_resumen_mediana": 1.5,
+        "hechos_densos": []
+      },
+      "estres_x3": {
+        "n": 6,
+        "clasificacion": {
+          "exito_primer_intento": 3,
+          "fallo_capacidad": 3
+        },
+        "criticos_perdidos": 0,
+        "ejecuciones_con_criticos_perdidos": 0,
+        "herramientas_rotas": 0,
+        "controles_en_resumen": 0,
+        "semanticos_marcados": 0,
+        "semanticos_reales": 0,
+        "http_503": 0,
+        "segundos_p50": 14.708,
+        "segundos_p95": 26.461,
+        "reduccion_mediana": 0.953,
+        "llamadas_resumen_mediana": 2,
+        "hechos_densos": [
+          {
+            "total": 24,
+            "conservados": 24
+          },
+          {
+            "total": 24,
+            "conservados": 24
+          },
+          {
+            "total": 24,
+            "conservados": 24
+          }
+        ]
+      }
+    }
+  },
+  "zenith_inference_total": {
+    "explicita": {
+      "n": 100,
+      "clasificacion": {
+        "exito_primer_intento": 95,
+        "exito_tras_recuperacion": 5
+      },
+      "criticos_perdidos": 0,
+      "ejecuciones_con_criticos_perdidos": 0,
+      "herramientas_rotas": 0,
+      "controles_en_resumen": 0,
+      "semanticos_marcados": 19,
+      "semanticos_reales": 14,
+      "http_503": 0,
+      "segundos_p50": 4.256,
+      "segundos_p95": 7.379,
+      "reduccion_mediana": 0.484,
+      "llamadas_resumen_mediana": 1.0,
+      "hechos_densos": []
+    },
+    "automatica": {
+      "n": 50,
+      "clasificacion": {
+        "exito_primer_intento": 42,
+        "exito_tras_recuperacion": 8
+      },
+      "criticos_perdidos": 0,
+      "ejecuciones_con_criticos_perdidos": 0,
+      "herramientas_rotas": 0,
+      "controles_en_resumen": 0,
+      "semanticos_marcados": 4,
+      "semanticos_reales": 2,
+      "http_503": 0,
+      "segundos_p50": 5.53,
+      "segundos_p95": 13.04,
+      "reduccion_mediana": 0.213,
+      "llamadas_resumen_mediana": 2.0,
+      "hechos_densos": []
+    },
+    "cancelacion": {
+      "n": 9,
+      "clasificacion": {
+        "exito_primer_intento": 8,
+        "exito_tras_recuperacion": 1
+      },
+      "criticos_perdidos": 0,
+      "ejecuciones_con_criticos_perdidos": 0,
+      "herramientas_rotas": 0,
+      "controles_en_resumen": 0,
+      "semanticos_marcados": 0,
+      "semanticos_reales": 0,
+      "http_503": 0,
+      "segundos_p50": null,
+      "segundos_p95": null,
+      "reduccion_mediana": null,
+      "llamadas_resumen_mediana": null,
+      "hechos_densos": []
+    },
+    "cancelacion_estados": [
+      "intacta",
+      "intacta",
+      "intacta",
+      "intacta",
+      "intacta",
+      "intacta",
+      "intacta",
+      "intacta",
+      "intacta"
+    ]
+  },
+  "rendimiento": {
+    "aster-0.1.0": {
+      "perfil_energia": "performance",
+      "temperatura_inicio_c": 73.0,
+      "sha256_binario": "b49e5714c843bacfd29a5299871f183cf6d16c51b40b8e7a0de22b2cb76a6507",
+      "arranque_s": 0.001774525000655558,
+      "carga_s": 4.504038973998831,
+      "tokens_s_p50": 66.89612125095213,
+      "primer_token_s_p50": 0.01749866899990593,
+      "chat_corto_s": {
+        "p50": 0.046881325000867946,
+        "p95": 0.048769741002615774,
+        "p99": 0.5289861899982498
+      },
+      "orden_agente_s": {
+        "p50": 0.8536365349973494,
+        "p95": 0.8661401190001925,
+        "p99": 1.9306082439979946
+      },
+      "rss_motor": [
+        "Rss:              832168 kB",
+        "Pss:              798682 kB"
+      ],
+      "supervisor_kib": 5304,
+      "gtt_bytes": 1468915712,
+      "reposo_cambios_contexto_60s": 137
+    },
+    "zenith-inference-0.2.1": {
+      "perfil_energia": "performance",
+      "temperatura_inicio_c": 87.0,
+      "sha256_binario": "294c0065d9ff86e1a78fb1d559eb196d2f08664c6100e3868c364ee5e0f6fab5",
+      "arranque_s": 0.0018446949998178752,
+      "carga_s": 4.605883762000303,
+      "tokens_s_p50": 66.95715222428457,
+      "primer_token_s_p50": 0.017293580998739344,
+      "chat_corto_s": {
+        "p50": 0.04725576199962234,
+        "p95": 0.04905773999962548,
+        "p99": 0.535028667000006
+      },
+      "orden_agente_s": {
+        "p50": 0.8567787350002618,
+        "p95": 0.8681633860014699,
+        "p99": 1.9263431019990094
+      },
+      "rss_motor": [
+        "Rss:              851012 kB",
+        "Pss:              818071 kB"
+      ],
+      "supervisor_kib": 5328,
+      "gtt_bytes": 1468915712,
+      "reposo_cambios_contexto_60s": 3
+    }
+  }
+}

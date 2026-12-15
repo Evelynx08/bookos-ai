@@ -74,7 +74,7 @@ def _menciona_cendrassos(texto: str) -> bool:
 def _recordatorio(texto: str) -> tuple[str, object] | None:
     plano = _plano(texto)
     orden = re.search(r"\b(?:recuerdame|recordatorio|avisame)\b", plano)
-    if orden is None:
+    if orden is None or OTRA_ORDEN.search(plano):
         return None
 
     relativo = re.search(
@@ -124,6 +124,19 @@ def _no_molestar(texto: str) -> tuple[str, object] | None:
     return "no_molestar", quitar is None
 
 
+# «al 70», «a 20», «hasta el 40»: el nivel final, aunque haya verbo de
+# dirección. Sin esto «sube el brillo al 70» subía 70 puntos (del 30 % al
+# 100 %) y «baja el volumen al 20» bajaba 20; existía ya en ab220e1.
+OBJETIVO = re.compile(r"\b(?:al|a|hasta(?: el)?)\s+(?:(\d{1,3})\b|" + NUMERO.pattern + ")")
+
+
+def _objetivo(plano: str) -> int | None:
+    nivel = OBJETIVO.search(plano)
+    if nivel is None:
+        return None
+    return int(nivel[1]) if nivel[1] else NUMEROS[nivel[2]]
+
+
 def _cantidad(plano: str) -> int | None:
     cifra = re.search(r"\b(\d{1,3})\b", plano)
     if cifra:
@@ -134,7 +147,18 @@ def _cantidad(plano: str) -> int | None:
 
 # Las reglas siguientes ceden al modelo cualquier frase con «y»: «baja el
 # volumen y apaga el wifi» son dos órdenes, y una regla solo haría la primera.
-DOBLE = re.compile(r"\by\b")
+# También «i» y «and»: con solo «y», «Activa la wifi i el Bluetooth» encendía
+# el wifi y se olvidaba del Bluetooth (ZenithBench, ciclo 0, en CA y EN). Y una
+# coma seguida de otro verbo: «pon el brillo al 20, recuérdame…».
+VERBOS_ORDEN = (r"(?:sube|subir|subele|baja|bajar|bajale|pon|ponme|activa|activar|quita|quitar|apaga|apagar"
+                r"|enciende|encender|cambia|abre|abreme|recuerdame|avisame|silencia|busca|buscame)\b")
+# El texto de un recordatorio y el nombre de un archivo pueden llevar «y»
+# («que compre pan y leche»), así que esas reglas no ceden ante cualquier «y»,
+# solo cuando la sigue otro verbo de orden. «silencia y recuérdame en 5
+# minutos que vuelva» se quedaba en un recordatorio con texto «silencia y que
+# vuelva» y sin silenciar.
+OTRA_ORDEN = re.compile(r"(?:\b(?:y|i|and)\b|,)\s+(?:(?:luego|despues|tambien)\s+)?" + VERBOS_ORDEN)
+DOBLE = re.compile(r"\b(?:y|i|and)\b|" + OTRA_ORDEN.pattern)
 # Con solo «brillo», una orden de brillo que Whisper escribió de otra forma
 # acababa en el modelo, que a veces contesta que no puede. Las variantes que
 # confunde al oír y «la luz de la pantalla» se resuelven aquí, al momento.
@@ -151,6 +175,8 @@ def _brillo(texto: str) -> tuple[str, object] | None:
         return "brillo", ("abs", 0)
     if re.search(r"\bmitad\b", plano):
         return "brillo", ("abs", 50)
+    if (nivel := _objetivo(plano)) is not None:
+        return "brillo", ("abs", min(nivel, 100))
     cantidad = _cantidad(plano)
     if re.search(r"\b(?:sube|subir|aumenta|aumentar|incrementa|mas)\b", plano):
         return "brillo", ("rel", cantidad or 10)
@@ -181,6 +207,8 @@ def _volumen(texto: str) -> tuple[str, object] | None:
         return "volumen", ("abs", 0)
     if re.search(r"\bmitad\b", plano):
         return "volumen", ("abs", 50)
+    if (nivel := _objetivo(plano)) is not None:
+        return "volumen", ("abs", min(nivel, 100))
     cantidad = _cantidad(plano)
     if re.search(r"\b(?:sube|subir|subele|aumenta|aumentar|mas alt[oa]|mas fuerte)\b", plano):
         return "volumen", ("rel", cantidad or 10)
@@ -233,8 +261,9 @@ ARCHIVO = re.compile(
 
 
 def _archivo(texto: str) -> tuple[str, object] | None:
-    coincidencia = ARCHIVO.search(_plano(texto))
-    if coincidencia is None:
+    plano = _plano(texto)
+    coincidencia = ARCHIVO.search(plano)
+    if coincidencia is None or OTRA_ORDEN.search(plano):
         return None
     # Los índices valen sobre el texto original (_plano es letra por letra), así
     # el nombre conserva mayúsculas y tildes: «BookOS-HIG», no «bookos-hig».
@@ -295,8 +324,7 @@ def _en_app(texto: str, sitios: dict[str, str]) -> tuple[str, object] | None:
 
 # Preguntas sobre el equipo. Van antes que las órdenes, pero una frase con verbo
 # de acción no es pregunta: «pon el volumen al 30» actúa, «¿a cuánto está el volumen?» no.
-ACCION = re.compile(r"\b(?:sube|subir|subele|baja|bajar|bajale|pon|ponme|activa|activar|quita|quitar|apaga|apagar"
-                    r"|enciende|encender|cambia|abre|abreme|recuerdame|avisame|silencia|busca|buscame)\b")
+ACCION = re.compile(r"\b" + VERBOS_ORDEN)
 PREGUNTAS = (
     ("hora", r"\b(?:que|dime la) hora\b"),
     ("anio", r"\b(?:que|en que) ano\b"),

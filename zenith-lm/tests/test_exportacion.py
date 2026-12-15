@@ -71,8 +71,13 @@ class Exportacion(unittest.TestCase):
                 exportar(destino, cfg, pesos, ruta)
 
 
-@unittest.skipUnless(os.environ.get("ASTER_LLAMA_SERVER"), "Define ASTER_LLAMA_SERVER para la integración HTTP")
+# ASTER_LLAMA_SERVER es el nombre anterior; la nueva gana, como en el motor.
+LLAMA_SERVER = os.environ.get("ZENITH_INFERENCE_LLAMA_SERVER") or os.environ.get("ASTER_LLAMA_SERVER")
+
+
+@unittest.skipUnless(LLAMA_SERVER, "Define ZENITH_INFERENCE_LLAMA_SERVER para la integración HTTP")
 class MotorReal(unittest.TestCase):
+    # El nombre de la prueba se conserva: el verificador del ciclo 0 la busca así en los registros.
     def test_paridad_gguf_con_el_motor_de_aster(self):
         with TemporaryDirectory() as d:
             directorio = Path(d)
@@ -83,7 +88,7 @@ class MotorReal(unittest.TestCase):
                 reserva.bind(("127.0.0.1", 0))
                 puerto = reserva.getsockname()[1]
             comando = [
-                os.environ["ASTER_LLAMA_SERVER"], "-m", str(modelo), "--host", "127.0.0.1",
+                LLAMA_SERVER, "-m", str(modelo), "--host", "127.0.0.1",
                 "--port", str(puerto), "--gpu-layers", "0", "--threads", "2", "--parallel", "1",
                 "--ctx-size", "256", "--flash-attn", "off", "--cache-type-k", "f32",
                 "--cache-type-v", "f32", "--no-webui",

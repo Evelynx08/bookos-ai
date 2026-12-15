@@ -1,0 +1,110 @@
+{
+  "booleanos": [
+    {
+      "herramienta": "silenciar",
+      "argumentos": {
+        "silenciado": "false"
+      },
+      "despachado_con": [
+        [
+          "True"
+        ]
+      ],
+      "ejecutado": true
+    },
+    {
+      "herramienta": "no_molestar",
+      "argumentos": {
+        "activar": "false"
+      },
+      "despachado_con": [
+        [
+          "True"
+        ]
+      ],
+      "ejecutado": true
+    },
+    {
+      "herramienta": "radio",
+      "argumentos": {
+        "dispositivo": "wifi",
+        "activar": "false"
+      },
+      "despachado_con": [
+        [
+          "'wifi'",
+          "True"
+        ]
+      ],
+      "ejecutado": true
+    },
+    {
+      "herramienta": "silenciar",
+      "argumentos": {
+        "silenciado": 0
+      },
+      "despachado_con": [
+        [
+          "False"
+        ]
+      ],
+      "ejecutado": true
+    },
+    {
+      "herramienta": "ajustar_volumen",
+      "argumentos": {
+        "porcentaje": "40"
+      },
+      "despachado_con": [
+        [
+          "'abs'",
+          "40"
+        ]
+      ],
+      "ejecutado": true
+    },
+    {
+      "herramienta": "ajustar_brillo",
+      "argumentos": {
+        "porcentaje": true
+      },
+      "despachado_con": [
+        [
+          "'abs'",
+          "1"
+        ]
+      ],
+      "ejecutado": true
+    }
+  ],
+  "ordenes_multiples": [
+    {
+      "texto": "silencia y recuérdame en 5 minutos que vuelva",
+      "regla": "('recordatorio', (300, 'silencia y que vuelva'))"
+    },
+    {
+      "texto": "recuérdame en 10 minutos que llame a Ana y apaga el wifi",
+      "regla": "('recordatorio', (600, 'llame a Ana y apaga el wifi'))"
+    },
+    {
+      "texto": "busca el archivo informe y sube el brillo",
+      "regla": "('archivo', 'informe y sube el brillo')"
+    },
+    {
+      "texto": "Activa la wifi i el Bluetooth.",
+      "regla": "('radio', ('wifi', True))"
+    },
+    {
+      "texto": "Obre el Firefox i activa el mode no molestar.",
+      "regla": "('no_molestar', True)"
+    },
+    {
+      "texto": "Mute it and remind me in 5 minutes to come back.",
+      "regla": "('silencio', True)"
+    },
+    {
+      "texto": "recuérdame en 5 minutos que compre pan y leche",
+      "regla": "('recordatorio', (300, 'compre pan y leche'))"
+    }
+  ]
+}

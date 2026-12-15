@@ -7,6 +7,22 @@ from bookos_assistant.actions import CENDRASSOS_INSTANCIAS, ejecutar, interpreta
 
 
 class OrdenesDelSistema(unittest.TestCase):
+    def test_al_numero_es_el_nivel_final_aunque_haya_verbo_de_direccion(self):
+        casos = {
+            "sube el brillo al 70": ("brillo", ("abs", 70)),
+            "baja el brillo al treinta": ("brillo", ("abs", 30)),
+            "Baja el volumen al 20": ("volumen", ("abs", 20)),
+            "sube el volumen hasta el 80": ("volumen", ("abs", 80)),
+            "baja el volumen a 5": ("volumen", ("abs", 5)),
+            # Sin preposición o con «un», sigue siendo un cambio.
+            "baja el brillo un 20%": ("brillo", ("rel", -20)),
+            "baja el volumen veinte": ("volumen", ("rel", -20)),
+            "sube el volumen a tope": ("volumen", ("abs", 100)),
+        }
+        for texto, esperado in casos.items():
+            with self.subTest(texto=texto):
+                self.assertEqual(interpretar(texto), esperado)
+
     def test_el_nombre_es_opcional_y_tolera_la_transcripcion(self):
         for orden in ("Zenith, abre Firefox", "cenit abre Firefox", "Senit: abre Firefox"):
             self.assertEqual(interpretar(orden), ("aplicacion", "firefox"), orden)
@@ -165,6 +181,27 @@ class OrdenesDelSistema(unittest.TestCase):
         # Una regla solo haría la primera; el modelo emite las dos llamadas.
         for orden in ("baja el volumen y el brillo", "enciende el wifi y el bluetooth", "silencia las notificaciones"):
             self.assertIsNone(interpretar(orden), orden)
+
+    def test_dos_ordenes_en_catalan_o_ingles_tambien_van_al_modelo(self):
+        # Con solo «y», la regla encendía el wifi y perdía el Bluetooth.
+        for orden in ("Activa la wifi i el Bluetooth.", "Obre el Firefox i activa el mode no molestar.",
+                      "Silencia-ho i recorda'm d'aquí a 5 minuts que torni.",
+                      "Mute it and remind me in 5 minutes to come back.", "Turn on Wi-Fi and Bluetooth."):
+            self.assertIsNone(interpretar(orden), orden)
+
+    def test_un_recordatorio_o_una_busqueda_con_otra_orden_van_al_modelo(self):
+        # El recordatorio se tragaba «silencia» como parte de su texto.
+        for orden in ("silencia y recuérdame en 5 minutos que vuelva",
+                      "recuérdame en 10 minutos que llame a Ana y apaga el wifi",
+                      "pon el brillo al 20, recuérdame en 1 hora que descanse",
+                      "busca el archivo informe y sube el brillo",
+                      "busca el archivo informe y luego abre firefox"):
+            self.assertIsNone(interpretar(orden), orden)
+
+    def test_una_y_dentro_del_texto_no_parte_la_orden(self):
+        self.assertEqual(interpretar("recuérdame en 5 minutos que compre pan y leche"),
+                         ("recordatorio", (300, "compre pan y leche")))
+        self.assertEqual(interpretar("busca el archivo Notas y Recetas"), ("archivo", "Notas y Recetas"))
 
     def test_no_molestar_se_activa_y_se_quita(self):
         self.assertEqual(interpretar("activa el modo no molestar"), ("no_molestar", True))

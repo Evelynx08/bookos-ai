@@ -1,0 +1,44 @@
+{
+  "inicio": {
+    "fecha": "2026-12-15T14:43:55.062590+01:00",
+    "x86_pkg_temp_c": 71.0,
+    "corriente_alterna": true,
+    "perfil_energia": "balanced"
+  },
+  "prefijo": "ASTER",
+  "contexto": 2048,
+  "hilos": 3,
+  "sha256": {
+    "binario": "131a02592c6965253daf14cb0ca318f50cf968b8e2aaaeb2cb180f1bbdc57e71",
+    "motor": "234b05b2138264f8fb263c3205e85f4c290e8afe5067e280a4f6f90cdac5696b",
+    "gguf": "e162ad0c4fae5ca6f09495b58343bba96dc6f315cb323ed415339e0e22ab557d",
+    "vulkan": "7143557cc451a887a93a96882bec75ea67aa75c3f03b2233ae67b81aced174a9"
+  },
+  "binario": "/home/eve/Descargas/BookOS/aster-studio/target/release/aster-inferencia",
+  "fases": "referencia,estres,explicita",
+  "arranque_s": 0.0021083009996800683,
+  "carga_s": 5.025420124000448,
+  "dispositivo": "Vulkan0",
+  "actividad_vulkan": [
+    {
+      "dispositivo_drm": "0000:00:02.0",
+      "cliente": "202",
+      "memoria_drm_bytes": {
+        "drm-total-system": 0,
+        "drm-resident-system": 0,
+        "drm-total-gtt": 1468915712,
+        "drm-resident-gtt": 1468915712
+      },
+      "memoria_asignada_bytes": 1468915712,
+      "delta_ciclos": {
+        "drm-cycles-ccs": 2344812764
+      }
+    }
+  ],
+  "fin": {
+    "fecha": "2026-12-15T14:46:25.181615+01:00",
+    "x86_pkg_temp_c": 95.0,
+    "corriente_alterna": true,
+    "perfil_energia": "balanced"
+  }
+}

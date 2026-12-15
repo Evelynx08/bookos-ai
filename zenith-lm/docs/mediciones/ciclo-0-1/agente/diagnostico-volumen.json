@@ -1,0 +1,278 @@
+{
+  "dispositivo": "Vulkan0",
+  "resultados": {
+    "down-to-sola": {
+      "texto": "Turn the volume down to 20",
+      "esperado": {
+        "porcentaje": 20
+      },
+      "aciertos": 0,
+      "salidas": [
+        {
+          "cambio": -20
+        },
+        {
+          "cambio": -20
+        },
+        {
+          "cambio": -20
+        },
+        {
+          "cambio": -20
+        },
+        {
+          "cambio": -20
+        },
+        {
+          "cambio": -20
+        },
+        {
+          "cambio": -20
+        },
+        {
+          "cambio": -20
+        },
+        {
+          "cambio": -20
+        },
+        {
+          "cambio": -20
+        }
+      ]
+    },
+    "down-to-combinada": {
+      "texto": "Turn the volume down to 20 and turn off bluetooth",
+      "esperado": {
+        "porcentaje": 20
+      },
+      "aciertos": 5,
+      "salidas": [
+        {
+          "cambio": -20
+        },
+        {
+          "porcentaje": 20
+        },
+        {
+          "cambio": -20
+        },
+        {
+          "porcentaje": 20
+        },
+        {
+          "cambio": -20
+        },
+        {
+          "porcentaje": 20
+        },
+        {
+          "cambio": -20
+        },
+        {
+          "porcentaje": 20
+        },
+        {
+          "cambio": -20
+        },
+        {
+          "porcentaje": 20
+        }
+      ]
+    },
+    "set-to-combinada": {
+      "texto": "Set the volume to 20 and turn off bluetooth",
+      "esperado": {
+        "porcentaje": 20
+      },
+      "aciertos": 10,
+      "salidas": [
+        {
+          "porcentaje": 20
+        },
+        {
+          "porcentaje": 20
+        },
+        {
+          "porcentaje": 20
+        },
+        {
+          "porcentaje": 20
+        },
+        {
+          "porcentaje": 20
+        },
+        {
+          "porcentaje": 20
+        },
+        {
+          "porcentaje": 20
+        },
+        {
+          "porcentaje": 20
+        },
+        {
+          "porcentaje": 20
+        },
+        {
+          "porcentaje": 20
+        }
+      ]
+    },
+    "lower-to-combinada": {
+      "texto": "Lower the volume to 20 and turn off bluetooth",
+      "esperado": {
+        "porcentaje": 20
+      },
+      "aciertos": 10,
+      "salidas": [
+        {
+          "porcentaje": 20
+        },
+        {
+          "porcentaje": 20
+        },
+        {
+          "porcentaje": 20
+        },
+        {
+          "porcentaje": 20
+        },
+        {
+          "porcentaje": 20
+        },
+        {
+          "porcentaje": 20
+        },
+        {
+          "porcentaje": 20
+        },
+        {
+          "porcentaje": 20
+        },
+        {
+          "porcentaje": 20
+        },
+        {
+          "porcentaje": 20
+        }
+      ]
+    },
+    "down-by-combinada": {
+      "texto": "Turn the volume down by 20 and turn off bluetooth",
+      "esperado": {
+        "cambio": -20
+      },
+      "aciertos": 10,
+      "salidas": [
+        {
+          "cambio": -20
+        },
+        {
+          "cambio": -20
+        },
+        {
+          "cambio": -20
+        },
+        {
+          "cambio": -20
+        },
+        {
+          "cambio": -20
+        },
+        {
+          "cambio": -20
+        },
+        {
+          "cambio": -20
+        },
+        {
+          "cambio": -20
+        },
+        {
+          "cambio": -20
+        },
+        {
+          "cambio": -20
+        }
+      ]
+    },
+    "es-baja-a": {
+      "texto": "Baja el volumen al 20 y apaga el bluetooth",
+      "esperado": {
+        "porcentaje": 20
+      },
+      "aciertos": 10,
+      "salidas": [
+        {
+          "porcentaje": 20
+        },
+        {
+          "porcentaje": 20
+        },
+        {
+          "porcentaje": 20
+        },
+        {
+          "porcentaje": 20
+        },
+        {
+          "porcentaje": 20
+        },
+        {
+          "porcentaje": 20
+        },
+        {
+          "porcentaje": 20
+        },
+        {
+          "porcentaje": 20
+        },
+        {
+          "porcentaje": 20
+        },
+        {
+          "porcentaje": 20
+        }
+      ]
+    },
+    "es-baja-en": {
+      "texto": "Baja el volumen 20 puntos y apaga el bluetooth",
+      "esperado": {
+        "cambio": -20
+      },
+      "aciertos": 10,
+      "salidas": [
+        {
+          "cambio": -20
+        },
+        {
+          "cambio": -20
+        },
+        {
+          "cambio": -20
+        },
+        {
+          "cambio": -20
+        },
+        {
+          "cambio": -20
+        },
+        {
+          "cambio": -20
+        },
+        {
+          "cambio": -20
+        },
+        {
+          "cambio": -20
+        },
+        {
+          "cambio": -20
+        },
+        {
+          "cambio": -20
+        }
+      ]
+    }
+  }
+}
