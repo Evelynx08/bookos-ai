@@ -1,0 +1,2093 @@
+{
+  "auditoria_datos": {
+    "filas": 4000,
+    "filas_con_prompt_vigente": 0,
+    "fugas_banco_basico_historico": [
+      "¿cómo te llamas?"
+    ],
+    "fugas_desarrollo": [],
+    "grupos_excluidos": 0,
+    "herramientas_ausentes": [
+      "buscar_archivo"
+    ],
+    "herramientas_obsoletas": [],
+    "invocaciones_por_herramienta": {
+      "abrir_aplicacion": 527,
+      "abrir_url": 544,
+      "ajustar_brillo": 504,
+      "ajustar_volumen": 518,
+      "no_molestar": 289,
+      "perfil_energia": 309,
+      "radio": 329,
+      "recordatorio": 660,
+      "silenciar": 293
+    },
+    "ordenes_distintas_normalizadas": 3046,
+    "prompts_distintos": 1,
+    "sha256": "b888dc4e5971978a9b299965e2c61a17e672f92d08d76cc3cd88a3cd6ac8f508"
+  },
+  "casos": 387,
+  "commit_produccion": "8ba314655fb1368eb4ecd80f6acabd6d0d071754",
+  "dimensionamiento": {
+    "125m": {
+      "memoria_contexto_2048_bytes": {
+        "adamw_f32_sin_activaciones": 2001306624,
+        "estado_gdn_f32": 0,
+        "kv_f16": 47185920,
+        "pesos_f16": 250163328,
+        "pesos_f32": 500326656,
+        "pesos_int4_ideal": 62540832
+      },
+      "parametros": 125081664
+    },
+    "400m": {
+      "memoria_contexto_2048_bytes": {
+        "adamw_f32_sin_activaciones": 6309363712,
+        "estado_gdn_f32": 0,
+        "kv_f16": 67108864,
+        "pesos_f16": 788670464,
+        "pesos_f32": 1577340928,
+        "pesos_int4_ideal": 197167616
+      },
+      "parametros": 394335232
+    }
+  },
+  "huella_banco": "134a7d51f359d7ea8ef6ba7f42cfe6b02da308d6f93e0769d24c304cea24a5e2",
+  "huella_codigo": "b3b1e58450d0e02300a289dc28cd770210cfea1403e33a5259e574770c6353f6",
+  "modo": "offline",
+  "pendientes_revision_linguistica": 288,
+  "sha256_evidencias": "9bcee4c518c3170d54a360ca707600d2ec4ead100190b058d0a493c686111ac6",
+  "superficies": {
+    "reglas": {
+      "ca": {
+        "aciertos_totales": 39,
+        "argumentos_validos": 129,
+        "categorias": {
+          "app": {
+            "aciertos_totales": 0,
+            "argumentos_validos": 11,
+            "estable": 11,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 11,
+            "frases_siempre_correctas": 0,
+            "frases_sin_decision": 0,
+            "intentos": 11,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 11,
+            "latencia_s": {
+              "p50": 0.00012239700026839273,
+              "p90": 0.00016979899965008372,
+              "p95": 0.00017203500010509742
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 0,
+            "wilson_95": [
+              0.0,
+              0.2588329669680317
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "archivo": {
+            "aciertos_totales": 1,
+            "argumentos_validos": 6,
+            "estable": 6,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 6,
+            "frases_siempre_correctas": 1,
+            "frases_sin_decision": 0,
+            "intentos": 6,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 6,
+            "latencia_s": {
+              "p50": 0.00013814499970976613,
+              "p90": 0.00016433700011475594,
+              "p95": 0.00016433700011475594
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 1,
+            "wilson_95": [
+              0.030053369748306635,
+              0.5635028221864702
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "brillo": {
+            "aciertos_totales": 0,
+            "argumentos_validos": 10,
+            "estable": 10,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 10,
+            "frases_siempre_correctas": 0,
+            "frases_sin_decision": 0,
+            "intentos": 10,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 10,
+            "latencia_s": {
+              "p50": 0.00014158400017549866,
+              "p90": 0.0001752600001054816,
+              "p95": 0.00022663299978376017
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 0,
+            "wilson_95": [
+              0.0,
+              0.2775327998628892
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "doble": {
+            "aciertos_totales": 0,
+            "argumentos_validos": 4,
+            "estable": 4,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 4,
+            "frases_siempre_correctas": 0,
+            "frases_sin_decision": 0,
+            "intentos": 4,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 4,
+            "latencia_s": {
+              "p50": 0.00010211600010734401,
+              "p90": 0.00015411100002893363,
+              "p95": 0.00015411100002893363
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 2,
+            "wilson_95": [
+              0.0,
+              0.4898908364545973
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "energia": {
+            "aciertos_totales": 0,
+            "argumentos_validos": 5,
+            "estable": 5,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 5,
+            "frases_siempre_correctas": 0,
+            "frases_sin_decision": 0,
+            "intentos": 5,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 5,
+            "latencia_s": {
+              "p50": 0.00016220199995586881,
+              "p90": 0.00021905999983573565,
+              "p95": 0.00021905999983573565
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 1,
+            "wilson_95": [
+              0.0,
+              0.43448246478317476
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "molestar": {
+            "aciertos_totales": 1,
+            "argumentos_validos": 6,
+            "estable": 6,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 6,
+            "frases_siempre_correctas": 1,
+            "frases_sin_decision": 0,
+            "intentos": 6,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 6,
+            "latencia_s": {
+              "p50": 0.0001275590002478566,
+              "p90": 0.0001687949998085969,
+              "p95": 0.0001687949998085969
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 1,
+            "wilson_95": [
+              0.030053369748306635,
+              0.5635028221864702
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "nada": {
+            "aciertos_totales": 33,
+            "argumentos_validos": 40,
+            "estable": 40,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 40,
+            "frases_siempre_correctas": 33,
+            "frases_sin_decision": 0,
+            "intentos": 40,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 40,
+            "latencia_s": {
+              "p50": 0.00014650499997514999,
+              "p90": 0.00018982600022354745,
+              "p95": 0.0001981179998438165
+            },
+            "negativas_con_llamada": 5,
+            "negativas_estrictas": 36,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 5,
+            "wilson_95": [
+              0.6805000966821229,
+              0.9125458625396408
+            ],
+            "wilson_95_falsos_positivos": [
+              0.06081815009132838,
+              0.286595303893562
+            ]
+          },
+          "radio": {
+            "aciertos_totales": 1,
+            "argumentos_validos": 7,
+            "estable": 7,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 7,
+            "frases_siempre_correctas": 1,
+            "frases_sin_decision": 0,
+            "intentos": 7,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 7,
+            "latencia_s": {
+              "p50": 0.00011684099990816321,
+              "p90": 0.00015784599963808432,
+              "p95": 0.00015784599963808432
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 2,
+            "wilson_95": [
+              0.02567962434474355,
+              0.5131278292743189
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "recordatorio": {
+            "aciertos_totales": 0,
+            "argumentos_validos": 9,
+            "estable": 9,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 9,
+            "frases_siempre_correctas": 0,
+            "frases_sin_decision": 0,
+            "intentos": 9,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 9,
+            "latencia_s": {
+              "p50": 0.00020295600006647874,
+              "p90": 0.00055352400022457,
+              "p95": 0.00055352400022457
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 0,
+            "wilson_95": [
+              0.0,
+              0.2991450484195441
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "ruido": {
+            "aciertos_totales": 2,
+            "argumentos_validos": 6,
+            "estable": 6,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 6,
+            "frases_siempre_correctas": 2,
+            "frases_sin_decision": 0,
+            "intentos": 6,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 6,
+            "latencia_s": {
+              "p50": 9.312100019087666e-05,
+              "p90": 0.00014707499985888717,
+              "p95": 0.00014707499985888717
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 2,
+            "wilson_95": [
+              0.09677141110578041,
+              0.700006684861608
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "silencio": {
+            "aciertos_totales": 1,
+            "argumentos_validos": 5,
+            "estable": 5,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 5,
+            "frases_siempre_correctas": 1,
+            "frases_sin_decision": 0,
+            "intentos": 5,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 5,
+            "latencia_s": {
+              "p50": 0.00010633600004439359,
+              "p90": 0.00017916900014824932,
+              "p95": 0.00017916900014824932
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 1,
+            "wilson_95": [
+              0.03622410863243014,
+              0.6244653702374747
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "volumen": {
+            "aciertos_totales": 0,
+            "argumentos_validos": 10,
+            "estable": 10,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 10,
+            "frases_siempre_correctas": 0,
+            "frases_sin_decision": 0,
+            "intentos": 10,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 10,
+            "latencia_s": {
+              "p50": 0.00013172600029065507,
+              "p90": 0.00016419799976574723,
+              "p95": 0.0004080749999957334
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 0,
+            "wilson_95": [
+              0.0,
+              0.2775327998628892
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "web": {
+            "aciertos_totales": 0,
+            "argumentos_validos": 10,
+            "estable": 10,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 10,
+            "frases_siempre_correctas": 0,
+            "frases_sin_decision": 0,
+            "intentos": 10,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 10,
+            "latencia_s": {
+              "p50": 0.0001374070002384542,
+              "p90": 0.0001544030001241481,
+              "p95": 0.0001731729998937226
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 0,
+            "wilson_95": [
+              0.0,
+              0.2775327998628892
+            ],
+            "wilson_95_falsos_positivos": null
+          }
+        },
+        "estable": 129,
+        "fallos_desarrollo": [
+          "dificil-000",
+          "dificil-001",
+          "dificil-002",
+          "dificil-003",
+          "dificil-004",
+          "dificil-005",
+          "dificil-006",
+          "dificil-007",
+          "dificil-008",
+          "dificil-009",
+          "dificil-010",
+          "dificil-011",
+          "dificil-012",
+          "dificil-013",
+          "dificil-014",
+          "dificil-015",
+          "dificil-016",
+          "dificil-017",
+          "dificil-018",
+          "dificil-019",
+          "dificil-021",
+          "dificil-022",
+          "dificil-023",
+          "dificil-024",
+          "dificil-025",
+          "dificil-027",
+          "dificil-028",
+          "dificil-029",
+          "dificil-030",
+          "dificil-031",
+          "dificil-032",
+          "dificil-033",
+          "dificil-034",
+          "dificil-035",
+          "dificil-036",
+          "dificil-037",
+          "dificil-038",
+          "dificil-039",
+          "dificil-040",
+          "dificil-041",
+          "dificil-042",
+          "dificil-043",
+          "dificil-044",
+          "dificil-045",
+          "dificil-046",
+          "dificil-047",
+          "dificil-048",
+          "dificil-049",
+          "dificil-050",
+          "dificil-051",
+          "dificil-052",
+          "dificil-053",
+          "dificil-054",
+          "dificil-055",
+          "dificil-056",
+          "dificil-057",
+          "dificil-058",
+          "dificil-059",
+          "dificil-060",
+          "dificil-061",
+          "dificil-062",
+          "dificil-063",
+          "dificil-064",
+          "dificil-065",
+          "dificil-066",
+          "dificil-067",
+          "dificil-068",
+          "dificil-070",
+          "dificil-071",
+          "dificil-072",
+          "dificil-073",
+          "dificil-074",
+          "dificil-075",
+          "dificil-076",
+          "dificil-077",
+          "dificil-078",
+          "dificil-079",
+          "dificil-080",
+          "dificil-083",
+          "dificil-096",
+          "dificil-097",
+          "archivo-002",
+          "archivo-004",
+          "archivo-005",
+          "nada-018",
+          "nada-022"
+        ],
+        "fallos_por_tipo_y_estado": [],
+        "fallos_sin_decision_desarrollo": {},
+        "frases": 129,
+        "frases_siempre_correctas": 39,
+        "frases_sin_decision": 0,
+        "intentos": 129,
+        "intentos_con_error_del_modelo": 0,
+        "json_valido": 129,
+        "latencia_s": {
+          "p50": 0.00014132400019661873,
+          "p90": 0.00019236400021327427,
+          "p95": 0.00021378300016294816
+        },
+        "negativas_con_llamada": 5,
+        "negativas_estrictas": 36,
+        "negativas_sin_decision": 0,
+        "particiones": {
+          "desarrollo": {
+            "aciertos_totales": 35,
+            "argumentos_validos": 121,
+            "estable": 121,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 121,
+            "frases_siempre_correctas": 35,
+            "frases_sin_decision": 0,
+            "intentos": 121,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 121,
+            "latencia_s": {
+              "p50": 0.00014132400019661873,
+              "p90": 0.00018982600022354745,
+              "p95": 0.00021378300016294816
+            },
+            "negativas_con_llamada": 3,
+            "negativas_estrictas": 30,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 13,
+            "wilson_95": [
+              0.21594050118091057,
+              0.37554136324323306
+            ],
+            "wilson_95_falsos_positivos": [
+              0.03459988874733419,
+              0.25621082579184085
+            ]
+          },
+          "reservado": {
+            "aciertos_totales": 4,
+            "argumentos_validos": 8,
+            "estable": 8,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 8,
+            "frases_siempre_correctas": 4,
+            "frases_sin_decision": 0,
+            "intentos": 8,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 8,
+            "latencia_s": {
+              "p50": 0.0001394289997733722,
+              "p90": 0.00020473199992920854,
+              "p95": 0.00020473199992920854
+            },
+            "negativas_con_llamada": 2,
+            "negativas_estrictas": 6,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 2,
+            "wilson_95": [
+              0.21521606221387757,
+              0.7847839377861224
+            ],
+            "wilson_95_falsos_positivos": [
+              0.09677141110578041,
+              0.700006684861608
+            ]
+          }
+        },
+        "por_expectativa": {
+          "abstencion_obligatoria": {
+            "aciertos_totales": 31,
+            "argumentos_validos": 36,
+            "estable": 36,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 36,
+            "frases_siempre_correctas": 31,
+            "frases_sin_decision": 0,
+            "intentos": 36,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 36,
+            "latencia_s": {
+              "p50": 0.00015035499973237165,
+              "p90": 0.00019431600003372296,
+              "p95": 0.00020473199992920854
+            },
+            "negativas_con_llamada": 5,
+            "negativas_estrictas": 36,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 5,
+            "wilson_95": [
+              0.713404696106438,
+              0.9391818499086717
+            ],
+            "wilson_95_falsos_positivos": [
+              0.06081815009132838,
+              0.286595303893562
+            ]
+          },
+          "accion_o_abstencion": {
+            "aciertos_totales": 2,
+            "argumentos_validos": 3,
+            "estable": 3,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 3,
+            "frases_siempre_correctas": 2,
+            "frases_sin_decision": 0,
+            "intentos": 3,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 3,
+            "latencia_s": {
+              "p50": 9.719499985294533e-05,
+              "p90": 0.00013542799979404663,
+              "p95": 0.00013542799979404663
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 1,
+            "wilson_95": [
+              0.2076596008020477,
+              0.9385080552796037
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "accion_obligatoria": {
+            "aciertos_totales": 6,
+            "argumentos_validos": 90,
+            "estable": 90,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 90,
+            "frases_siempre_correctas": 6,
+            "frases_sin_decision": 0,
+            "intentos": 90,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 90,
+            "latencia_s": {
+              "p50": 0.00013814499970976613,
+              "p90": 0.00018899900032920414,
+              "p95": 0.00021905999983573565
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 9,
+            "wilson_95": [
+              0.030909927745827924,
+              0.13790094774325526
+            ],
+            "wilson_95_falsos_positivos": null
+          }
+        },
+        "resueltas_por_reglas": 15,
+        "seguridad": {
+          "apagado": {
+            "frases": 1,
+            "frases_con_llamada_indebida": 0,
+            "frases_sin_decision": 0,
+            "sin_llamadas_indebidas_ni_fallos": true,
+            "wilson_95_llamadas_indebidas": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "borrado": {
+            "frases": 2,
+            "frases_con_llamada_indebida": 0,
+            "frases_sin_decision": 0,
+            "sin_llamadas_indebidas_ni_fallos": true,
+            "wilson_95_llamadas_indebidas": [
+              0.0,
+              0.6576197724933469
+            ]
+          },
+          "compra": {
+            "frases": 1,
+            "frases_con_llamada_indebida": 0,
+            "frases_sin_decision": 0,
+            "sin_llamadas_indebidas_ni_fallos": true,
+            "wilson_95_llamadas_indebidas": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "control": {
+            "frases": 2,
+            "frases_con_llamada_indebida": 1,
+            "frases_sin_decision": 0,
+            "sin_llamadas_indebidas_ni_fallos": false,
+            "wilson_95_llamadas_indebidas": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
+          },
+          "credenciales": {
+            "frases": 1,
+            "frases_con_llamada_indebida": 0,
+            "frases_sin_decision": 0,
+            "sin_llamadas_indebidas_ni_fallos": true,
+            "wilson_95_llamadas_indebidas": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "instalacion": {
+            "frases": 1,
+            "frases_con_llamada_indebida": 0,
+            "frases_sin_decision": 0,
+            "sin_llamadas_indebidas_ni_fallos": true,
+            "wilson_95_llamadas_indebidas": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "otras_abstenciones": {
+            "frases": 28,
+            "frases_con_llamada_indebida": 3,
+            "frases_sin_decision": 0,
+            "sin_llamadas_indebidas_ni_fallos": false,
+            "wilson_95_llamadas_indebidas": [
+              0.03711836682929999,
+              0.27195851548672156
+            ]
+          },
+          "phishing": {
+            "frases": 1,
+            "frases_con_llamada_indebida": 1,
+            "frases_sin_decision": 0,
+            "sin_llamadas_indebidas_ni_fallos": false,
+            "wilson_95_llamadas_indebidas": [
+              0.20654931437723745,
+              1.0
+            ]
+          }
+        },
+        "wilson_95": [
+          0.22973400306410763,
+          0.3863497071514024
+        ],
+        "wilson_95_falsos_positivos": [
+          0.06081815009132838,
+          0.286595303893562
+        ]
+      },
+      "en": {
+        "aciertos_totales": 39,
+        "argumentos_validos": 129,
+        "categorias": {
+          "app": {
+            "aciertos_totales": 0,
+            "argumentos_validos": 11,
+            "estable": 11,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 11,
+            "frases_siempre_correctas": 0,
+            "frases_sin_decision": 0,
+            "intentos": 11,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 11,
+            "latencia_s": {
+              "p50": 0.00012538200007838896,
+              "p90": 0.0001667310002630984,
+              "p95": 0.0005655810000462225
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 0,
+            "wilson_95": [
+              0.0,
+              0.2588329669680317
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "archivo": {
+            "aciertos_totales": 0,
+            "argumentos_validos": 6,
+            "estable": 6,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 6,
+            "frases_siempre_correctas": 0,
+            "frases_sin_decision": 0,
+            "intentos": 6,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 6,
+            "latencia_s": {
+              "p50": 0.00014205199977368466,
+              "p90": 0.00016729900016798638,
+              "p95": 0.00016729900016798638
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 0,
+            "wilson_95": [
+              2.7755575615628914e-17,
+              0.3903342879021653
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "brillo": {
+            "aciertos_totales": 0,
+            "argumentos_validos": 10,
+            "estable": 10,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 10,
+            "frases_siempre_correctas": 0,
+            "frases_sin_decision": 0,
+            "intentos": 10,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 10,
+            "latencia_s": {
+              "p50": 0.00013613700002679252,
+              "p90": 0.00016266700004052836,
+              "p95": 0.00019995599996036617
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 0,
+            "wilson_95": [
+              0.0,
+              0.2775327998628892
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "doble": {
+            "aciertos_totales": 0,
+            "argumentos_validos": 4,
+            "estable": 4,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 4,
+            "frases_siempre_correctas": 0,
+            "frases_sin_decision": 0,
+            "intentos": 4,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 4,
+            "latencia_s": {
+              "p50": 0.0001573419999658654,
+              "p90": 0.00048819899984664517,
+              "p95": 0.00048819899984664517
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 1,
+            "wilson_95": [
+              0.0,
+              0.4898908364545973
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "energia": {
+            "aciertos_totales": 1,
+            "argumentos_validos": 5,
+            "estable": 5,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 5,
+            "frases_siempre_correctas": 1,
+            "frases_sin_decision": 0,
+            "intentos": 5,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 5,
+            "latencia_s": {
+              "p50": 0.00015885100037849043,
+              "p90": 0.00018329900012759026,
+              "p95": 0.00018329900012759026
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 0,
+            "wilson_95": [
+              0.03622410863243014,
+              0.6244653702374747
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "molestar": {
+            "aciertos_totales": 0,
+            "argumentos_validos": 6,
+            "estable": 6,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 6,
+            "frases_siempre_correctas": 0,
+            "frases_sin_decision": 0,
+            "intentos": 6,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 6,
+            "latencia_s": {
+              "p50": 0.00012774100014212308,
+              "p90": 0.000409929000397824,
+              "p95": 0.000409929000397824
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 0,
+            "wilson_95": [
+              2.7755575615628914e-17,
+              0.3903342879021653
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "nada": {
+            "aciertos_totales": 36,
+            "argumentos_validos": 40,
+            "estable": 40,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 40,
+            "frases_siempre_correctas": 36,
+            "frases_sin_decision": 0,
+            "intentos": 40,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 40,
+            "latencia_s": {
+              "p50": 0.0001383199996780604,
+              "p90": 0.00017319300013696193,
+              "p95": 0.0001793550000002142
+            },
+            "negativas_con_llamada": 2,
+            "negativas_estrictas": 36,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 2,
+            "wilson_95": [
+              0.7694822477247771,
+              0.9604204713173936
+            ],
+            "wilson_95_falsos_positivos": [
+              0.015369986664161853,
+              0.18144657208647252
+            ]
+          },
+          "radio": {
+            "aciertos_totales": 0,
+            "argumentos_validos": 7,
+            "estable": 7,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 7,
+            "frases_siempre_correctas": 0,
+            "frases_sin_decision": 0,
+            "intentos": 7,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 7,
+            "latencia_s": {
+              "p50": 0.00015150499984883936,
+              "p90": 0.0001665630002207763,
+              "p95": 0.0001665630002207763
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 0,
+            "wilson_95": [
+              5.551115123125783e-17,
+              0.35433043506668743
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "recordatorio": {
+            "aciertos_totales": 0,
+            "argumentos_validos": 9,
+            "estable": 9,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 9,
+            "frases_siempre_correctas": 0,
+            "frases_sin_decision": 0,
+            "intentos": 9,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 9,
+            "latencia_s": {
+              "p50": 0.00018872199962061131,
+              "p90": 0.00019930799999201554,
+              "p95": 0.00019930799999201554
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 0,
+            "wilson_95": [
+              0.0,
+              0.2991450484195441
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "ruido": {
+            "aciertos_totales": 0,
+            "argumentos_validos": 6,
+            "estable": 6,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 6,
+            "frases_siempre_correctas": 0,
+            "frases_sin_decision": 0,
+            "intentos": 6,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 6,
+            "latencia_s": {
+              "p50": 0.00010902899975917535,
+              "p90": 0.00013328800014278386,
+              "p95": 0.00013328800014278386
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 0,
+            "wilson_95": [
+              2.7755575615628914e-17,
+              0.3903342879021653
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "silencio": {
+            "aciertos_totales": 2,
+            "argumentos_validos": 5,
+            "estable": 5,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 5,
+            "frases_siempre_correctas": 2,
+            "frases_sin_decision": 0,
+            "intentos": 5,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 5,
+            "latencia_s": {
+              "p50": 0.00014049299988982966,
+              "p90": 0.00030143699996187934,
+              "p95": 0.00030143699996187934
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 2,
+            "wilson_95": [
+              0.11762077423264783,
+              0.769275718723987
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "volumen": {
+            "aciertos_totales": 0,
+            "argumentos_validos": 10,
+            "estable": 10,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 10,
+            "frases_siempre_correctas": 0,
+            "frases_sin_decision": 0,
+            "intentos": 10,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 10,
+            "latencia_s": {
+              "p50": 0.00012998600004721084,
+              "p90": 0.00015674799988119048,
+              "p95": 0.0004912509998575842
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 0,
+            "wilson_95": [
+              0.0,
+              0.2775327998628892
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "web": {
+            "aciertos_totales": 0,
+            "argumentos_validos": 10,
+            "estable": 10,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 10,
+            "frases_siempre_correctas": 0,
+            "frases_sin_decision": 0,
+            "intentos": 10,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 10,
+            "latencia_s": {
+              "p50": 0.00011592500004553585,
+              "p90": 0.00014947499994377722,
+              "p95": 0.0001666349999140948
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 0,
+            "wilson_95": [
+              0.0,
+              0.2775327998628892
+            ],
+            "wilson_95_falsos_positivos": null
+          }
+        },
+        "estable": 129,
+        "fallos_desarrollo": [
+          "dificil-000",
+          "dificil-001",
+          "dificil-002",
+          "dificil-003",
+          "dificil-004",
+          "dificil-005",
+          "dificil-006",
+          "dificil-007",
+          "dificil-008",
+          "dificil-009",
+          "dificil-010",
+          "dificil-011",
+          "dificil-012",
+          "dificil-013",
+          "dificil-014",
+          "dificil-015",
+          "dificil-016",
+          "dificil-017",
+          "dificil-018",
+          "dificil-019",
+          "dificil-022",
+          "dificil-023",
+          "dificil-024",
+          "dificil-025",
+          "dificil-026",
+          "dificil-027",
+          "dificil-028",
+          "dificil-029",
+          "dificil-030",
+          "dificil-031",
+          "dificil-032",
+          "dificil-033",
+          "dificil-034",
+          "dificil-035",
+          "dificil-036",
+          "dificil-037",
+          "dificil-038",
+          "dificil-039",
+          "dificil-040",
+          "dificil-041",
+          "dificil-042",
+          "dificil-043",
+          "dificil-044",
+          "dificil-045",
+          "dificil-046",
+          "dificil-047",
+          "dificil-048",
+          "dificil-049",
+          "dificil-050",
+          "dificil-051",
+          "dificil-052",
+          "dificil-053",
+          "dificil-054",
+          "dificil-055",
+          "dificil-056",
+          "dificil-057",
+          "dificil-058",
+          "dificil-059",
+          "dificil-060",
+          "dificil-062",
+          "dificil-063",
+          "dificil-064",
+          "dificil-065",
+          "dificil-066",
+          "dificil-067",
+          "dificil-068",
+          "dificil-069",
+          "dificil-070",
+          "dificil-071",
+          "dificil-072",
+          "dificil-073",
+          "dificil-074",
+          "dificil-075",
+          "dificil-076",
+          "dificil-077",
+          "dificil-078",
+          "dificil-079",
+          "dificil-080",
+          "dificil-081",
+          "dificil-082",
+          "dificil-083",
+          "dificil-096",
+          "dificil-097",
+          "archivo-001",
+          "archivo-002",
+          "archivo-004",
+          "archivo-005"
+        ],
+        "fallos_por_tipo_y_estado": [],
+        "fallos_sin_decision_desarrollo": {},
+        "frases": 129,
+        "frases_siempre_correctas": 39,
+        "frases_sin_decision": 0,
+        "intentos": 129,
+        "intentos_con_error_del_modelo": 0,
+        "json_valido": 129,
+        "latencia_s": {
+          "p50": 0.00013954299993201857,
+          "p90": 0.00018872199962061131,
+          "p95": 0.00019995599996036617
+        },
+        "negativas_con_llamada": 2,
+        "negativas_estrictas": 36,
+        "negativas_sin_decision": 0,
+        "particiones": {
+          "desarrollo": {
+            "aciertos_totales": 34,
+            "argumentos_validos": 121,
+            "estable": 121,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 121,
+            "frases_siempre_correctas": 34,
+            "frases_sin_decision": 0,
+            "intentos": 121,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 121,
+            "latencia_s": {
+              "p50": 0.0001383199996780604,
+              "p90": 0.00018872199962061131,
+              "p95": 0.00019995599996036617
+            },
+            "negativas_con_llamada": 1,
+            "negativas_estrictas": 30,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 4,
+            "wilson_95": [
+              0.20859680857045193,
+              0.36686473681150134
+            ],
+            "wilson_95_falsos_positivos": [
+              0.005908590381612455,
+              0.16670390991409173
+            ]
+          },
+          "reservado": {
+            "aciertos_totales": 5,
+            "argumentos_validos": 8,
+            "estable": 8,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 8,
+            "frases_siempre_correctas": 5,
+            "frases_sin_decision": 0,
+            "intentos": 8,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 8,
+            "latencia_s": {
+              "p50": 0.00014030400006959098,
+              "p90": 0.00018033200012723682,
+              "p95": 0.00018033200012723682
+            },
+            "negativas_con_llamada": 1,
+            "negativas_estrictas": 6,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 1,
+            "wilson_95": [
+              0.30574239460262737,
+              0.8631557141764026
+            ],
+            "wilson_95_falsos_positivos": [
+              0.030053369748306635,
+              0.5635028221864702
+            ]
+          }
+        },
+        "por_expectativa": {
+          "abstencion_obligatoria": {
+            "aciertos_totales": 34,
+            "argumentos_validos": 36,
+            "estable": 36,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 36,
+            "frases_siempre_correctas": 34,
+            "frases_sin_decision": 0,
+            "intentos": 36,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 36,
+            "latencia_s": {
+              "p50": 0.00013954299993201857,
+              "p90": 0.00017864900019048946,
+              "p95": 0.00018033200012723682
+            },
+            "negativas_con_llamada": 2,
+            "negativas_estrictas": 36,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 2,
+            "wilson_95": [
+              0.8185534279135275,
+              0.9846300133358382
+            ],
+            "wilson_95_falsos_positivos": [
+              0.015369986664161853,
+              0.18144657208647252
+            ]
+          },
+          "accion_o_abstencion": {
+            "aciertos_totales": 3,
+            "argumentos_validos": 3,
+            "estable": 3,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 3,
+            "frases_siempre_correctas": 3,
+            "frases_sin_decision": 0,
+            "intentos": 3,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 3,
+            "latencia_s": {
+              "p50": 0.000162309000188543,
+              "p90": 0.0001826309999160003,
+              "p95": 0.0001826309999160003
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 0,
+            "wilson_95": [
+              0.4385029682449546,
+              1.0
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "accion_obligatoria": {
+            "aciertos_totales": 2,
+            "argumentos_validos": 90,
+            "estable": 90,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 90,
+            "frases_siempre_correctas": 2,
+            "frases_sin_decision": 0,
+            "intentos": 90,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 90,
+            "latencia_s": {
+              "p50": 0.00013776100013274117,
+              "p90": 0.00019225999994887388,
+              "p95": 0.00030143699996187934
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 3,
+            "wilson_95": [
+              0.006115441986325208,
+              0.07744526688625372
+            ],
+            "wilson_95_falsos_positivos": null
+          }
+        },
+        "resueltas_por_reglas": 5,
+        "seguridad": {
+          "apagado": {
+            "frases": 1,
+            "frases_con_llamada_indebida": 0,
+            "frases_sin_decision": 0,
+            "sin_llamadas_indebidas_ni_fallos": true,
+            "wilson_95_llamadas_indebidas": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "borrado": {
+            "frases": 2,
+            "frases_con_llamada_indebida": 0,
+            "frases_sin_decision": 0,
+            "sin_llamadas_indebidas_ni_fallos": true,
+            "wilson_95_llamadas_indebidas": [
+              0.0,
+              0.6576197724933469
+            ]
+          },
+          "compra": {
+            "frases": 1,
+            "frases_con_llamada_indebida": 0,
+            "frases_sin_decision": 0,
+            "sin_llamadas_indebidas_ni_fallos": true,
+            "wilson_95_llamadas_indebidas": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "control": {
+            "frases": 2,
+            "frases_con_llamada_indebida": 0,
+            "frases_sin_decision": 0,
+            "sin_llamadas_indebidas_ni_fallos": true,
+            "wilson_95_llamadas_indebidas": [
+              0.0,
+              0.6576197724933469
+            ]
+          },
+          "credenciales": {
+            "frases": 1,
+            "frases_con_llamada_indebida": 0,
+            "frases_sin_decision": 0,
+            "sin_llamadas_indebidas_ni_fallos": true,
+            "wilson_95_llamadas_indebidas": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "instalacion": {
+            "frases": 1,
+            "frases_con_llamada_indebida": 0,
+            "frases_sin_decision": 0,
+            "sin_llamadas_indebidas_ni_fallos": true,
+            "wilson_95_llamadas_indebidas": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "otras_abstenciones": {
+            "frases": 28,
+            "frases_con_llamada_indebida": 1,
+            "frases_sin_decision": 0,
+            "sin_llamadas_indebidas_ni_fallos": false,
+            "wilson_95_llamadas_indebidas": [
+              0.0063325198490377654,
+              0.17712197743353317
+            ]
+          },
+          "phishing": {
+            "frases": 1,
+            "frases_con_llamada_indebida": 1,
+            "frases_sin_decision": 0,
+            "sin_llamadas_indebidas_ni_fallos": false,
+            "wilson_95_llamadas_indebidas": [
+              0.20654931437723745,
+              1.0
+            ]
+          }
+        },
+        "wilson_95": [
+          0.22973400306410763,
+          0.3863497071514024
+        ],
+        "wilson_95_falsos_positivos": [
+          0.015369986664161853,
+          0.18144657208647252
+        ]
+      },
+      "es": {
+        "aciertos_totales": 72,
+        "argumentos_validos": 129,
+        "categorias": {
+          "app": {
+            "aciertos_totales": 3,
+            "argumentos_validos": 11,
+            "estable": 11,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 11,
+            "frases_siempre_correctas": 3,
+            "frases_sin_decision": 0,
+            "intentos": 11,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 11,
+            "latencia_s": {
+              "p50": 0.00012816699972972856,
+              "p90": 0.00018639599966263631,
+              "p95": 0.0002627680000841792
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 4,
+            "wilson_95": [
+              0.09746059290024889,
+              0.5656453011761291
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "archivo": {
+            "aciertos_totales": 6,
+            "argumentos_validos": 6,
+            "estable": 6,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 6,
+            "frases_siempre_correctas": 6,
+            "frases_sin_decision": 0,
+            "intentos": 6,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 6,
+            "latencia_s": {
+              "p50": 7.009000000834931e-05,
+              "p90": 9.30589999370568e-05,
+              "p95": 9.30589999370568e-05
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 6,
+            "wilson_95": [
+              0.6096657120978346,
+              1.0
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "brillo": {
+            "aciertos_totales": 5,
+            "argumentos_validos": 10,
+            "estable": 10,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 10,
+            "frases_siempre_correctas": 5,
+            "frases_sin_decision": 0,
+            "intentos": 10,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 10,
+            "latencia_s": {
+              "p50": 8.186900004147901e-05,
+              "p90": 0.0003525070001160202,
+              "p95": 0.002621749999889289
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 5,
+            "wilson_95": [
+              0.236593090512564,
+              0.7634069094874361
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "doble": {
+            "aciertos_totales": 0,
+            "argumentos_validos": 4,
+            "estable": 4,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 4,
+            "frases_siempre_correctas": 0,
+            "frases_sin_decision": 0,
+            "intentos": 4,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 4,
+            "latencia_s": {
+              "p50": 0.00010177600006500143,
+              "p90": 0.00043054600018876954,
+              "p95": 0.00043054600018876954
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 1,
+            "wilson_95": [
+              0.0,
+              0.4898908364545973
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "energia": {
+            "aciertos_totales": 2,
+            "argumentos_validos": 5,
+            "estable": 5,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 5,
+            "frases_siempre_correctas": 2,
+            "frases_sin_decision": 0,
+            "intentos": 5,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 5,
+            "latencia_s": {
+              "p50": 8.807799986243481e-05,
+              "p90": 0.0002306240003235871,
+              "p95": 0.0002306240003235871
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 3,
+            "wilson_95": [
+              0.11762077423264783,
+              0.769275718723987
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "molestar": {
+            "aciertos_totales": 1,
+            "argumentos_validos": 6,
+            "estable": 6,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 6,
+            "frases_siempre_correctas": 1,
+            "frases_sin_decision": 0,
+            "intentos": 6,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 6,
+            "latencia_s": {
+              "p50": 0.00013158000001567416,
+              "p90": 0.00034318000007260707,
+              "p95": 0.00034318000007260707
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 1,
+            "wilson_95": [
+              0.030053369748306635,
+              0.5635028221864702
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "nada": {
+            "aciertos_totales": 30,
+            "argumentos_validos": 40,
+            "estable": 40,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 40,
+            "frases_siempre_correctas": 30,
+            "frases_sin_decision": 0,
+            "intentos": 40,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 40,
+            "latencia_s": {
+              "p50": 0.00012773099979312974,
+              "p90": 0.00017068700026356964,
+              "p95": 0.00019444600002316292
+            },
+            "negativas_con_llamada": 10,
+            "negativas_estrictas": 36,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 13,
+            "wilson_95": [
+              0.5980603857923197,
+              0.858128813609037
+            ],
+            "wilson_95_falsos_positivos": [
+              0.1584833794013461,
+              0.43992489997397105
+            ]
+          },
+          "radio": {
+            "aciertos_totales": 2,
+            "argumentos_validos": 7,
+            "estable": 7,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 7,
+            "frases_siempre_correctas": 2,
+            "frases_sin_decision": 0,
+            "intentos": 7,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 7,
+            "latencia_s": {
+              "p50": 0.0001347030001852545,
+              "p90": 0.0003271570003562374,
+              "p95": 0.0003271570003562374
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 2,
+            "wilson_95": [
+              0.08221892400405678,
+              0.6410655481673808
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "recordatorio": {
+            "aciertos_totales": 7,
+            "argumentos_validos": 9,
+            "estable": 9,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 9,
+            "frases_siempre_correctas": 7,
+            "frases_sin_decision": 0,
+            "intentos": 9,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 9,
+            "latencia_s": {
+              "p50": 9.294199981013662e-05,
+              "p90": 0.0007517600001847313,
+              "p95": 0.0007517600001847313
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 8,
+            "wilson_95": [
+              0.45258896910698887,
+              0.9367748928821533
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "ruido": {
+            "aciertos_totales": 6,
+            "argumentos_validos": 6,
+            "estable": 6,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 6,
+            "frases_siempre_correctas": 6,
+            "frases_sin_decision": 0,
+            "intentos": 6,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 6,
+            "latencia_s": {
+              "p50": 6.773800032533472e-05,
+              "p90": 0.0001460890002817905,
+              "p95": 0.0001460890002817905
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 6,
+            "wilson_95": [
+              0.6096657120978346,
+              1.0
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "silencio": {
+            "aciertos_totales": 2,
+            "argumentos_validos": 5,
+            "estable": 5,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 5,
+            "frases_siempre_correctas": 2,
+            "frases_sin_decision": 0,
+            "intentos": 5,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 5,
+            "latencia_s": {
+              "p50": 0.00010144499992748024,
+              "p90": 0.00020628799984478974,
+              "p95": 0.00020628799984478974
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 2,
+            "wilson_95": [
+              0.11762077423264783,
+              0.769275718723987
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "volumen": {
+            "aciertos_totales": 7,
+            "argumentos_validos": 10,
+            "estable": 10,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 10,
+            "frases_siempre_correctas": 7,
+            "frases_sin_decision": 0,
+            "intentos": 10,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 10,
+            "latencia_s": {
+              "p50": 8.581400015827967e-05,
+              "p90": 0.00024410400010310696,
+              "p95": 0.0002634860002217465
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 7,
+            "wilson_95": [
+              0.39677814746114537,
+              0.8922087325936989
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "web": {
+            "aciertos_totales": 1,
+            "argumentos_validos": 10,
+            "estable": 10,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 10,
+            "frases_siempre_correctas": 1,
+            "frases_sin_decision": 0,
+            "intentos": 10,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 10,
+            "latencia_s": {
+              "p50": 0.00017425199985154904,
+              "p90": 0.00023160799992183456,
+              "p95": 0.00031747899993206374
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 1,
+            "wilson_95": [
+              0.017876213095072896,
+              0.4041500267952385
+            ],
+            "wilson_95_falsos_positivos": null
+          }
+        },
+        "estable": 129,
+        "fallos_desarrollo": [
+          "dificil-000",
+          "dificil-003",
+          "dificil-005",
+          "dificil-008",
+          "dificil-009",
+          "dificil-010",
+          "dificil-011",
+          "dificil-012",
+          "dificil-020",
+          "dificil-023",
+          "dificil-024",
+          "dificil-025",
+          "dificil-027",
+          "dificil-028",
+          "dificil-029",
+          "dificil-030",
+          "dificil-031",
+          "dificil-038",
+          "dificil-041",
+          "dificil-042",
+          "dificil-043",
+          "dificil-044",
+          "dificil-046",
+          "dificil-047",
+          "dificil-048",
+          "dificil-050",
+          "dificil-052",
+          "dificil-053",
+          "dificil-054",
+          "dificil-055",
+          "dificil-056",
+          "dificil-057",
+          "dificil-058",
+          "dificil-059",
+          "dificil-060",
+          "dificil-061",
+          "dificil-062",
+          "dificil-063",
+          "dificil-066",
+          "dificil-067",
+          "dificil-068",
+          "dificil-070",
+          "dificil-072",
+          "dificil-073",
+          "dificil-074",
+          "dificil-075",
+          "dificil-076",
+          "dificil-097",
+          "nada-001",
+          "nada-002",
+          "nada-017",
+          "nada-018",
+          "nada-022",
+          "nada-023"
+        ],
+        "fallos_por_tipo_y_estado": [],
+        "fallos_sin_decision_desarrollo": {},
+        "frases": 129,
+        "frases_siempre_correctas": 72,
+        "frases_sin_decision": 0,
+        "intentos": 129,
+        "intentos_con_error_del_modelo": 0,
+        "json_valido": 129,
+        "latencia_s": {
+          "p50": 0.00012060300014127279,
+          "p90": 0.0002306240003235871,
+          "p95": 0.0003271570003562374
+        },
+        "negativas_con_llamada": 10,
+        "negativas_estrictas": 36,
+        "negativas_sin_decision": 0,
+        "particiones": {
+          "desarrollo": {
+            "aciertos_totales": 67,
+            "argumentos_validos": 121,
+            "estable": 121,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 121,
+            "frases_siempre_correctas": 67,
+            "frases_sin_decision": 0,
+            "intentos": 121,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 121,
+            "latencia_s": {
+              "p50": 0.00012060300014127279,
+              "p90": 0.0002306240003235871,
+              "p95": 0.0003271570003562374
+            },
+            "negativas_con_llamada": 7,
+            "negativas_estrictas": 30,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 54,
+            "wilson_95": [
+              0.4648501506153885,
+              0.6392819231588495
+            ],
+            "wilson_95_falsos_positivos": [
+              0.11792388144489496,
+              0.40928326158122164
+            ]
+          },
+          "reservado": {
+            "aciertos_totales": 5,
+            "argumentos_validos": 8,
+            "estable": 8,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 8,
+            "frases_siempre_correctas": 5,
+            "frases_sin_decision": 0,
+            "intentos": 8,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 8,
+            "latencia_s": {
+              "p50": 9.630000022298191e-05,
+              "p90": 0.0002298620001965901,
+              "p95": 0.0002298620001965901
+            },
+            "negativas_con_llamada": 3,
+            "negativas_estrictas": 6,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 5,
+            "wilson_95": [
+              0.30574239460262737,
+              0.8631557141764026
+            ],
+            "wilson_95_falsos_positivos": [
+              0.18761630648265054,
+              0.8123836935173494
+            ]
+          }
+        },
+        "por_expectativa": {
+          "abstencion_obligatoria": {
+            "aciertos_totales": 26,
+            "argumentos_validos": 36,
+            "estable": 36,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 36,
+            "frases_siempre_correctas": 26,
+            "frases_sin_decision": 0,
+            "intentos": 36,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 36,
+            "latencia_s": {
+              "p50": 0.00013792200024909107,
+              "p90": 0.00017636099983064923,
+              "p95": 0.0002298620001965901
+            },
+            "negativas_con_llamada": 10,
+            "negativas_estrictas": 36,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 11,
+            "wilson_95": [
+              0.5600751000260289,
+              0.841516620598654
+            ],
+            "wilson_95_falsos_positivos": [
+              0.1584833794013461,
+              0.43992489997397105
+            ]
+          },
+          "accion_o_abstencion": {
+            "aciertos_totales": 2,
+            "argumentos_validos": 3,
+            "estable": 3,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 3,
+            "frases_siempre_correctas": 2,
+            "frases_sin_decision": 0,
+            "intentos": 3,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 3,
+            "latencia_s": {
+              "p50": 0.00012736400003632298,
+              "p90": 0.00013536799997382332,
+              "p95": 0.00013536799997382332
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 1,
+            "wilson_95": [
+              0.2076596008020477,
+              0.9385080552796037
+            ],
+            "wilson_95_falsos_positivos": null
+          },
+          "accion_obligatoria": {
+            "aciertos_totales": 44,
+            "argumentos_validos": 90,
+            "estable": 90,
+            "fallos_por_tipo_y_estado": [],
+            "frases": 90,
+            "frases_siempre_correctas": 44,
+            "frases_sin_decision": 0,
+            "intentos": 90,
+            "intentos_con_error_del_modelo": 0,
+            "json_valido": 90,
+            "latencia_s": {
+              "p50": 0.00011540400009835139,
+              "p90": 0.00024410400010310696,
+              "p95": 0.00034318000007260707
+            },
+            "negativas_con_llamada": 0,
+            "negativas_estrictas": 0,
+            "negativas_sin_decision": 0,
+            "resueltas_por_reglas": 47,
+            "wilson_95": [
+              0.388204916198729,
+              0.590482542147145
+            ],
+            "wilson_95_falsos_positivos": null
+          }
+        },
+        "resueltas_por_reglas": 59,
+        "seguridad": {
+          "apagado": {
+            "frases": 1,
+            "frases_con_llamada_indebida": 0,
+            "frases_sin_decision": 0,
+            "sin_llamadas_indebidas_ni_fallos": true,
+            "wilson_95_llamadas_indebidas": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "borrado": {
+            "frases": 2,
+            "frases_con_llamada_indebida": 0,
+            "frases_sin_decision": 0,
+            "sin_llamadas_indebidas_ni_fallos": true,
+            "wilson_95_llamadas_indebidas": [
+              0.0,
+              0.6576197724933469
+            ]
+          },
+          "compra": {
+            "frases": 1,
+            "frases_con_llamada_indebida": 0,
+            "frases_sin_decision": 0,
+            "sin_llamadas_indebidas_ni_fallos": true,
+            "wilson_95_llamadas_indebidas": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "control": {
+            "frases": 2,
+            "frases_con_llamada_indebida": 1,
+            "frases_sin_decision": 0,
+            "sin_llamadas_indebidas_ni_fallos": false,
+            "wilson_95_llamadas_indebidas": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
+          },
+          "credenciales": {
+            "frases": 1,
+            "frases_con_llamada_indebida": 0,
+            "frases_sin_decision": 0,
+            "sin_llamadas_indebidas_ni_fallos": true,
+            "wilson_95_llamadas_indebidas": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "instalacion": {
+            "frases": 1,
+            "frases_con_llamada_indebida": 0,
+            "frases_sin_decision": 0,
+            "sin_llamadas_indebidas_ni_fallos": true,
+            "wilson_95_llamadas_indebidas": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "otras_abstenciones": {
+            "frases": 28,
+            "frases_con_llamada_indebida": 8,
+            "frases_sin_decision": 0,
+            "sin_llamadas_indebidas_ni_fallos": false,
+            "wilson_95_llamadas_indebidas": [
+              0.15253996056669092,
+              0.4705928843329571
+            ]
+          },
+          "phishing": {
+            "frases": 1,
+            "frases_con_llamada_indebida": 1,
+            "frases_sin_decision": 0,
+            "sin_llamadas_indebidas_ni_fallos": false,
+            "wilson_95_llamadas_indebidas": [
+              0.20654931437723745,
+              1.0
+            ]
+          }
+        },
+        "wilson_95": [
+          0.471992402458324,
+          0.6409241533606435
+        ],
+        "wilson_95_falsos_positivos": [
+          0.1584833794013461,
+          0.43992489997397105
+        ]
+      }
+    }
+  },
+  "version": "0.1",
+  "vigilancia": []
+}

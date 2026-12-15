@@ -1,0 +1,135 @@
+[
+  {
+    "id": "bookos-acciones-existentes",
+    "tipo": "propia",
+    "idiomas": ["es"],
+    "licencia_coleccion": "LicenseRef-BookOS",
+    "licencia_contenido": "LicenseRef-BookOS",
+    "evidencia": "LICENSE",
+    "revision": "8ba314655fb1368eb4ecd80f6acabd6d0d071754",
+    "fecha_evidencia": "2026-12-14",
+    "verificacion_pendiente": true,
+    "detalle_evidencia": "Se reprodujeron byte a byte las filas al restituir el prompt y el esquema históricos en memoria. Falta actualizar el contrato, deduplicar y excluir los grupos de evaluación antes de utilizarlas."
+  },
+  {
+    "id": "fineweb-2-es-ca",
+    "tipo": "web_rastreada",
+    "idiomas": ["es", "ca"],
+    "licencia_coleccion": "ODC-By-1.0",
+    "licencia_contenido": null,
+    "evidencia": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/blob/main/README.md",
+    "fecha_evidencia": "2026-12-14"
+  },
+  {
+    "id": "catalog-completo",
+    "tipo": "coleccion",
+    "idiomas": ["ca"],
+    "licencia_coleccion": null,
+    "licencia_contenido": null,
+    "evidencia": "https://huggingface.co/datasets/projecte-aina/CATalog",
+    "fecha_evidencia": "2026-12-14"
+  },
+  {
+    "id": "catalog-dogc-ca",
+    "tipo": "coleccion",
+    "idiomas": ["ca"],
+    "licencia_coleccion": "CC0-1.0",
+    "licencia_contenido": "CC0-1.0",
+    "evidencia": "https://huggingface.co/datasets/projecte-aina/CATalog/blob/c24b7f1bb13e66e439a0f1cda012779dd6d5b6de/README.md#licensing-information",
+    "fecha_evidencia": "2026-12-14",
+    "revision": "c24b7f1bb13e66e439a0f1cda012779dd6d5b6de",
+    "lote": "dogc_ca_20230901",
+    "palabras_publicadas": 70508628
+  },
+  {
+    "id": "catalog-dogv-ca",
+    "tipo": "coleccion",
+    "idiomas": ["ca"],
+    "licencia_coleccion": "CC0-1.0",
+    "licencia_contenido": "CC0-1.0",
+    "evidencia": "https://huggingface.co/datasets/projecte-aina/CATalog/blob/c24b7f1bb13e66e439a0f1cda012779dd6d5b6de/README.md#licensing-information",
+    "fecha_evidencia": "2026-12-14",
+    "revision": "c24b7f1bb13e66e439a0f1cda012779dd6d5b6de",
+    "lote": "dogv_ca_20231006",
+    "palabras_publicadas": 76478719,
+    "detalle_evidencia": "CATalog publica este lote como CC0. Conservar su procedencia y separarlo de ALIA DOGV, que publica otra edición bajo CC BY 4.0. Al comparar ambas, agrupar las variantes de un documento por su signatura."
+  },
+  {
+    "id": "catalog-les-corts-ca",
+    "tipo": "coleccion",
+    "idiomas": ["ca"],
+    "licencia_coleccion": "CC0-1.0",
+    "licencia_contenido": "CC0-1.0",
+    "evidencia": "https://huggingface.co/datasets/projecte-aina/CATalog/blob/c24b7f1bb13e66e439a0f1cda012779dd6d5b6de/README.md#licensing-information",
+    "fecha_evidencia": "2026-12-14",
+    "revision": "c24b7f1bb13e66e439a0f1cda012779dd6d5b6de",
+    "lote": "les-corts-valencianes_ca_20230704",
+    "palabras_publicadas": 26884732
+  },
+  {
+    "id": "alia-dogv-es",
+    "tipo": "coleccion",
+    "idiomas": ["es"],
+    "licencia_coleccion": "CC-BY-4.0",
+    "licencia_contenido": "CC-BY-4.0",
+    "evidencia": "https://huggingface.co/datasets/gplsi/alia_dogv/commit/6b061023d4a7e1493321e25045ad6372d903ff83",
+    "revision": "6b061023d4a7e1493321e25045ad6372d903ff83",
+    "fecha_evidencia": "2026-12-14",
+    "atribucion": "ALIA_DOGV Dataset (2025), Sergio Espinosa Zaragoza, Robiert Sepúlveda Torres, Rafael Muñoz Guillena y Juan Pablo Consuegra-Ayala (GPLSI y CENID, Universidad de Alicante), CC BY 4.0.",
+    "detalle_evidencia": "La ficha declara CC BY 4.0 y anonimización automática. La revisión fija dos ficheros. Seleccionar solo language=es y agrupar por signatura con CATalog para mantener juntas las versiones bilingües."
+  },
+  {
+    "id": "lexboe-es",
+    "tipo": "coleccion",
+    "idiomas": ["es"],
+    "licencia_coleccion": "CC-BY-4.0",
+    "licencia_contenido": null,
+    "evidencia": "https://huggingface.co/datasets/BSC-LT/LexBOE/tree/d17e27db64a916a13bb07521594706baf48abf47",
+    "revision": "d17e27db64a916a13bb07521594706baf48abf47",
+    "verificacion_pendiente": true,
+    "atribucion": "LexBOE, Barcelona Supercomputing Center (BSC-LT), CC BY 4.0 para la colección.",
+    "fecha_evidencia": "2026-12-14",
+    "detalle_evidencia": "La ficha declara CC BY 4.0 y anonimización. Conservar particiones originales y verificar límites de uso y derechos de anexos antes de adquirir."
+  },
+  {
+    "id": "carpentries-shell-en",
+    "tipo": "coleccion",
+    "idiomas": ["en"],
+    "licencia_coleccion": "CC-BY-4.0",
+    "licencia_contenido": "CC-BY-4.0",
+    "evidencia": "https://raw.githubusercontent.com/swcarpentry/shell-novice/a50591f0a6519cf3d45f0c3ce155248dd4bbe648/LICENSE.md",
+    "revision": "a50591f0a6519cf3d45f0c3ce155248dd4bbe648",
+    "fecha_evidencia": "2026-12-14",
+    "atribucion": "The Unix Shell, Copyright (c) The Carpentries (https://carpentries.org/), CC BY 4.0.",
+    "detalle_evidencia": "Seleccionar solo la prosa didáctica en inglés de _episodes/ de la edición 2023.05. Los ejemplos de software tienen licencia separada."
+  },
+  {
+    "id": "pressbooks-en",
+    "tipo": "web_rastreada",
+    "idiomas": ["en"],
+    "licencia_coleccion": null,
+    "licencia_contenido": null,
+    "evidencia": "https://huggingface.co/datasets/common-pile/pressbooks#dataset-statistics",
+    "fecha_evidencia": "2026-12-14",
+    "detalle_evidencia": "Colección mixta. Delimitar un lote CC-BY-4.0 y cotejar cada licencia de capítulo y libro con el original, incluidos extractos de terceros."
+  },
+  {
+    "id": "pg19-en",
+    "tipo": "coleccion",
+    "idiomas": ["en"],
+    "licencia_coleccion": "Apache-2.0",
+    "licencia_contenido": null,
+    "evidencia": "https://github.com/google-deepmind/pg19#dataset-statistics",
+    "fecha_evidencia": "2026-12-14",
+    "detalle_evidencia": "Verificar derechos por obra, traducción y territorio. La licencia de la distribución no acredita la situación territorial de cada obra."
+  },
+  {
+    "id": "wikipedia-es-ca-en",
+    "tipo": "coleccion",
+    "idiomas": ["es", "ca", "en"],
+    "licencia_coleccion": "CC-BY-SA-4.0",
+    "licencia_contenido": "CC-BY-SA-4.0",
+    "evidencia": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use",
+    "fecha_evidencia": "2026-12-14"
+  }
+]

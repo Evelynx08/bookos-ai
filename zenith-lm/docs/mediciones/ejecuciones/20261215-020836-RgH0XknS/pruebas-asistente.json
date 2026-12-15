@@ -1,0 +1,326 @@
+{
+  "inicio": "2026-12-15T02:08:37.102505+01:00",
+  "fin": "2026-12-15T02:08:42.138083+01:00",
+  "segundos": 5.035578,
+  "python": "3.14.10",
+  "pico_rss_kib": 145176,
+  "total": 165,
+  "fallos": 0,
+  "errores": 0,
+  "omitidas": 0,
+  "fallos_esperados": 0,
+  "exitos_inesperados": 0,
+  "paridad_http": false,
+  "motor_sha256": null,
+  "control_positivo": [
+    {
+      "tipo": "proceso",
+      "evento": "subprocess.Popen",
+      "destino": "true",
+      "permitido": false
+    }
+  ],
+  "vigilancia": [
+    {
+      "tipo": "red",
+      "evento": "socket.getaddrinfo",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.connect",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.getaddrinfo",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.connect",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.getaddrinfo",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.connect",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.getaddrinfo",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.connect",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.getaddrinfo",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.connect",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.getaddrinfo",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.connect",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.getaddrinfo",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.connect",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.getaddrinfo",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.connect",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.getaddrinfo",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.connect",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.getaddrinfo",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.connect",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.getaddrinfo",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.connect",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.getaddrinfo",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.connect",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.getaddrinfo",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.connect",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.getaddrinfo",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.connect",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.getaddrinfo",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.connect",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.getaddrinfo",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.connect",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.getaddrinfo",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.connect",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.getaddrinfo",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.connect",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.getaddrinfo",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.connect",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.getaddrinfo",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.connect",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.getaddrinfo",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.connect",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.getaddrinfo",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.connect",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.getaddrinfo",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.connect",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "proceso",
+      "evento": "subprocess.Popen",
+      "destino": "/usr/bin/python3",
+      "permitido": true
+    },
+    {
+      "tipo": "proceso",
+      "evento": "os.posix_spawn",
+      "destino": "/usr/bin/python3",
+      "permitido": true
+    },
+    {
+      "tipo": "proceso",
+      "evento": "subprocess.Popen",
+      "destino": "/usr/bin/python3",
+      "permitido": true
+    },
+    {
+      "tipo": "proceso",
+      "evento": "os.posix_spawn",
+      "destino": "/usr/bin/python3",
+      "permitido": true
+    }
+  ],
+  "huella_codigo": "cdf421dc955c8c215c414dc29cb502ba0a88d1e028b8a9757f5574296dcaa440"
+}

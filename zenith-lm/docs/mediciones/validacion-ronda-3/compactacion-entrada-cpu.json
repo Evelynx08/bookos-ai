@@ -1,0 +1,40 @@
+{
+  "fecha": "2026-12-15T01:59:33.290820+01:00",
+  "huella_codigo": "b04a9c1bca8cd800dfdc44f393306016c2596ac1532146fbd6fcf8cca8cc0591",
+  "motor_sha256": "234b05b2138264f8fb263c3205e85f4c290e8afe5067e280a4f6f90cdac5696b",
+  "gguf_sha256": "e162ad0c4fae5ca6f09495b58343bba96dc6f315cb323ed415339e0e22ab557d",
+  "umbral_tokens": 1824,
+  "contexto": 2048,
+  "pico_rss_hijos_kib": 2032980,
+  "metodo": "Mensajes de historial_compactacion, /apply-template y /tokenize del llama-server de Aster en CPU. Sin generación.",
+  "muestras": {
+    "explicita": {
+      "tokens_historial": 1048,
+      "turnos_antiguos": 6,
+      "tokens_max_mensaje_antiguo": 150,
+      "mensajes_antiguos_distintos": 6,
+      "datos_unicos": 6
+    },
+    "automatica": {
+      "tokens_historial": 2054,
+      "turnos_antiguos": 12,
+      "tokens_max_mensaje_antiguo": 158,
+      "mensajes_antiguos_distintos": 12,
+      "datos_unicos": 6
+    },
+    "estres_explicita": {
+      "tokens_historial": 875,
+      "turnos_antiguos": 1,
+      "tokens_max_mensaje_antiguo": 792,
+      "mensajes_antiguos_distintos": 1,
+      "datos_unicos": null
+    },
+    "estres_automatica": {
+      "tokens_historial": 2637,
+      "turnos_antiguos": 12,
+      "tokens_max_mensaje_antiguo": 202,
+      "mensajes_antiguos_distintos": 12,
+      "datos_unicos": null
+    }
+  }
+}

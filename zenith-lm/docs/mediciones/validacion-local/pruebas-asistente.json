@@ -1,0 +1,62 @@
+{
+  "inicio": "2026-12-15T00:53:24.346826+01:00",
+  "fin": "2026-12-15T00:53:26.260671+01:00",
+  "segundos": 1.913845,
+  "python": "3.14.10",
+  "pico_rss_kib": 144484,
+  "total": 165,
+  "fallos": 1,
+  "errores": 6,
+  "omitidas": 0,
+  "fallos_esperados": 0,
+  "exitos_inesperados": 0,
+  "paridad_http": false,
+  "motor_sha256": null,
+  "control_positivo": [
+    {
+      "tipo": "proceso",
+      "evento": "subprocess.Popen",
+      "destino": "true",
+      "permitido": false
+    }
+  ],
+  "vigilancia": [
+    {
+      "tipo": "red",
+      "evento": "socket.getaddrinfo",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "red",
+      "evento": "socket.getaddrinfo",
+      "destino": "127.0.0.1",
+      "permitido": true
+    },
+    {
+      "tipo": "proceso",
+      "evento": "subprocess.Popen",
+      "destino": "/usr/bin/python3",
+      "permitido": true
+    },
+    {
+      "tipo": "proceso",
+      "evento": "os.posix_spawn",
+      "destino": "/usr/bin/python3",
+      "permitido": true
+    },
+    {
+      "tipo": "proceso",
+      "evento": "subprocess.Popen",
+      "destino": "/usr/bin/python3",
+      "permitido": true
+    },
+    {
+      "tipo": "proceso",
+      "evento": "os.posix_spawn",
+      "destino": "/usr/bin/python3",
+      "permitido": true
+    }
+  ],
+  "huella_codigo": "b3b1e58450d0e02300a289dc28cd770210cfea1403e33a5259e574770c6353f6"
+}

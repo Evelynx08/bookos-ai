@@ -1,0 +1,39 @@
+{
+  "fecha_relectura": "2026-12-15T01:20:45.051110+01:00",
+  "fuente": "assistant/docs/mediciones-zenith-2026-10-30.json",
+  "sha256_fuente": "da8a0cc4f063f7cd532e835f33f3c2d8ba7675246d61013fbc977ea5ab35b902",
+  "huella_codigo": "fe3005b4878e8bf1dcf50df47c060515bb9301c3e79ca48a8f71b5a45f99d879",
+  "alcance": "Una captura histórica. Las pruebas simulan la lectura previa para contrastar deltas.",
+  "clientes": [
+    {
+      "dispositivo_drm": "0000:00:02.0",
+      "cliente": "303",
+      "contadores": {
+        "drm-total-system": 0,
+        "drm-resident-system": 0,
+        "drm-total-gtt": 0,
+        "drm-resident-gtt": 0,
+        "drm-cycles-rcs": 0,
+        "drm-cycles-vcs": 0,
+        "drm-cycles-vecs": 0,
+        "drm-cycles-bcs": 0,
+        "drm-cycles-ccs": 0
+      }
+    },
+    {
+      "dispositivo_drm": "0000:00:02.0",
+      "cliente": "306",
+      "contadores": {
+        "drm-total-system": 2185924608,
+        "drm-resident-system": 0,
+        "drm-total-gtt": 1163264,
+        "drm-resident-gtt": 1163264,
+        "drm-cycles-rcs": 1941,
+        "drm-cycles-vcs": 0,
+        "drm-cycles-vecs": 0,
+        "drm-cycles-bcs": 535,
+        "drm-cycles-ccs": 21453861
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+Midiendo arranque_y_mediciones.
+Midiendo vulkan.
+Midiendo plantilla_chat.
+zenith: agente, paso 1=2.181 s
+zenith: agente, paso 1=0.598 s
+zenith: agente, paso 1=1.084 s
+zenith: agente, paso 1=0.979 s
+zenith: agente, paso 1=0.648 s
+zenith: agente, paso 1=1.154 s
+zenith: agente, paso 1=0.552 s
+zenith: agente, paso 1=0.616 s
+zenith: agente, paso 1=0.827 s
+Midiendo compactacion_explicita.
+Midiendo compactacion_automatica.
+Midiendo compactacion_dos_turnos_protegidos.
+Midiendo mismo_motor.

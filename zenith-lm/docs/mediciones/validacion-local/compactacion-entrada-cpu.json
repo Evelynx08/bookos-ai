@@ -1,0 +1,9 @@
+{
+  "fecha": "2026-12-15T00:52:50.389733+01:00",
+  "metodo": "Tokenización con libllama de la plantilla del GGUF reconstruida sin herramientas. No se generó texto.",
+  "presupuesto_aster_tokens": 1824,
+  "tokens": {
+    "explicita": 875,
+    "automatica": 2483
+  }
+}

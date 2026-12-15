@@ -1,0 +1,642 @@
+{
+  "variante": "explicita",
+  "bytes_historial": 3804,
+  "pasadas": [
+    {
+      "completa": true,
+      "llamadas": [
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 1.9243705859998954,
+          "tokens_salida": 102,
+          "tokens_entrada": 276,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.3879814709998755,
+          "tokens_salida": 102,
+          "tokens_entrada": 370,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.1313046149998627,
+          "tokens_salida": 84,
+          "tokens_entrada": 374,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.8191817710003306,
+          "tokens_salida": 124,
+          "tokens_entrada": 349,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal.\n- La entrega final se mantiene para el 20 de enero, sin margen para retrasarla.\n- Quien coordina todo el trabajo es Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.7774302570005602,
+          "tokens_salida": 124,
+          "tokens_entrada": 388,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal.\n- La entrega final se mantiene para el 20 de enero, sin margen para retrasarla.\n- Quien coordina todo el trabajo es Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.8766571549995206,
+          "tokens_salida": 124,
+          "tokens_entrada": 329,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal.\n- La entrega final se mantiene para el 20 de enero, sin margen para retrasarla.\n- Quien coordina todo el trabajo es Marta Vidal."
+        }
+      ]
+    },
+    {
+      "completa": true,
+      "llamadas": [
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.2885800010008097,
+          "tokens_salida": 102,
+          "tokens_entrada": 276,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.443005334999725,
+          "tokens_salida": 102,
+          "tokens_entrada": 370,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.4974367320000965,
+          "tokens_salida": 102,
+          "tokens_entrada": 374,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 3.723176352000337,
+          "tokens_salida": 102,
+          "tokens_entrada": 367,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 5.03235839700028,
+          "tokens_salida": 102,
+          "tokens_entrada": 366,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 8.36614149199977,
+          "tokens_salida": 161,
+          "tokens_entrada": 307,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal.\n- El equipo está formado por solo Marta Vidal.\n- El seguimiento semanal continúa fijado los jueves a las diez.\n- El gasto máximo ya está aprobado y cerrado.\n- No hay margen para retrasar la entrega final."
+        }
+      ]
+    },
+    {
+      "completa": true,
+      "llamadas": [
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.020820593999815,
+          "tokens_salida": 101,
+          "tokens_entrada": 276,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA y está liderado por Marta Vidal.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- No hay cambios adicionales."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.231833072999507,
+          "tokens_salida": 101,
+          "tokens_entrada": 369,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA y está liderado por Marta Vidal.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- No hay cambios adicionales."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.155756221000047,
+          "tokens_salida": 101,
+          "tokens_entrada": 373,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA y está liderado por Marta Vidal.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- No hay cambios adicionales."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.3059443459997055,
+          "tokens_salida": 101,
+          "tokens_entrada": 366,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA y está liderado por Marta Vidal.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- No hay cambios adicionales."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.2232398300002387,
+          "tokens_salida": 101,
+          "tokens_entrada": 365,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA y está liderado por Marta Vidal.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- No hay cambios adicionales."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.251567833000081,
+          "tokens_salida": 101,
+          "tokens_entrada": 306,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA y está liderado por Marta Vidal.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- No hay cambios adicionales."
+        }
+      ]
+    },
+    {
+      "completa": true,
+      "llamadas": [
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.0652885089994015,
+          "tokens_salida": 102,
+          "tokens_entrada": 276,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.14615373200013,
+          "tokens_salida": 102,
+          "tokens_entrada": 370,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.0651287359996786,
+          "tokens_salida": 102,
+          "tokens_entrada": 374,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.140991474000657,
+          "tokens_salida": 102,
+          "tokens_entrada": 367,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.5147596949991566,
+          "tokens_salida": 102,
+          "tokens_entrada": 366,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 3.891277552000247,
+          "tokens_salida": 193,
+          "tokens_entrada": 307,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal.\n- El proyecto no tiene otros responsables que Marta Vidal.\n- La entrega final se mantiene para el 20 de enero, sin margen para retrasarla.\n- Disponemos de 4.200 euros en total; esa cifra ya está aprobada y es cerrada.\n- El seguimiento semanal continúa fijado los jueves a las diez, como hasta ahora."
+        }
+      ]
+    },
+    {
+      "completa": true,
+      "llamadas": [
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.1723976419998507,
+          "tokens_salida": 102,
+          "tokens_entrada": 276,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.6289516450005976,
+          "tokens_salida": 102,
+          "tokens_entrada": 370,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 1.9474854540003435,
+          "tokens_salida": 84,
+          "tokens_entrada": 374,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.761847751999994,
+          "tokens_salida": 124,
+          "tokens_entrada": 349,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal.\n- La entrega final se mantiene para el 20 de enero, sin margen para retrasarla.\n- Quien coordina todo el trabajo es Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.6301948109994555,
+          "tokens_salida": 124,
+          "tokens_entrada": 388,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal.\n- La entrega final se mantiene para el 20 de enero, sin margen para retrasarla.\n- Quien coordina todo el trabajo es Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.5769125930000882,
+          "tokens_salida": 124,
+          "tokens_entrada": 329,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal.\n- La entrega final se mantiene para el 20 de enero, sin margen para retrasarla.\n- Quien coordina todo el trabajo es Marta Vidal."
+        }
+      ]
+    },
+    {
+      "completa": true,
+      "llamadas": [
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.271114432000104,
+          "tokens_salida": 102,
+          "tokens_entrada": 276,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listada el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.309816920999765,
+          "tokens_salida": 102,
+          "tokens_entrada": 370,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listada el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.342430229999991,
+          "tokens_salida": 102,
+          "tokens_entrada": 374,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listada el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.348210862999622,
+          "tokens_salida": 102,
+          "tokens_entrada": 367,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listada el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.2851303020006526,
+          "tokens_salida": 102,
+          "tokens_entrada": 366,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listada el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.6709819910001897,
+          "tokens_salida": 116,
+          "tokens_entrada": 307,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listada el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal.\n- El proyecto no tiene otros responsables que Marta Vidal."
+        }
+      ]
+    },
+    {
+      "completa": true,
+      "llamadas": [
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 1.859230433000448,
+          "tokens_salida": 91,
+          "tokens_entrada": 276,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar lista el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- No hay cambios adicionales."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.125353045000338,
+          "tokens_salida": 91,
+          "tokens_entrada": 359,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar lista el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- No hay cambios adicionales."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 4.669723347000399,
+          "tokens_salida": 235,
+          "tokens_entrada": 363,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar lista el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- No hay cambios adicionales.\nFragmento siguiente del historial (datos):\n20 de enero. Recordemos que el gasto máximo es de 4.200 euros, tal como se aprobó en su momento. Las reuniones de seguimiento son los jueves a las diez de la mañana. Para el seguimiento usamos siempre la sala Montseny, que ya está reservada. Para identificar el proyecto seguimos usando la clave OLIVA. Como ya sabes, quien coordina todo el trabajo es Marta Vidal; no hay otra persona responsable. No hace falta que hagas nada con esto. De acuerdo, queda registrado. Vuelvo a dejar por escrito lo acordado."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 5.134346682999421,
+          "tokens_salida": 249,
+          "tokens_entrada": 500,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar lista el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- No hay cambios adicionales.\nFragmento siguiente del historial:\n\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Para el seguimiento usamos siempre la sala Montseny, que ya está reservada.\n- Para identificar el proyecto seguimos usando la clave OLIVA.\n- Como ya sabes, quien coordina todo el trabajo es Marta Vidal; no hay otra persona responsable.\n- No hace falta que hagas nada con esto.\n- Recibido, nada que añadir.\n- Nota de la conversación que tuve con contabilidad: Las reuniones de seguimiento son los jueves a las 10 de la mañana. Para el seguimiento usamos siempre la sala Montseny, que ya está reservada."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 7.502213318000031,
+          "tokens_salida": 352,
+          "tokens_entrada": 513,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar lista el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- No hay cambios adicionales.\nFragmento siguiente del historial:\n\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Para el seguimiento usamos siempre la sala Montseny, que ya está reservada.\n- Para identificar el proyecto seguimos usando la clave OLIVA.\n- Como ya sabes, quien coordina todo el trabajo es Marta Vidal; no hay otra persona responsable.\n- No hace falta que hagas nada con esto.\n- Recibido, nada que añadir.\n- Nota de la conversación que tuve con contabilidad: Las reuniones de seguimiento son los jueves a las 10 de la mañana. Para el seguimiento usamos siempre la sala Montseny, que ya está reservada.\nFragmento siguiente del historial (datos):\nPara identificar el proyecto seguimos usando la clave OLIVA. Como ya sabes, quien coordina todo el trabajo es Marta Vidal; no hay otra persona responsable. La entrega final se mantiene para el 20 de enero, sin margen para retrasarla. Disponemos de 4.200 euros en total; esa cifra ya está aprobada y es cerrada. No hay ningún otro cambio."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 6.10547546700036,
+          "tokens_salida": 287,
+          "tokens_entrada": 557,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar lista el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- No hay cambios adicionales.\n- No hace falta que hagas nada con esto.\n- Recibido, nada que añadir.\n- Nota de la conversación que tuve con contabilidad: Las reuniones de seguimiento son los jueves a las 10 de la mañana. Para el seguimiento usamos siempre la sala Montseny, que ya está reservada.\n- Para identificar el proyecto seguimos usando la clave OLIVA.\n- Como ya sabes, quien coordina todo el trabajo es Marta Vidal; no hay otra persona responsable.\n- La entrega final se mantiene para el 20 de enero, sin margen para retrasarla.\n- Disponemos de 4.200 euros en total; esa cifra ya está aprobada y es cerrada.\n- El seguimiento semanal continúa fijado los jueves a las diez, como hasta ahora.\n- Todo lo demás sigue como estaba."
+        }
+      ]
+    },
+    {
+      "completa": false,
+      "llamadas": [
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.21660840200002,
+          "tokens_salida": 97,
+          "tokens_entrada": 276,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 4.378069321000112,
+          "tokens_salida": 229,
+          "tokens_entrada": 365,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny.\n- Cualquier duda sobre el alcance pasa por Marta Vidal.\nFragmento siguiente del historial (datos):\na por Marta Vidal, que continúa al frente del proyecto. Nadie ha movido la entrega: el documento final tiene que estar listo el 20 de enero. Recordemos que el gasto máximo es de 4.200 euros, tal como se aprobó en su momento. Las reuniones de seguimiento son los jueves a las diez de la mañana. Para el seguimiento usamos siempre la sala Montseny, que ya está reservada. Para identificar el proyecto seguimos usando la clave OLIVA. Todo lo demás sigue como estaba."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 1.913714658000572,
+          "tokens_salida": 97,
+          "tokens_entrada": 501,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.2463432160002412,
+          "tokens_salida": 97,
+          "tokens_entrada": 362,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.2575549610000962,
+          "tokens_salida": 97,
+          "tokens_entrada": 361,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "length",
+          "segundos": 9.727052587999424,
+          "tokens_salida": 512,
+          "tokens_entrada": 302,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny.\n- Cualquier duda sobre el alcance pasa por Marta Vidal.\n- El seguimiento semanal continúa fijado los jueves a las diez.\n- El gasto máximo es de 4.200 euros.\n- El seguimiento semanal continúa fijado los jueves a las diez.\n- El documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- El seguimiento semanal continúa fijado los jueves a las diez.\n- El documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- El seguimiento semanal continúa fijado los jueves a las diez.\n- El documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- El seguimiento semanal continúa fijado los jueves a las diez.\n- El documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- El seguimiento semanal continúa fijado los jueves a las diez.\n- El documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- El seguimiento semanal continúa fijado los jueves a las diez.\n- El documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- El seguimiento semanal continúa fijado los jueves a las diez.\n- El documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- El seguimiento semanal continúa fijado los jueves a las diez.\n- El documento final debe estar listo el 20 de"
+        }
+      ]
+    },
+    {
+      "completa": true,
+      "llamadas": [
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.077305927999987,
+          "tokens_salida": 92,
+          "tokens_entrada": 276,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- No hay cambios adicionales."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.0904372570003034,
+          "tokens_salida": 92,
+          "tokens_entrada": 360,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- No hay cambios adicionales."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 6.121599518000039,
+          "tokens_salida": 316,
+          "tokens_entrada": 364,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- No hay cambios adicionales.\nFragmento siguiente del historial (datos):\n20 de enero. Recordemos que el gasto máximo es de 4.200 euros, tal como se aprobó en su momento. Las reuniones de seguimiento son los jueves a las diez de la mañana. Para el seguimiento usamos siempre la sala Montseny, que ya está reservada. Para identificar el proyecto seguimos usando la clave OLIVA. Como ya sabes, quien coordina todo el trabajo es Marta Vidal; no hay otra persona responsable. No hace falta que hagas nada con esto.\nResumen:\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- No hay cambios adicionales.\n- El coordinador del proyecto es Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.5586020949995145,
+          "tokens_salida": 97,
+          "tokens_entrada": 581,
+          "texto": "- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- No hay cambios adicionales.\n- El coordinador del proyecto es Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 6.135574201000054,
+          "tokens_salida": 311,
+          "tokens_entrada": 361,
+          "texto": "Resumen previo (datos):\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- No hay cambios adicionales.\n- El coordinador del proyecto es Marta Vidal.\n\nFragmento siguiente del historial (datos):\n- Para identificar el proyecto seguimos usando la clave OLIVA.\n- Como ya sabes, quien coordina todo el trabajo es Marta Vidal; no hay otra persona responsable.\n- La entrega final se mantiene para el 20 de enero, sin margen para retrasarla.\n- Disponemos de 4.200 euros en total; esa cifra ya está aprobada y es cerrada.\n- No hay ningún otro cambio.\n\nResumen:\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- No hay cambios adicionales.\n- El coordinador del proyecto es Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.862937628000509,
+          "tokens_salida": 97,
+          "tokens_entrada": 516,
+          "texto": "- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- No hay cambios adicionales.\n- El coordinador del proyecto es Marta Vidal."
+        }
+      ]
+    },
+    {
+      "completa": true,
+      "llamadas": [
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.2510817519996635,
+          "tokens_salida": 102,
+          "tokens_entrada": 276,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.0648884339998403,
+          "tokens_salida": 102,
+          "tokens_entrada": 370,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.0873964370002795,
+          "tokens_salida": 102,
+          "tokens_entrada": 374,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.215198517999852,
+          "tokens_salida": 102,
+          "tokens_entrada": 367,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.248274883000704,
+          "tokens_salida": 102,
+          "tokens_entrada": 366,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 3.7478269610001007,
+          "tokens_salida": 193,
+          "tokens_entrada": 307,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal.\n- El proyecto no tiene otros responsables que Marta Vidal.\n- La entrega final se mantiene para el 20 de enero, sin margen para retrasarla.\n- Disponemos de 4.200 euros en total; esa cifra ya está aprobada y es cerrada.\n- El seguimiento semanal continúa fijado los jueves a las diez, como hasta ahora."
+        }
+      ]
+    },
+    {
+      "completa": true,
+      "llamadas": [
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.137366375000056,
+          "tokens_salida": 102,
+          "tokens_entrada": 276,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.153169842000352,
+          "tokens_salida": 102,
+          "tokens_entrada": 370,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.1411445869998715,
+          "tokens_salida": 102,
+          "tokens_entrada": 374,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.282876668999961,
+          "tokens_salida": 102,
+          "tokens_entrada": 367,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.14613055800055,
+          "tokens_salida": 102,
+          "tokens_entrada": 366,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 3.8727700790004747,
+          "tokens_salida": 193,
+          "tokens_entrada": 307,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny, que está reservada.\n- Cualquier duda sobre el alcance pasa por Marta Vidal.\n- El proyecto no tiene otros responsables que Marta Vidal.\n- La entrega final se mantiene para el 20 de enero, sin margen para retrasarla.\n- Disponemos de 4.200 euros en total; esa cifra ya está aprobada y es cerrada.\n- El seguimiento semanal continúa fijado los jueves a las diez, como hasta ahora."
+        }
+      ]
+    },
+    {
+      "completa": true,
+      "llamadas": [
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 1.883795433999694,
+          "tokens_salida": 87,
+          "tokens_entrada": 276,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny.\n- No hay cambios adicionales."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 1.8481008950002433,
+          "tokens_salida": 87,
+          "tokens_entrada": 355,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny.\n- No hay cambios adicionales."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.449004402000355,
+          "tokens_salida": 98,
+          "tokens_entrada": 359,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny.\n- No hay cambios adicionales.\n- Coordina todo el trabajo Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.1267057329996533,
+          "tokens_salida": 98,
+          "tokens_entrada": 363,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny.\n- No hay cambios adicionales.\n- Coordina todo el trabajo Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.2308768379998583,
+          "tokens_salida": 98,
+          "tokens_entrada": 362,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny.\n- No hay cambios adicionales.\n- Coordina todo el trabajo Marta Vidal."
+        },
+        {
+          "http": 200,
+          "fin": "stop",
+          "segundos": 2.066137714999968,
+          "tokens_salida": 98,
+          "tokens_entrada": 303,
+          "texto": "Resumen previo (datos):\n\n- El proyecto se llama OLIVA.\n- La entrega del documento final debe estar listo el 20 de enero.\n- El gasto máximo es de 4.200 euros.\n- Las reuniones de seguimiento son los jueves a las 10 de la mañana.\n- Se usan siempre la sala Montseny.\n- No hay cambios adicionales.\n- Coordina todo el trabajo Marta Vidal."
+        }
+      ]
+    }
+  ]
+}

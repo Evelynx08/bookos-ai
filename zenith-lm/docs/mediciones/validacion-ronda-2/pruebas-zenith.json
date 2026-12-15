@@ -1,0 +1,25 @@
+{
+  "inicio": "2026-12-15T01:19:44.874784+01:00",
+  "fin": "2026-12-15T01:19:50.469383+01:00",
+  "segundos": 5.594599,
+  "python": "3.14.10",
+  "pico_rss_kib": 93128,
+  "total": 37,
+  "fallos": 0,
+  "errores": 0,
+  "omitidas": 1,
+  "fallos_esperados": 0,
+  "exitos_inesperados": 0,
+  "paridad_http": false,
+  "motor_sha256": null,
+  "control_positivo": [
+    {
+      "tipo": "proceso",
+      "evento": "subprocess.Popen",
+      "destino": "true",
+      "permitido": false
+    }
+  ],
+  "vigilancia": [],
+  "huella_codigo": "fe3005b4878e8bf1dcf50df47c060515bb9301c3e79ca48a8f71b5a45f99d879"
+}

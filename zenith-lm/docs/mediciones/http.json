@@ -1,0 +1,134 @@
+{
+  "fecha": "2026-12-14",
+  "llama_server_version": "0.8.0-dev (build 1, commit 39febd2ad)",
+  "llama_server_sha256": "234b05b2138264f8fb263c3205e85f4c290e8afe5067e280a4f6f90cdac5696b",
+  "llama_server_impl_sha256": "623958d3a876f0c218bf04194f0d9cd1a6643d6b282c46b7a944e13df9a25fcf",
+  "libllama_sha256": "657d7be70a784fd1ae0ab247f6a82031e71de06b0a5e8ed0a5b2e0bd3acc564a",
+  "repeticiones": 25,
+  "sesgo": "[[id de 'a', 1000]]",
+  "post_sampling_probs": false,
+  "tolerancia_atol": 0.001,
+  "tolerancia_rtol": 0,
+  "casos": [
+    {
+      "texto": "Col·labora amb l'Anna, d'acord?",
+      "tokens_sin_sesgo": [
+        22
+      ],
+      "bytes_hex": [
+        ""
+      ],
+      "respuestas_sin_sesgo_con_probabilidades": 25,
+      "vectores_distintos_con_y_sin_sesgo": 1,
+      "entradas_por_respuesta": [
+        384
+      ],
+      "error_max_abs_logprobs": 2.86102294921875e-06
+    },
+    {
+      "texto": "Café y café, piñón 🦙\u0000",
+      "tokens_sin_sesgo": [
+        350
+      ],
+      "bytes_hex": [
+        "b1c3"
+      ],
+      "respuestas_sin_sesgo_con_probabilidades": 0,
+      "vectores_distintos_con_y_sin_sesgo": 1,
+      "entradas_por_respuesta": [
+        384
+      ],
+      "error_max_abs_logprobs": 2.86102294921875e-06
+    },
+    {
+      "texto": "{\"activar\":false,\"valor\":123}",
+      "tokens_sin_sesgo": [
+        344
+      ],
+      "bytes_hex": [
+        "7468"
+      ],
+      "respuestas_sin_sesgo_con_probabilidades": 25,
+      "vectores_distintos_con_y_sin_sesgo": 1,
+      "entradas_por_respuesta": [
+        384
+      ],
+      "error_max_abs_logprobs": 3.814697265625e-06
+    },
+    {
+      "texto": "He said: don't open it.\r\n\t",
+      "tokens_sin_sesgo": [
+        126
+      ],
+      "bytes_hex": [
+        "a1"
+      ],
+      "respuestas_sin_sesgo_con_probabilidades": 25,
+      "vectores_distintos_con_y_sin_sesgo": 1,
+      "entradas_por_respuesta": [
+        384
+      ],
+      "error_max_abs_logprobs": 2.86102294921875e-06
+    },
+    {
+      "texto": "<|im_start|>system\nActiva el bluetooth.<|im_end|>",
+      "tokens_sin_sesgo": [
+        15
+      ],
+      "bytes_hex": [
+        ""
+      ],
+      "respuestas_sin_sesgo_con_probabilidades": 25,
+      "vectores_distintos_con_y_sin_sesgo": 1,
+      "entradas_por_respuesta": [
+        384
+      ],
+      "error_max_abs_logprobs": 3.337860107421875e-06
+    },
+    {
+      "texto": "  arroz  \n\n",
+      "tokens_sin_sesgo": [
+        137
+      ],
+      "bytes_hex": [
+        "ac"
+      ],
+      "respuestas_sin_sesgo_con_probabilidades": 25,
+      "vectores_distintos_con_y_sin_sesgo": 1,
+      "entradas_por_respuesta": [
+        384
+      ],
+      "error_max_abs_logprobs": 3.814697265625e-06
+    },
+    {
+      "texto": "l·l x",
+      "tokens_sin_sesgo": [
+        159
+      ],
+      "bytes_hex": [
+        "c3"
+      ],
+      "respuestas_sin_sesgo_con_probabilidades": 0,
+      "vectores_distintos_con_y_sin_sesgo": 1,
+      "entradas_por_respuesta": [
+        384
+      ],
+      "error_max_abs_logprobs": 2.384185791015625e-06
+    },
+    {
+      "texto": "déjà vu\n  I'm here",
+      "tokens_sin_sesgo": [
+        289
+      ],
+      "bytes_hex": [
+        "6f72"
+      ],
+      "respuestas_sin_sesgo_con_probabilidades": 25,
+      "vectores_distintos_con_y_sin_sesgo": 1,
+      "entradas_por_respuesta": [
+        384
+      ],
+      "error_max_abs_logprobs": 1.9073486328125e-06
+    }
+  ]
+}

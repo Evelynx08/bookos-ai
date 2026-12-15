@@ -1,0 +1,16 @@
+{
+  "fecha": "2026-12-15T00:53:30.825684+01:00",
+  "huella_codigo": "b3b1e58450d0e02300a289dc28cd770210cfea1403e33a5259e574770c6353f6",
+  "suites": {
+    "asistente": {
+      "salida": 1,
+      "sha256_log": "7a3994112b4eaf979e1d4d69ceebecf4465a295ac3ef13af944c8fc0a55f9f08",
+      "sha256_informe": "655a7583fbdce4539c65b092f7d0be3624ff9a9bf7a5c92f896bd7a50ba1889b"
+    },
+    "zenith": {
+      "salida": 0,
+      "sha256_log": "73f7458a6b8913c57be9e2bfe0affbc03b39c32701400e07df2945a97cf5432e",
+      "sha256_informe": "07e9e60e5eb20410650fa9bb8ae2b938edbc7cf681f77ba3da1f9d2c6237397e"
+    }
+  }
+}

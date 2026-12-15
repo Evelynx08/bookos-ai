@@ -1,0 +1,346 @@
+test_abre_el_destino_local_de_las_ordenes_habituales (test_actions.InterpretarOrdenes.test_abre_el_destino_local_de_las_ordenes_habituales) ... ok
+test_abre_una_aplicacion_conocida (test_actions.InterpretarOrdenes.test_abre_una_aplicacion_conocida) ... ok
+test_conserva_una_url_explicita (test_actions.InterpretarOrdenes.test_conserva_una_url_explicita) ... ok
+test_el_descriptor_navegador_no_oculta_el_nombre (test_actions.InterpretarOrdenes.test_el_descriptor_navegador_no_oculta_el_nombre) ... ok
+test_la_puntuacion_de_la_transcripcion_no_cambia_la_aplicacion (test_actions.InterpretarOrdenes.test_la_puntuacion_de_la_transcripcion_no_cambia_la_aplicacion) ... ok
+test_la_url_se_lanza_como_argumento_y_no_como_shell (test_actions.InterpretarOrdenes.test_la_url_se_lanza_como_argumento_y_no_como_shell) ... ok
+test_llega_directamente_a_la_instancia_generica (test_actions.InterpretarOrdenes.test_llega_directamente_a_la_instancia_generica) ... ok
+test_los_articulos_no_se_interpretan_como_nombre_de_aplicacion (test_actions.InterpretarOrdenes.test_los_articulos_no_se_interpretan_como_nombre_de_aplicacion) ... ok
+test_navegador_sin_nombre_usa_el_configurado (test_actions.InterpretarOrdenes.test_navegador_sin_nombre_usa_el_configurado) ... ok
+test_no_convierte_texto_arbitrario_en_comando (test_actions.InterpretarOrdenes.test_no_convierte_texto_arbitrario_en_comando) ... ok
+test_tolera_el_nombre_propio_transcrito_foneticamente (test_actions.InterpretarOrdenes.test_tolera_el_nombre_propio_transcrito_foneticamente) ... ok
+test_abre_algo_en_una_aplicacion_concreta (test_actions.OrdenesDelSistema.test_abre_algo_en_una_aplicacion_concreta) ... ok
+test_apariencia_energia_captura_y_musica (test_actions.OrdenesDelSistema.test_apariencia_energia_captura_y_musica) ... ok
+test_brillo_llama_a_logind_con_el_valor_crudo (test_actions.OrdenesDelSistema.test_brillo_llama_a_logind_con_el_valor_crudo) ... ok
+test_brillo_relativo_y_absoluto (test_actions.OrdenesDelSistema.test_brillo_relativo_y_absoluto) ... ok
+test_brillo_tolera_como_lo_escribe_whisper (test_actions.OrdenesDelSistema.test_brillo_tolera_como_lo_escribe_whisper) ... ok
+test_buscar_archivo_conserva_el_nombre_tal_cual (test_actions.OrdenesDelSistema.test_buscar_archivo_conserva_el_nombre_tal_cual) ... ok
+test_buscar_archivo_elige_el_nombre_exacto_fuera_de_carpetas_ocultas (test_actions.OrdenesDelSistema.test_buscar_archivo_elige_el_nombre_exacto_fuera_de_carpetas_ocultas) ... ok
+test_dos_ordenes_en_una_frase_van_al_modelo (test_actions.OrdenesDelSistema.test_dos_ordenes_en_una_frase_van_al_modelo) ... ok
+test_el_brillo_por_voz_no_apaga_la_pantalla (test_actions.OrdenesDelSistema.test_el_brillo_por_voz_no_apaga_la_pantalla) ... ok
+test_el_navegador_es_el_predeterminado_del_sistema (test_actions.OrdenesDelSistema.test_el_navegador_es_el_predeterminado_del_sistema) ... ok
+test_el_nombre_es_opcional_y_tolera_la_transcripcion (test_actions.OrdenesDelSistema.test_el_nombre_es_opcional_y_tolera_la_transcripcion) ... ok
+test_el_recordatorio_no_pasa_por_shell_ni_se_toma_por_opcion (test_actions.OrdenesDelSistema.test_el_recordatorio_no_pasa_por_shell_ni_se_toma_por_opcion) ... ok
+test_la_luz_sin_pantalla_no_es_brillo (test_actions.OrdenesDelSistema.test_la_luz_sin_pantalla_no_es_brillo) ... ok
+test_la_web_de_bookos_es_la_oficial (test_actions.OrdenesDelSistema.test_la_web_de_bookos_es_la_oficial) ... ok
+test_no_molestar_informa_del_estado_en_que_quedo (test_actions.OrdenesDelSistema.test_no_molestar_informa_del_estado_en_que_quedo) ... ok
+test_no_molestar_se_activa_y_se_quita (test_actions.OrdenesDelSistema.test_no_molestar_se_activa_y_se_quita) ... ok
+test_radios_y_energia_sin_modelo (test_actions.OrdenesDelSistema.test_radios_y_energia_sin_modelo) ... ok
+test_recordatorio_a_una_hora_cae_en_las_proximas_24h (test_actions.OrdenesDelSistema.test_recordatorio_a_una_hora_cae_en_las_proximas_24h) ... ok
+test_recordatorio_conserva_tildes_y_mayusculas_del_texto (test_actions.OrdenesDelSistema.test_recordatorio_conserva_tildes_y_mayusculas_del_texto) ... ok
+test_recordatorio_sin_hora_pregunta_en_vez_de_inventarla (test_actions.OrdenesDelSistema.test_recordatorio_sin_hora_pregunta_en_vez_de_inventarla) ... ok
+test_un_escritorio_antiguo_lo_dice_claro (test_actions.OrdenesDelSistema.test_un_escritorio_antiguo_lo_dice_claro) ... ok
+test_volumen_y_silencio_sin_modelo (test_actions.OrdenesDelSistema.test_volumen_y_silencio_sin_modelo) ... ok
+test_cancelar_durante_la_inferencia_descarta_el_resultado (test_activacion.ActivacionPorVoz.test_cancelar_durante_la_inferencia_descarta_el_resultado) ... zenith: escucha: frase de 2.0 s, similitud 0.90: llegó con la escucha pausada
+ok
+test_la_peticion_tras_una_llamada_verificada_no_se_vuelve_a_verificar (test_activacion.ActivacionPorVoz.test_la_peticion_tras_una_llamada_verificada_no_se_vuelve_a_verificar) ... zenith: escucha: frase de 2.0 s, similitud 0.90: llamada
+zenith: escucha: frase de 2.0 s, tras la llamada: petición
+ok
+test_la_voz_ajena_no_se_transcribe_ni_se_ejecuta (test_activacion.ActivacionPorVoz.test_la_voz_ajena_no_se_transcribe_ni_se_ejecuta) ... zenith: escucha: frase de 2.0 s, similitud 0.10: otra voz
+ok
+test_los_errores_de_captura_se_notifican_sin_ejecutar_ordenes (test_activacion.ActivacionPorVoz.test_los_errores_de_captura_se_notifican_sin_ejecutar_ordenes) ... ok
+test_los_resultados_encolados_no_sobreviven_a_una_pausa (test_activacion.ActivacionPorVoz.test_los_resultados_encolados_no_sobreviven_a_una_pausa) ... ok
+test_una_llamada_verificada_entrega_solo_la_orden (test_activacion.ActivacionPorVoz.test_una_llamada_verificada_entrega_solo_la_orden) ... zenith: escucha: frase de 2.0 s, similitud 0.90: petición
+ok
+test_una_peticion_en_curso_no_caduca_al_cumplirse_los_seis_segundos (test_activacion.ActivacionPorVoz.test_una_peticion_en_curso_no_caduca_al_cumplirse_los_seis_segundos) ... zenith: escucha: frase de 2.0 s, similitud 0.90: llamada
+zenith: escucha: frase de 2.0 s, tras la llamada: petición
+ok
+test_una_voz_conocida_sin_llamada_no_se_convierte_en_orden (test_activacion.ActivacionPorVoz.test_una_voz_conocida_sin_llamada_no_se_convierte_en_orden) ... zenith: escucha: frase de 2.0 s, similitud 0.90: sin llamada
+ok
+test_sigue_el_marcador_del_compositor (test_activacion.BloqueoDeSesion.test_sigue_el_marcador_del_compositor) ... ok
+test_conserva_el_inicio_y_entrega_la_frase_una_sola_vez (test_activacion.SegmentacionDeLaEspera.test_conserva_el_inicio_y_entrega_la_frase_una_sola_vez) ... ok
+test_el_silencio_no_acumula_audio_sin_limite (test_activacion.SegmentacionDeLaEspera.test_el_silencio_no_acumula_audio_sin_limite) ... ok
+test_el_wav_de_activacion_se_borra_si_falla_la_transcripcion (test_activacion.SegmentacionDeLaEspera.test_el_wav_de_activacion_se_borra_si_falla_la_transcripcion) ... ok
+test_los_golpes_breves_no_disparan_el_reconocimiento (test_activacion.SegmentacionDeLaEspera.test_los_golpes_breves_no_disparan_el_reconocimiento) ... ok
+test_una_conversacion_larga_se_descarta_entera (test_activacion.SegmentacionDeLaEspera.test_una_conversacion_larga_se_descarta_entera) ... ok
+test_abre_la_web_que_nombra_sin_consultar_internet (test_agente.ServidorFalso.test_abre_la_web_que_nombra_sin_consultar_internet) ... ERROR
+test_argumentos_que_no_son_json_no_rompen_el_bucle (test_agente.ServidorFalso.test_argumentos_que_no_son_json_no_rompen_el_bucle) ... ERROR
+test_no_ofrece_herramientas_de_red (test_agente.ServidorFalso.test_no_ofrece_herramientas_de_red) ... ERROR
+test_para_tras_el_maximo_de_pasos (test_agente.ServidorFalso.test_para_tras_el_maximo_de_pasos) ... ERROR
+test_si_todo_sale_bien_no_pide_una_segunda_respuesta (test_agente.ServidorFalso.test_si_todo_sale_bien_no_pide_una_segunda_respuesta) ... ERROR
+test_si_una_accion_falla_vuelve_al_modelo (test_agente.ServidorFalso.test_si_una_accion_falla_vuelve_al_modelo) ... ERROR
+test_las_reglas_van_antes_que_el_modelo (test_agente.SinModelo.test_las_reglas_van_antes_que_el_modelo) ... ok
+test_sin_servidor_todo_sigue_como_antes (test_agente.SinModelo.test_sin_servidor_todo_sigue_como_antes) ... ok
+test_el_primer_atajo_abre_la_configuracion_sin_capturar_audio (test_arranque.ArranqueDelAsistente.test_el_primer_atajo_abre_la_configuracion_sin_capturar_audio) ... FAIL
+test_al_detener_se_guarda_exactamente_el_pcm_en_un_wav_mono_de_16_khz (test_captura.CapturaContinua.test_al_detener_se_guarda_exactamente_el_pcm_en_un_wav_mono_de_16_khz) ... ok
+test_cancelar_recoge_un_proceso_real_sin_abrir_el_microfono (test_captura.CapturaContinua.test_cancelar_recoge_un_proceso_real_sin_abrir_el_microfono) ... ok
+test_el_proceso_muerto_se_notifica_sin_esperar_al_temporizador_de_silencio (test_captura.CapturaContinua.test_el_proceso_muerto_se_notifica_sin_esperar_al_temporizador_de_silencio) ... ok
+test_las_lecturas_partidas_no_pierden_ni_inventan_muestras (test_captura.CapturaContinua.test_las_lecturas_partidas_no_pierden_ni_inventan_muestras) ... ok
+test_parar_nosotros_no_es_un_fallo_aunque_pw_record_salga_con_1 (test_captura.CapturaContinua.test_parar_nosotros_no_es_un_fallo_aunque_pw_record_salga_con_1) ... ok
+test_si_pipewire_no_arranca_se_cierra_su_fichero_de_errores (test_captura.CapturaContinua.test_si_pipewire_no_arranca_se_cierra_su_fichero_de_errores) ... ok
+test_un_bloque_no_se_vuelve_a_contar_cuando_no_llegan_muestras (test_captura.CapturaContinua.test_un_bloque_no_se_vuelve_a_contar_cuando_no_llegan_muestras) ... ok
+test_un_error_del_detector_se_notifica_y_el_cierre_recoge_los_recursos (test_captura.CapturaContinua.test_un_error_del_detector_se_notifica_y_el_cierre_recoge_los_recursos) ... Traceback (most recent call last):
+  File "/home/eve/Descargas/BookOS/bookos-ai/assistant/bookos_assistant/stt.py", line 118, in _leer_audio
+    nivel = detector.analizar(pcm, instante)
+  File "/usr/lib64/python3.14/unittest/mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.14/unittest/mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.14/unittest/mock.py", line 1241, in _execute_mock_call
+    raise effect
+RuntimeError: Fallo sintético de VAD
+ok
+test_un_fallo_de_vad_conserva_su_causa_aunque_despues_muera_pipewire (test_captura.CapturaContinua.test_un_fallo_de_vad_conserva_su_causa_aunque_despues_muera_pipewire) ... Traceback (most recent call last):
+  File "/home/eve/Descargas/BookOS/bookos-ai/assistant/bookos_assistant/stt.py", line 118, in _leer_audio
+    nivel = detector.analizar(pcm, instante)
+  File "/usr/lib64/python3.14/unittest/mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.14/unittest/mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.14/unittest/mock.py", line 1241, in _execute_mock_call
+    raise effect
+RuntimeError: Fallo sintético de VAD antes de morir PipeWire
+ok
+test_un_proceso_que_muere_con_pcm_suficiente_no_produce_un_wav_truncado (test_captura.CapturaContinua.test_un_proceso_que_muere_con_pcm_suficiente_no_produce_un_wav_truncado) ... ok
+test_una_captura_sin_audio_no_deja_un_wav_aparentemente_valido (test_captura.CapturaContinua.test_una_captura_sin_audio_no_deja_un_wav_aparentemente_valido) ... ok
+test_activar_el_microfono_solo_a_peticion (test_configuracion.RegistroDesdeAjustes.test_activar_el_microfono_solo_a_peticion) ... ok
+test_cambiar_el_nombre_conserva_la_voz_y_la_escucha (test_configuracion.RegistroDesdeAjustes.test_cambiar_el_nombre_conserva_la_voz_y_la_escucha) ... ok
+test_cancelar_deja_el_perfil_anterior_y_reanuda_la_escucha (test_configuracion.RegistroDesdeAjustes.test_cancelar_deja_el_perfil_anterior_y_reanuda_la_escucha) ... ok
+test_cancelar_la_toma_mientras_comprueba_ignora_el_resultado (test_configuracion.RegistroDesdeAjustes.test_cancelar_la_toma_mientras_comprueba_ignora_el_resultado) ... zenith: toma 1: 2378.8 s, voz 3.0 s
+ok
+test_detener_con_registro_cierra_el_microfono (test_configuracion.RegistroDesdeAjustes.test_detener_con_registro_cierra_el_microfono) ... ok
+test_durante_el_registro_no_se_cambia_ni_nombre_ni_escucha (test_configuracion.RegistroDesdeAjustes.test_durante_el_registro_no_se_cambia_ni_nombre_ni_escucha) ... ok
+test_el_estado_de_escucha_refleja_lo_que_pasa (test_configuracion.RegistroDesdeAjustes.test_el_estado_de_escucha_refleja_lo_que_pasa) ... ok
+test_el_interruptor_activa_y_apaga_con_perfil (test_configuracion.RegistroDesdeAjustes.test_el_interruptor_activa_y_apaga_con_perfil) ... ok
+test_el_interruptor_exige_un_perfil_valido (test_configuracion.RegistroDesdeAjustes.test_el_interruptor_exige_un_perfil_valido) ... ok
+test_el_nivel_se_publica_sin_salir_de_la_grabacion (test_configuracion.RegistroDesdeAjustes.test_el_nivel_se_publica_sin_salir_de_la_grabacion) ... ok
+test_empezar_cierra_la_isla_antes_de_abrir_el_micro (test_configuracion.RegistroDesdeAjustes.test_empezar_cierra_la_isla_antes_de_abrir_el_micro) ... ok
+test_guardar_no_activa_la_escucha (test_configuracion.RegistroDesdeAjustes.test_guardar_no_activa_la_escucha) ... ok
+test_la_primera_vez_propone_zenith_sin_perfil_ni_escucha (test_configuracion.RegistroDesdeAjustes.test_la_primera_vez_propone_zenith_sin_perfil_ni_escucha) ... ok
+test_la_tercera_toma_lleva_a_revision_sin_guardar (test_configuracion.RegistroDesdeAjustes.test_la_tercera_toma_lleva_a_revision_sin_guardar) ... zenith: toma 1: 2378.9 s, voz 3.0 s
+zenith: toma 2: 2378.9 s, voz 3.0 s
+zenith: toma 3: 2378.9 s, voz 3.0 s
+ok
+test_las_frases_llevan_el_nombre_elegido (test_configuracion.RegistroDesdeAjustes.test_las_frases_llevan_el_nombre_elegido) ... ok
+test_los_segundos_de_voz_son_tiempo_real_no_bloques (test_configuracion.RegistroDesdeAjustes.test_los_segundos_de_voz_son_tiempo_real_no_bloques) ... ok
+test_repetir_cualquier_toma_la_vacia_y_vuelve_a_ella (test_configuracion.RegistroDesdeAjustes.test_repetir_cualquier_toma_la_vacia_y_vuelve_a_ella) ... ok
+test_si_no_oye_el_nombre_dice_lo_que_entendio (test_configuracion.RegistroDesdeAjustes.test_si_no_oye_el_nombre_dice_lo_que_entendio) ... zenith: toma 1: 2378.9 s, voz 3.0 s
+ok
+test_silenciar_mientras_graba_descarta_la_toma (test_configuracion.RegistroDesdeAjustes.test_silenciar_mientras_graba_descarta_la_toma) ... ok
+test_sin_modelo_espera_permiso_antes_de_descargar (test_configuracion.RegistroDesdeAjustes.test_sin_modelo_espera_permiso_antes_de_descargar) ... ok
+test_sin_voz_termina_con_instrucciones (test_configuracion.RegistroDesdeAjustes.test_sin_voz_termina_con_instrucciones) ... ok
+test_un_error_al_abrir_el_microfono_vuelve_con_el_motivo (test_configuracion.RegistroDesdeAjustes.test_un_error_al_abrir_el_microfono_vuelve_con_el_motivo) ... ok
+test_un_fallo_de_descarga_permite_reintentar (test_configuracion.RegistroDesdeAjustes.test_un_fallo_de_descarga_permite_reintentar) ... zenith: no se pudo preparar el modelo de voz: Sin red
+ok
+test_un_golpe_antes_de_hablar_no_corta_la_toma (test_configuracion.RegistroDesdeAjustes.test_un_golpe_antes_de_hablar_no_corta_la_toma) ... ok
+test_un_microfono_silenciado_no_se_activa_automaticamente (test_configuracion.RegistroDesdeAjustes.test_un_microfono_silenciado_no_se_activa_automaticamente) ... ok
+test_un_nombre_invalido_no_empieza_el_registro (test_configuracion.RegistroDesdeAjustes.test_un_nombre_invalido_no_empieza_el_registro) ... ok
+test_un_perfil_danado_no_deja_activar (test_configuracion.RegistroDesdeAjustes.test_un_perfil_danado_no_deja_activar) ... ok
+test_un_resultado_tardio_tras_cancelar_no_toca_nada (test_configuracion.RegistroDesdeAjustes.test_un_resultado_tardio_tras_cancelar_no_toca_nada) ... ok
+test_una_toma_corta_se_rechaza_y_se_puede_repetir (test_configuracion.RegistroDesdeAjustes.test_una_toma_corta_se_rechaza_y_se_puede_repetir) ... zenith: toma 1: 2379.0 s, voz 0.3 s
+ok
+test_una_toma_valida_avanza_y_borra_el_audio (test_configuracion.RegistroDesdeAjustes.test_una_toma_valida_avanza_y_borra_el_audio) ... zenith: toma 1: 2379.0 s, voz 3.0 s
+ok
+test_una_voz_distinta_no_entra_en_el_perfil (test_configuracion.RegistroDesdeAjustes.test_una_voz_distinta_no_entra_en_el_perfil) ... zenith: toma 2: 2379.0 s, voz 3.0 s
+ok
+test_volver_a_registrar_no_apaga_lo_que_estaba_encendido (test_configuracion.RegistroDesdeAjustes.test_volver_a_registrar_no_apaga_lo_que_estaba_encendido) ... ok
+test_actualizaciones_compara_el_catalogo_con_lo_instalado (test_consultas.PreguntasSobreElEquipo.test_actualizaciones_compara_el_catalogo_con_lo_instalado) ... ok
+test_se_reconocen_las_preguntas (test_consultas.PreguntasSobreElEquipo.test_se_reconocen_las_preguntas) ... ok
+test_una_orden_no_es_una_pregunta (test_consultas.PreguntasSobreElEquipo.test_una_orden_no_es_una_pregunta) ... ok
+test_version_dice_si_no_consta_la_instalada (test_consultas.PreguntasSobreElEquipo.test_version_dice_si_no_consta_la_instalada) ... ok
+test_la_exportacion_nemotron_usa_128_bandas_y_no_el_detector_de_fin_del_motor (test_continuo.ConfiguracionDelModelo.test_la_exportacion_nemotron_usa_128_bandas_y_no_el_detector_de_fin_del_motor) ... zenith: Nemotron preparado en 0.000 s
+ok
+test_cancelar_despues_de_detener_no_inicia_un_reconocimiento_de_respaldo (test_continuo.IntegracionConLaCaptura.test_cancelar_despues_de_detener_no_inicia_un_reconocimiento_de_respaldo) ... ok
+test_el_decodificador_lento_no_frena_la_captura_ni_el_detector_de_silencio (test_continuo.IntegracionConLaCaptura.test_el_decodificador_lento_no_frena_la_captura_ni_el_detector_de_silencio) ... ok
+test_el_resultado_continuo_no_repite_toda_la_inferencia_en_whisper (test_continuo.IntegracionConLaCaptura.test_el_resultado_continuo_no_repite_toda_la_inferencia_en_whisper) ... ok
+test_si_falla_el_motor_sigue_funcionando_el_reconocedor_local_anterior (test_continuo.IntegracionConLaCaptura.test_si_falla_el_motor_sigue_funcionando_el_reconocedor_local_anterior) ... zenith: Fallo del modelo; se usa Whisper local de respaldo
+ok
+test_un_error_del_reconocedor_externo_no_activa_nemotron (test_continuo.IntegracionConLaCaptura.test_un_error_del_reconocedor_externo_no_activa_nemotron) ... ok
+test_un_resultado_vacio_utiliza_el_audio_conservado_con_whisper (test_continuo.IntegracionConLaCaptura.test_un_resultado_vacio_utiliza_el_audio_conservado_con_whisper) ... zenith: Nemotron no devolvió texto; se usa Whisper local de respaldo
+ok
+test_cancelar_descarta_el_texto_y_no_confirma_la_orden (test_continuo.ReconocimientoDuranteLaCaptura.test_cancelar_descarta_el_texto_y_no_confirma_la_orden) ... ok
+test_dos_turnos_comparten_pesos_pero_no_el_estado_del_audio (test_continuo.ReconocimientoDuranteLaCaptura.test_dos_turnos_comparten_pesos_pero_no_el_estado_del_audio) ... zenith: reconocimiento continuo: audio=0.10 s; inferencia=0.000 s; cierre=0.001 s
+zenith: reconocimiento continuo: audio=0.10 s; inferencia=0.000 s; cierre=0.000 s
+ok
+test_entrega_un_texto_provisional_antes_de_finalizar (test_continuo.ReconocimientoDuranteLaCaptura.test_entrega_un_texto_provisional_antes_de_finalizar) ... zenith: reconocimiento continuo: audio=0.10 s; inferencia=0.000 s; cierre=0.000 s
+ok
+test_finaliza_solo_despues_de_consumir_todo_el_audio (test_continuo.ReconocimientoDuranteLaCaptura.test_finaliza_solo_despues_de_consumir_todo_el_audio) ... zenith: reconocimiento continuo: audio=0.15 s; inferencia=0.000 s; cierre=0.000 s
+ok
+test_un_cierre_atascado_se_cancela_y_falla_en_vez_de_aceptar_un_parcial (test_continuo.ReconocimientoDuranteLaCaptura.test_un_cierre_atascado_se_cancela_y_falla_en_vez_de_aceptar_un_parcial) ... ok
+test_un_fallo_del_modelo_se_propaga_sin_aceptar_el_texto_parcial (test_continuo.ReconocimientoDuranteLaCaptura.test_un_fallo_del_modelo_se_propaga_sin_aceptar_el_texto_parcial) ... ok
+test_admite_las_transcripciones_habituales_de_zenith_y_gpt (test_identidad.NombreDeActivacion.test_admite_las_transcripciones_habituales_de_zenith_y_gpt) ... ok
+test_admite_los_nombres_personalizados_y_las_dos_llamadas (test_identidad.NombreDeActivacion.test_admite_los_nombres_personalizados_y_las_dos_llamadas) ... ok
+test_no_despierta_por_nombres_parecidos_ni_menciones_en_una_conversacion (test_identidad.NombreDeActivacion.test_no_despierta_por_nombres_parecidos_ni_menciones_en_una_conversacion) ... ok
+test_una_llamada_sin_orden_abre_el_turno (test_identidad.NombreDeActivacion.test_una_llamada_sin_orden_abre_el_turno) ... ok
+test_valida_el_nombre_antes_de_guardarlo (test_identidad.NombreDeActivacion.test_valida_el_nombre_antes_de_guardarlo) ... ok
+test_guarda_el_nombre_y_el_perfil_sin_audio_y_con_permisos_privados (test_identidad.PerfilPersistente.test_guarda_el_nombre_y_el_perfil_sin_audio_y_con_permisos_privados) ... ok
+test_no_hay_escucha_automatica_sin_configuracion (test_identidad.PerfilPersistente.test_no_hay_escucha_automatica_sin_configuracion) ... ok
+test_no_permite_activar_la_escucha_sin_registrar_tres_muestras (test_identidad.PerfilPersistente.test_no_permite_activar_la_escucha_sin_registrar_tres_muestras) ... ok
+test_no_sobrescribe_el_perfil_anterior_si_falla_el_guardado (test_identidad.PerfilPersistente.test_no_sobrescribe_el_perfil_anterior_si_falla_el_guardado) ... ok
+test_un_nombre_de_tipo_incorrecto_no_hace_caer_el_servicio (test_identidad.PerfilPersistente.test_un_nombre_de_tipo_incorrecto_no_hace_caer_el_servicio) ... ok
+test_un_perfil_danado_o_de_otro_modelo_no_habilita_la_escucha (test_identidad.PerfilPersistente.test_un_perfil_danado_o_de_otro_modelo_no_habilita_la_escucha) ... ok
+test_un_perfil_del_metodo_anterior_pide_volver_a_registrar (test_identidad.PerfilPersistente.test_un_perfil_del_metodo_anterior_pide_volver_a_registrar) ... ok
+test_acepta_una_voz_que_coincide_y_rechaza_la_ajena (test_identidad.VerificacionDeHablante.test_acepta_una_voz_que_coincide_y_rechaza_la_ajena) ... ok
+test_el_registro_no_acepta_vectores_invalidos (test_identidad.VerificacionDeHablante.test_el_registro_no_acepta_vectores_invalidos) ... ok
+test_el_registro_rechaza_muestras_de_voces_distintas (test_identidad.VerificacionDeHablante.test_el_registro_rechaza_muestras_de_voces_distintas) ... ok
+test_no_acepta_un_cambio_de_hablante_al_final_de_una_orden_larga (test_identidad.VerificacionDeHablante.test_no_acepta_un_cambio_de_hablante_al_final_de_una_orden_larga) ... ok
+test_no_se_abre_un_modelo_cuya_huella_no_coincide (test_identidad.VerificacionDeHablante.test_no_se_abre_un_modelo_cuya_huella_no_coincide) ... ok
+test_conserva_el_provisional_mientras_confirma_el_audio_final (test_isla.LatenciaDeLaIsla.test_conserva_el_provisional_mientras_confirma_el_audio_final) ... zenith: fin de voz detectado en 2370.104 s
+ok
+test_el_audio_temporal_se_borra_aunque_falle_el_reconocimiento (test_isla.LatenciaDeLaIsla.test_el_audio_temporal_se_borra_aunque_falle_el_reconocimiento) ... zenith: fin de voz detectado en 2370.105 s
+zenith: cierre de captura=0.000 s
+ok
+test_el_ruido_nuevo_no_renueva_el_plazo_de_voz (test_isla.LatenciaDeLaIsla.test_el_ruido_nuevo_no_renueva_el_plazo_de_voz) ... ok
+test_el_texto_provisional_se_publica_sin_lanzar_acciones (test_isla.LatenciaDeLaIsla.test_el_texto_provisional_se_publica_sin_lanzar_acciones) ... ok
+test_la_carga_del_perfil_no_se_pierde_al_cambiar_de_turno (test_isla.LatenciaDeLaIsla.test_la_carga_del_perfil_no_se_pierde_al_cambiar_de_turno) ... ok
+test_la_ruta_manual_no_verifica_la_voz (test_isla.LatenciaDeLaIsla.test_la_ruta_manual_no_verifica_la_voz) ... zenith: fin de voz detectado en 2370.111 s
+zenith: cierre de captura=0.000 s
+ok
+test_los_parciales_no_reabren_la_burbuja_minimizada (test_isla.LatenciaDeLaIsla.test_los_parciales_no_reabren_la_burbuja_minimizada) ... ok
+test_los_resultados_de_turnos_cancelados_no_reabren_la_isla (test_isla.LatenciaDeLaIsla.test_los_resultados_de_turnos_cancelados_no_reabren_la_isla) ... ok
+test_no_reanuda_la_activacion_mientras_esta_hablando (test_isla.LatenciaDeLaIsla.test_no_reanuda_la_activacion_mientras_esta_hablando) ... ok
+test_publica_transcribiendo_sin_cerrar_el_grabador_en_el_hilo_de_interfaz (test_isla.LatenciaDeLaIsla.test_publica_transcribiendo_sin_cerrar_el_grabador_en_el_hilo_de_interfaz) ... zenith: fin de voz detectado en 2370.115 s
+ok
+test_silenciar_antes_de_recibir_una_orden_impide_ejecutarla (test_isla.LatenciaDeLaIsla.test_silenciar_antes_de_recibir_una_orden_impide_ejecutarla) ... ok
+test_sin_audio_nuevo_el_bloque_antiguo_no_alarga_la_escucha (test_isla.LatenciaDeLaIsla.test_sin_audio_nuevo_el_bloque_antiguo_no_alarga_la_escucha) ... ok
+test_una_llamada_manual_sin_peticion_no_se_envia_al_agente (test_isla.LatenciaDeLaIsla.test_una_llamada_manual_sin_peticion_no_se_envia_al_agente) ... ok
+test_una_respuesta_sin_accion_ensena_lo_que_entendio (test_isla.LatenciaDeLaIsla.test_una_respuesta_sin_accion_ensena_lo_que_entendio) ... zenith: acción=2379.119 s; desde fin de voz=2379.119 s
+ok
+test_la_biblioteca_explicita_prevalece_sobre_ambas_instalaciones (test_lanzador.PrioridadDeBibliotecas.test_la_biblioteca_explicita_prevalece_sobre_ambas_instalaciones) ... ok
+test_sin_override_prevalece_la_instalacion_local (test_lanzador.PrioridadDeBibliotecas.test_sin_override_prevalece_la_instalacion_local) ... ok
+test_un_override_inexistente_no_impide_la_instalacion_del_sistema (test_lanzador.PrioridadDeBibliotecas.test_un_override_inexistente_no_impide_la_instalacion_del_sistema) ... ok
+test_con_paleta_dinamica_mandan_sus_papeles (test_paleta.PaletaDesdeElEscritorio.test_con_paleta_dinamica_mandan_sus_papeles) ... ok
+test_en_oscuro_el_respaldo_es_oscuro (test_paleta.PaletaDesdeElEscritorio.test_en_oscuro_el_respaldo_es_oscuro) ... ok
+test_sin_paleta_el_azul_es_el_acento_del_sistema (test_paleta.PaletaDesdeElEscritorio.test_sin_paleta_el_azul_es_el_acento_del_sistema) ... ok
+test_detecta_si_la_fuente_predeterminada_esta_silenciada (test_stt.CapturaDeAudio.test_detecta_si_la_fuente_predeterminada_esta_silenciada) ... ok
+test_pipewire_recibe_el_rol_de_captura (test_stt.CapturaDeAudio.test_pipewire_recibe_el_rol_de_captura) ... [0;93m2026-12-15 00:53:26.230648845 [W:onnxruntime:Default, telemetry_1ds.cc:600 operator()] Failed to persist telemetry device ID; using an in-memory identifier[m
+ok
+test_el_nombre_elegido_se_pasa_como_vocabulario_sin_forzar_la_llamada (test_transcripcion.ConfianzaDelReconocimiento.test_el_nombre_elegido_se_pasa_como_vocabulario_sin_forzar_la_llamada) ... zenith: transcripción=0.000 s; audio=1.00 s; confianza=-0.400
+ok
+test_el_reconocedor_externo_sigue_teniendo_prioridad (test_transcripcion.ConfianzaDelReconocimiento.test_el_reconocedor_externo_sigue_teniendo_prioridad) ... ok
+test_mantiene_las_cinco_alternativas_sin_seis_reintentos_de_temperatura (test_transcripcion.ConfianzaDelReconocimiento.test_mantiene_las_cinco_alternativas_sin_seis_reintentos_de_temperatura) ... zenith: transcripción=0.000 s; audio=1.00 s; confianza=-0.400
+ok
+test_una_orden_dudosa_no_llega_al_ejecutor (test_transcripcion.ConfianzaDelReconocimiento.test_una_orden_dudosa_no_llega_al_ejecutor) ... zenith: transcripción=0.000 s; audio=1.00 s; confianza=-1.250
+ok
+test_el_detector_neuronal_acepta_voz_suave_sin_exigir_el_umbral_de_energia (test_voz.DeteccionDeVoz.test_el_detector_neuronal_acepta_voz_suave_sin_exigir_el_umbral_de_energia) ... ok
+test_el_detector_neuronal_descarta_ruido_aunque_tenga_mucha_energia (test_voz.DeteccionDeVoz.test_el_detector_neuronal_descarta_ruido_aunque_tenga_mucha_energia) ... ok
+test_la_alternativa_por_energia_distingue_silencio_y_voz (test_voz.DeteccionDeVoz.test_la_alternativa_por_energia_distingue_silencio_y_voz) ... ok
+test_la_ventana_no_crece_con_la_duracion_de_la_captura (test_voz.DeteccionDeVoz.test_la_ventana_no_crece_con_la_duracion_de_la_captura) ... ok
+test_la_voz_antigua_de_la_ventana_no_renueva_el_ultimo_instante_de_voz (test_voz.DeteccionDeVoz.test_la_voz_antigua_de_la_ventana_no_renueva_el_ultimo_instante_de_voz) ... ok
+test_silero_recibe_pcm_normalizado_y_completa_su_ultimo_bloque (test_voz.DeteccionDeVoz.test_silero_recibe_pcm_normalizado_y_completa_su_ultimo_bloque) ... ok
+
+======================================================================
+ERROR: test_abre_la_web_que_nombra_sin_consultar_internet (test_agente.ServidorFalso.test_abre_la_web_que_nombra_sin_consultar_internet)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/eve/Descargas/BookOS/bookos-ai/assistant/tests/test_agente.py", line 49, in setUp
+    self.servidor = ThreadingHTTPServer(("127.0.0.1", 0), Manejador)
+                    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.14/socketserver.py", line 453, in __init__
+    self.socket = socket.socket(self.address_family,
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+                                self.socket_type)
+                                ^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.14/socket.py", line 236, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_argumentos_que_no_son_json_no_rompen_el_bucle (test_agente.ServidorFalso.test_argumentos_que_no_son_json_no_rompen_el_bucle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/eve/Descargas/BookOS/bookos-ai/assistant/tests/test_agente.py", line 49, in setUp
+    self.servidor = ThreadingHTTPServer(("127.0.0.1", 0), Manejador)
+                    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.14/socketserver.py", line 453, in __init__
+    self.socket = socket.socket(self.address_family,
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+                                self.socket_type)
+                                ^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.14/socket.py", line 236, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_no_ofrece_herramientas_de_red (test_agente.ServidorFalso.test_no_ofrece_herramientas_de_red)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/eve/Descargas/BookOS/bookos-ai/assistant/tests/test_agente.py", line 49, in setUp
+    self.servidor = ThreadingHTTPServer(("127.0.0.1", 0), Manejador)
+                    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.14/socketserver.py", line 453, in __init__
+    self.socket = socket.socket(self.address_family,
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+                                self.socket_type)
+                                ^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.14/socket.py", line 236, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_para_tras_el_maximo_de_pasos (test_agente.ServidorFalso.test_para_tras_el_maximo_de_pasos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/eve/Descargas/BookOS/bookos-ai/assistant/tests/test_agente.py", line 49, in setUp
+    self.servidor = ThreadingHTTPServer(("127.0.0.1", 0), Manejador)
+                    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.14/socketserver.py", line 453, in __init__
+    self.socket = socket.socket(self.address_family,
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+                                self.socket_type)
+                                ^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.14/socket.py", line 236, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_si_todo_sale_bien_no_pide_una_segunda_respuesta (test_agente.ServidorFalso.test_si_todo_sale_bien_no_pide_una_segunda_respuesta)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/eve/Descargas/BookOS/bookos-ai/assistant/tests/test_agente.py", line 49, in setUp
+    self.servidor = ThreadingHTTPServer(("127.0.0.1", 0), Manejador)
+                    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.14/socketserver.py", line 453, in __init__
+    self.socket = socket.socket(self.address_family,
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+                                self.socket_type)
+                                ^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.14/socket.py", line 236, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_si_una_accion_falla_vuelve_al_modelo (test_agente.ServidorFalso.test_si_una_accion_falla_vuelve_al_modelo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/eve/Descargas/BookOS/bookos-ai/assistant/tests/test_agente.py", line 49, in setUp
+    self.servidor = ThreadingHTTPServer(("127.0.0.1", 0), Manejador)
+                    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.14/socketserver.py", line 453, in __init__
+    self.socket = socket.socket(self.address_family,
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+                                self.socket_type)
+                                ^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.14/socket.py", line 236, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+FAIL: test_el_primer_atajo_abre_la_configuracion_sin_capturar_audio (test_arranque.ArranqueDelAsistente.test_el_primer_atajo_abre_la_configuracion_sin_capturar_audio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/eve/Descargas/BookOS/bookos-ai/assistant/tests/test_arranque.py", line 69, in test_el_primer_atajo_abre_la_configuracion_sin_capturar_audio
+    self.assertEqual(resultado.returncode, 0, resultado.stdout + resultado.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : no se pudo crear el canal local: QLocalServer::listen: Unknown error 1
+Traceback (most recent call last):
+  File "<string>", line 48, in <module>
+    assert resultado == 0 and not errores, errores
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: []
+
+
+----------------------------------------------------------------------
+Ran 165 tests in 1.720s
+
+FAILED (failures=1, errors=6)

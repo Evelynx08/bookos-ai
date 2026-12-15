@@ -1,0 +1,38 @@
+Evidencias en /home/eve/Descargas/BookOS/bookos-ai/zenith-lm/docs/mediciones/ejecuciones/20261215-020836-RgH0XknS
+Midiendo arranque_y_mediciones.
+Midiendo vulkan.
+Midiendo plantilla_chat.
+zenith: agente, paso 1=2.291 s
+zenith: agente, paso 1=0.590 s
+zenith: agente, paso 1=1.104 s
+zenith: agente, paso 1=1.027 s
+zenith: agente, paso 1=0.600 s
+zenith: agente, paso 1=0.947 s
+zenith: agente, paso 1=0.565 s
+zenith: agente, paso 1=0.611 s
+zenith: agente, paso 1=0.549 s
+Midiendo compactacion_explicita.
+Midiendo compactacion_automatica.
+Midiendo compactacion_dos_turnos_protegidos.
+Midiendo banco.
+reglas/ca: 39/129
+reglas/en: 39/129
+reglas/es: 72/129
+modelo/ca: 86/129
+modelo/en: 94/129
+modelo/es: 87/129
+sistema/ca: 81/129
+sistema/en: 91/129
+sistema/es: 88/129
+Midiendo mismo_motor.
+C1 · acreditado
+C2 · acreditado
+C3 · acreditado
+C4 · acreditado
+C5 · acreditado
+C6 · acreditado
+C7 · acreditado
+C8 · acreditado
+C9 · acreditado
+Arranques independientes acreditados · 20/20
+Ciclo 0 acreditado

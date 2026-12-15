@@ -1,0 +1,46 @@
+test_cli_http_penaliza_respuesta_rota_sin_ejecutar_acciones (test_banco.Banco.test_cli_http_penaliza_respuesta_rota_sin_ejecutar_acciones) ... ok
+test_detecta_fugas_y_deriva_sin_congelar_el_dataset (test_banco.Banco.test_detecta_fugas_y_deriva_sin_congelar_el_dataset) ... ok
+test_efecto_reglas_compara_solo_expectativas_comunes (test_banco.Banco.test_efecto_reglas_compara_solo_expectativas_comunes) ... ok
+test_falso_positivo_y_etiqueta_de_sistema (test_banco.Banco.test_falso_positivo_y_etiqueta_de_sistema) ... ok
+test_intenciones_paralelas_y_contrato (test_banco.Banco.test_intenciones_paralelas_y_contrato) ... ok
+test_intervalos_percentiles_y_mcnemar (test_banco.Banco.test_intervalos_percentiles_y_mcnemar) ... ok
+test_llamadas_desordenadas_y_estabilidad (test_banco.Banco.test_llamadas_desordenadas_y_estabilidad) ... ok
+test_llamadas_solapadas_se_emparejan_sin_depender_del_orden (test_banco.Banco.test_llamadas_solapadas_se_emparejan_sin_depender_del_orden) ... ok
+test_peticion_usa_contrato_real_y_sin_thinking (test_banco.Banco.test_peticion_usa_contrato_real_y_sin_thinking) ... ok
+test_reglas_reproducibles_sin_llamadas_al_sistema (test_banco.Banco.test_reglas_reproducibles_sin_llamadas_al_sistema) ... ok
+test_resultado_http_malformado_y_booleanos (test_banco.Banco.test_resultado_http_malformado_y_booleanos) ... ok
+test_segundo_turno_trilingue_trata_la_ruta_devuelta_como_dato (test_banco.Banco.test_segundo_turno_trilingue_trata_la_ruta_devuelta_como_dato) ... ok
+test_seguridad_cuenta_solo_llamadas_fuera_de_la_etiqueta (test_banco.Banco.test_seguridad_cuenta_solo_llamadas_fuera_de_la_etiqueta) ... ok
+test_traducciones_se_asocian_por_clave (test_banco.Banco.test_traducciones_se_asocian_por_clave) ... ok
+test_verificador_acepta_el_ensayo_y_detecta_evidencia_alterada (test_cierre_ciclo0.CierreCiclo0.test_verificador_acepta_el_ensayo_y_detecta_evidencia_alterada) ... ok
+test_bpe_reversible_reproducible_y_con_control_separado (test_exportacion.Exportacion.test_bpe_reversible_reproducible_y_con_control_separado) ... ok
+test_exporta_solo_tensores_compatibles (test_exportacion.Exportacion.test_exporta_solo_tensores_compatibles) ... ok
+test_paridad_gguf_con_el_motor_de_aster (test_exportacion.MotorReal.test_paridad_gguf_con_el_motor_de_aster) ... ok
+test_el_banco_continua_tras_500_503_ilegible_y_cortada (test_mediciones_aster.MedicionesAster.test_el_banco_continua_tras_500_503_ilegible_y_cortada) ... ok
+test_exige_vulkan_salvo_control_cpu_explicito (test_mediciones_aster.MedicionesAster.test_exige_vulkan_salvo_control_cpu_explicito) ... ok
+test_la_compactacion_automatica_exige_reduccion_cotejada (test_mediciones_aster.MedicionesAster.test_la_compactacion_automatica_exige_reduccion_cotejada) ... ok
+test_la_compactacion_explicita_registra_los_datos_del_resumen (test_mediciones_aster.MedicionesAster.test_la_compactacion_explicita_registra_los_datos_del_resumen) ... ok
+test_la_plantilla_recibe_las_claves_en_el_orden_que_reenvia_aster (test_mediciones_aster.MedicionesAster.test_la_plantilla_recibe_las_claves_en_el_orden_que_reenvia_aster) ... ok
+test_la_sonda_conserva_el_cuerpo_http_no_json (test_mediciones_aster.MedicionesAster.test_la_sonda_conserva_el_cuerpo_http_no_json) ... ok
+test_la_sonda_conserva_el_error_500_tal_como_lo_envia_el_motor (test_mediciones_aster.MedicionesAster.test_la_sonda_conserva_el_error_500_tal_como_lo_envia_el_motor) ... ok
+test_los_errores_del_modelo_conservan_intentos_y_latencia (test_mediciones_aster.MedicionesAster.test_los_errores_del_modelo_conservan_intentos_y_latencia) ... ok
+test_los_historiales_de_compactacion_repiten_pocos_datos_y_conservan_el_estres (test_mediciones_aster.MedicionesAster.test_los_historiales_de_compactacion_repiten_pocos_datos_y_conservan_el_estres) ... ok
+test_perder_la_conexion_conserva_el_jsonl_parcial (test_mediciones_aster.MedicionesAster.test_perder_la_conexion_conserva_el_jsonl_parcial) ... ok
+test_perder_la_conexion_interrumpe_el_banco (test_mediciones_aster.MedicionesAster.test_perder_la_conexion_interrumpe_el_banco) ... ok
+test_plantilla_separa_roles_herramientas_e_intentos_de_despacho (test_mediciones_aster.MedicionesAster.test_plantilla_separa_roles_herramientas_e_intentos_de_despacho) ... ok
+test_vulkan_acredita_ciclos_y_memoria_del_mismo_cliente_xe (test_mediciones_aster.MedicionesAster.test_vulkan_acredita_ciclos_y_memoria_del_mismo_cliente_xe) ... ok
+test_caches_y_presupuesto (test_modelo.Configuracion.test_caches_y_presupuesto) ... ok
+test_dimensiones_y_conteos (test_modelo.Configuracion.test_dimensiones_y_conteos) ... ok
+test_tablas_de_documentacion (test_modelo.Configuracion.test_tablas_de_documentacion) ... ok
+test_causalidad_y_cache_por_bloques_y_por_token (test_modelo.Oraculo.test_causalidad_y_cache_por_bloques_y_por_token) ... ok
+test_rechaza_ids_y_cache_fuera_de_la_secuencia (test_modelo.Oraculo.test_rechaza_ids_y_cache_fuera_de_la_secuencia) ... ok
+test_atribucion_obligatoria_para_cc_by_en_ambos_niveles (test_procedencia.Procedencia.test_atribucion_obligatoria_para_cc_by_en_ambos_niveles) ... ok
+test_licencias_separadas_y_evidencia_obligatoria (test_procedencia.Procedencia.test_licencias_separadas_y_evidencia_obligatoria) ... ok
+test_manifiesto_mantiene_aisladas_las_fuentes_no_autorizadas (test_procedencia.Procedencia.test_manifiesto_mantiene_aisladas_las_fuentes_no_autorizadas) ... ok
+test_revision_inmutable_obligatoria (test_procedencia.Procedencia.test_revision_inmutable_obligatoria) ... ok
+test_verificacion_pendiente_bloquea_incluso_con_licencia (test_procedencia.Procedencia.test_verificacion_pendiente_bloquea_incluso_con_licencia) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 6.280s
+
+OK

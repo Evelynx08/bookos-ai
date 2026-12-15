@@ -1,0 +1,62 @@
+[
+  {
+    "id": "bookos-acciones-existentes",
+    "estado": "rechazada",
+    "motivo": "Falta verificar el alcance o los derechos del lote"
+  },
+  {
+    "id": "fineweb-2-es-ca",
+    "estado": "requiere_decision",
+    "motivo": "La ficha de colección no acredita los derechos de cada página"
+  },
+  {
+    "id": "catalog-completo",
+    "estado": "rechazada",
+    "motivo": "Licencia de colección fuera de la política"
+  },
+  {
+    "id": "catalog-dogc-ca",
+    "estado": "apta",
+    "motivo": "Licencias y evidencia declaradas conforme a la política"
+  },
+  {
+    "id": "catalog-dogv-ca",
+    "estado": "apta",
+    "motivo": "Licencias y evidencia declaradas conforme a la política"
+  },
+  {
+    "id": "catalog-les-corts-ca",
+    "estado": "apta",
+    "motivo": "Licencias y evidencia declaradas conforme a la política"
+  },
+  {
+    "id": "alia-dogv-es",
+    "estado": "apta",
+    "motivo": "Licencias y evidencia declaradas conforme a la política"
+  },
+  {
+    "id": "lexboe-es",
+    "estado": "rechazada",
+    "motivo": "Falta verificar el alcance o los derechos del lote"
+  },
+  {
+    "id": "carpentries-shell-en",
+    "estado": "apta",
+    "motivo": "Licencias y evidencia declaradas conforme a la política"
+  },
+  {
+    "id": "pressbooks-en",
+    "estado": "rechazada",
+    "motivo": "Licencia de colección fuera de la política"
+  },
+  {
+    "id": "pg19-en",
+    "estado": "rechazada",
+    "motivo": "Licencia del contenido fuera de la política o sin acreditar"
+  },
+  {
+    "id": "wikipedia-es-ca-en",
+    "estado": "rechazada",
+    "motivo": "Licencia de colección fuera de la política"
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "fecha": "2026-12-15T01:20:28.158054+01:00",
+  "huella_codigo": "fe3005b4878e8bf1dcf50df47c060515bb9301c3e79ca48a8f71b5a45f99d879",
+  "plantilla_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+  "umbral_tokens": 1824,
+  "pico_rss_kib": 1852644,
+  "metodo": "Mensajes de medir_compactacion, plantilla Jinja del GGUF local y tokenizador libllama. HTTP simulado sin generación.",
+  "muestras": {
+    "explicita": {
+      "tokens_historial": 875,
+      "turnos_antiguos": 1,
+      "tokens_max_mensaje_antiguo": 797
+    },
+    "automatica": {
+      "tokens_historial": 2637,
+      "turnos_antiguos": 12,
+      "tokens_max_mensaje_antiguo": 207
+    }
+  }
+}

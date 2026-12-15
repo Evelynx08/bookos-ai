@@ -1,0 +1,9 @@
+alcance	idiomas	caso_o_muestra	comprobacion	hallazgo
+ortografía	es,ca,en	99 difíciles por idioma	Inicio en mayúscula y final en .!?	ES 2 y 3. CA 94 y 94. EN 94 y 94. Las comparaciones mezclan idioma y ortografía.
+contrato	ca,en	Aplicaciones	Claves y argumentos paralelos	Las etiquetas conservan los alias del producto en castellano, como calculadora y ajustes. El resultado depende del contrato además de la comprensión.
+semántica	es,ca,en	dificil-070 / dificil-085	Comparación de alternativas	La frase del avión exige activar el modo avión. La del cine admite abstención. Revisar la diferencia de intención antes de usar las puntuaciones como puerta de publicación.
+registro	es,ca,en	dificil-019	Comparación de formulaciones	«bajale volumen» pasa a «Abaixa el volum.» y «Lower the volume.». Se pierde el registro coloquial.
+independencia	es,ca	dificil-082	Identidad literal	«activa el blutú» es idéntica en ES y CA.
+equivalencia	es,ca,en	nada-021	Comparación del posesivo	«El company» omite el posesivo de ES y EN. Revisar «El meu company».
+naturalidad	ca	nada-023	Formulación candidata para revisión humana	«Trauré el mode avió jo mateix».
+variedad	en	Varias frases	Léxico regional	Conviven «Mum», «trainers» y «colours» con «airplane mode».
