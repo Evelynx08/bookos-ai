@@ -17,7 +17,7 @@ import torch
 
 from zenith_lm import referencia
 from zenith_lm.configuracion import ConfigZenith, presupuesto_entrenamiento
-from zenith_lm.diseno import BRAZOS, recuento
+from zenith_lm.diseno import BRAZOS, GEOMETRIAS, ajustar_candidato, recuento
 from zenith_lm.exportar_gguf import exportar
 from zenith_lm.modelo import ZenithModelo, _canon, _conv_causal
 
@@ -254,9 +254,15 @@ class Configuracion(unittest.TestCase):
                         # Variantes que calculan lo mismo que C0 pero no serían `es_c0`.
                         dict(periodo_global=1, ventana=3), dict(ventana=16, periodo_global=2),
                         dict(periodo_global=5, nope_global=True), dict(atencion_cada=1),
-                        dict(atencion_cada=2, periodo_global=2, ventana=3)):
+                        dict(atencion_cada=2, periodo_global=2, ventana=3),
+                        # Con 4 capas y periodo 5 ninguna es global: NoPE no actúa y el brazo sería SWA puro,
+                        # aunque `ventana > 0` haga pasar la comprobación de coherencia con `periodo_global`.
+                        dict(periodo_global=5, ventana=3, nope_global=True)):
             with self.subTest(cambios=cambios), self.assertRaises(ValueError):
                 config(**cambios)
+        # Borde válido: periodo == capas deja exactamente una capa global (la última).
+        cfg = config(periodo_global=4, ventana=3, nope_global=True)
+        self.assertEqual([cfg.capa_global(i) for i in range(4)], [False, False, False, True])
 
     def test_estructura_de_las_capas(self):
         cfg = config(periodo_global=2, ventana=3)
@@ -284,6 +290,20 @@ class Recuentos(unittest.TestCase):
             with self.subTest(brazo=nombre):
                 cfg = config(**{**cambios, "ventana": min(cambios.get("ventana", 0), 8)})
                 # La independencia real está en el oráculo; aquí se contrasta el recuento con `formas()`.
+                self.assertEqual(recuento(cfg).total, cfg.parametros())
+
+    def test_el_modulo_en_meta_tiene_los_parametros_que_dice_el_recuento(self):
+        # En `meta` no se reserva memoria, así que sirve para las 125M. Es en parte tautológica:
+        # `__init__` crea los parámetros desde `formas()`. Solo detecta claves duplicadas o perdidas en
+        # `_clave` y tensores que el módulo añada por su cuenta; la independencia real es de `recuento()`.
+        candidatos = {f"{g}/{b}": ajustar_candidato(control, **variante)[0]
+                      for g, control in GEOMETRIAS.items() for b, variante in BRAZOS.items()}
+        candidatos.update({f"variante/{n}": config(**c) for n, c in VARIANTES.items()})
+        self.assertEqual(len(candidatos), len(GEOMETRIAS) * len(BRAZOS) + len(VARIANTES))
+        for nombre, cfg in candidatos.items():
+            with self.subTest(brazo=nombre):
+                modelo = ZenithModelo(cfg, dispositivo="meta")
+                self.assertEqual(sum(p.numel() for p in modelo.parameters()), recuento(cfg).total)
                 self.assertEqual(recuento(cfg).total, cfg.parametros())
 
     def test_un_mezclador_convolucional_tiene_la_cifra_esperada(self):

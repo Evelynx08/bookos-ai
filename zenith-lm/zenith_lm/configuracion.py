@@ -56,7 +56,9 @@ class ConfigZenith:
             raise ValueError("periodo_global exige ventana o nope_global, y a la inversa")
         if self.ventana > 0 and (self.periodo_global == 1 or self.ventana >= self.contexto):
             raise ValueError("La ventana no recorta nada: todas las capas son globales o ventana >= contexto")
-        if self.nope_global and self.ventana == 0 and self.periodo_global > self.capas:
+        # Sin `ventana == 0`: con ventana > 0 y periodo > capas la comprobación de coherencia de arriba
+        # pasa, pero NoPE no tiene capa a la que aplicarse y el brazo sería SWA puro con otro nombre.
+        if self.nope_global and self.periodo_global > self.capas:
             raise ValueError("nope_global sin capas globales no hace nada")
         if self.atencion_cada > 0 and (self.periodo_global > 0):
             raise ValueError("C5 (atencion_cada) no se combina con SWA ni NoPE")

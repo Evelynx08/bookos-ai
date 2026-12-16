@@ -41,9 +41,13 @@ Cada brazo añade un solo factor a C0, con los mismos tensores de C0 más los qu
 Con `periodo_global=4` la capa `i` es global si `(i+1) % 4 == 0` (3 locales : 1 global). En el brazo
 solo NoPE no hay capas locales: las no globales son atención completa con RoPE.
 
-Cada fila se verifica contra el módulo: `tests/test_diseno.py` instancia el candidato ajustado y
-comprueba que `formas()`, el recuento independiente y la suma de parámetros de `ZenithModelo`
-(en `meta`) coinciden, y que el total queda en ±0,5 % y el no-embedding en ±1 % del control.
+Cada fila se verifica en dos pruebas. `tests/test_diseno.py` (sin torch) comprueba que `formas()` y el
+recuento independiente coinciden y que el total queda en ±0,5 % y el no-embedding en ±1 % del control.
+`tests/test_variantes.py::Recuentos` instancia `ZenithModelo(cfg, dispositivo="meta")` para las 24 filas
+y las 9 variantes pequeñas, y comprueba que la suma de `numel` de sus parámetros es el recuento. Esta
+segunda es en parte tautológica, porque el módulo crea sus parámetros desde `formas()`: solo detecta
+claves duplicadas o perdidas y tensores que el módulo añada por su cuenta. La independencia real está
+en `recuento()`.
 
 | Geometría | Brazo | d_ff | Total | Desv. total | Desv. sin embedding | Cambio de d_ff |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
