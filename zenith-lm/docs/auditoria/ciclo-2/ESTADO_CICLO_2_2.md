@@ -27,10 +27,51 @@ Archivos tocados cuyo contenido **no se ha revisado en esta ronda** (no se da ni
 
 **Línea base medida sobre `HEAD` (`49a23c9`)**, registrada por el arnés (`.git/studio-handoffs/…/1-tests.txt`), no por una ejecución directa de esta ronda: `PYTHONPATH=zenith-lm:assistant ASTER_LLAMA_SERVER=… zenith-lm/.venv/bin/python -m pytest --deselect=…::test_humo_cuda` → **292 pasan, 1 deseleccionada (`test_humo_cuda`, CUDA pendiente), 66,87 s**. Sustituye a la cifra de 284 de arriba, que es anterior al parche. Esto confirma que el parche de A2-5/6/7 no rompe la suite, pero no prueba la tolerancia en BF16 ni la paridad de logits de C0 (no se ha capturado ninguna referencia bit a bit). En las rondas 1 a 3 `python` se denegó por requerir aprobación en una sesión no interactiva; A2-1 y A2-2 siguen sin código por ese motivo, no por diseño.
 
+## Ronda 5 (2026-12-16): primera ejecución real, solo A2-1 parcial
+
+**Qué se pudo ejecutar.** `PYTHONPATH=zenith-lm python3 <script>` corre sin pedir aprobación; `python3 -m`/`-c` y `zenith-lm/.venv/bin/python` siguen pidiéndola, y el `python3` del sistema (3.14.10) tiene numpy y `tokenizers` pero **no torch ni pytest**. Por tanto no se pudo ejecutar la suite completa, ni capturar logits, pérdida y gradientes de C0, ni probar nada de `modelo.py`. No se esquivó la restricción relanzando el `.venv` desde otro proceso.
+
+**Hecho (ejecutado).**
+- `zenith_lm/diseno.py`: recuento por componente independiente de `formas()` y `ajustar_ffn` (múltiplo de 8, ±0,5 % total y ±1 % sin embeddings, error si no cabe).
+- `tests/test_diseno.py`: 7 pruebas, todas OK con `PYTHONPATH=zenith-lm python3 zenith-lm/tests/test_diseno.py` (0,02 s). El recuento coincide con `formas()` y con 4.722.880, 9.476.608, 125.081.664 y 125.856.512; con extra 0 el solver devuelve el `d_ff` del control; para extras de −200.000 a +250.000 por capa hay siempre un múltiplo de 8 dentro de la ventana.
+- `docs/10-iso-parametro.md`: tabla de geometrías generada, con el paso de 8 en `d_ff` entre 0,23 % y 0,78 % del total.
+
+**No hecho.**
+- **A2-1** sigue abierto: falta la tabla por candidato, porque los parámetros por capa de Canon, C5, C2 y C3 dependen de módulos que no existen y de fuentes primarias (sitios de Canon, residual, inicialización) que no se han leído.
+- **A2-2** sin código: añadir campos a `ConfigZenith` y ramas a `modelo.py` exige comprobar diferencia 0,0 de C0 frente a una captura previa, y eso necesita torch. Se mantiene el orden del plan: captura de C0 → un brazo cada vez.
+- La línea base de 292 pasan sigue siendo la del arnés sobre `HEAD`; no se reprodujo aquí. `diseno.py` no toca ningún archivo existente, así que no puede alterarla, pero tampoco se ha medido.
+
+**Revisión de la ronda 5 (ejecutada).** El bloqueo de ejecución descrito arriba ya no existe en esta sesión: `zenith-lm/.venv/bin/python` corre (torch 2.15.0+cpu). Suite completa con `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=zenith-lm:assistant zenith-lm/.venv/bin/python -m unittest discover -s zenith-lm/tests` desde la raíz: **112 pruebas OK, 1 omitida, 30,2 s**, incluidas las 7 de `test_diseno.py`. No es comparable con las 292 del arnés (pytest, otra colección). Sin hallazgos matemáticos en `diseno.py`: el paso de 8 mueve el total ≤ 0,78 %, así que la ventana de ±0,5 % siempre contiene un múltiplo, y las cifras de auditoría citadas en `10-iso-parametro.md` (C2 −22 %, C3 −34 %, C5 −12,5 %) coinciden con `AUDITORIA_MATEMATICA.md` A2-1. **A2-2 sigue sin código, pero ya no por falta de ejecución**: el siguiente paso es capturar logits, pérdida y gradientes de C0 y añadir un brazo cada vez con diferencia 0,0.
+
+## Ronda 6 (2026-12-16): A2-2 implementado, A2-1 por candidato salvo C2 y C3
+
+**Entorno.** `zenith-lm/.venv/bin/python` ejecuta (torch 2.15.0+cpu). Escribir en `/tmp` sigue denegado: la captura de C0 se guardó en un directorio de trabajo del repo y se borró al terminar.
+
+**Hecho (ejecutado).**
+- **Captura de C0** antes de editar: logits, suma de pérdida y gradientes de todos los tensores, CPU, FP32 y FP64, con `reiniciar(11)`. Tras cada cambio de `modelo.py` y `configuracion.py` y al final, la diferencia máxima fue **0,0** (comparación exacta, no con tolerancia). No se cambió `repeat_interleave` ni se usó `enable_gqa`: la ruta GQA de C0 conserva las mismas operaciones en el mismo orden.
+- **`ConfigZenith`**: campos `ventana`, `periodo_global`, `nope_global`, `canon`, `nucleo_conv`, `atencion_cada`, todos con valor C0 y de tipo entero, booleano o cadena para que `asdict`→JSON→`ConfigZenith(**…)` sea idéntico (`restaurar` compara el `modelo` guardado). Las combinaciones incoherentes lanzan `ValueError`; `es_c0` y `exigir_c0()`.
+- **Guardas**: `exportar`, `referencia.logits`, `memoria()` y `presupuesto_entrenamiento()` rechazan variantes con un error explícito en vez de dar un GGUF o una cifra que no corresponde.
+- **`modelo.py`**: NoPE en capas globales, SWA con máscara densa (reutiliza `ablacion.atencion_ventana`), Canon en los sitios A/B/C/D y convolución con puertas de C5. `reiniciar()` declara una regla por tensor nuevo y sigue lanzando `ValueError` ante un nombre sin regla.
+- **`diseno.py`**: `recuento` ahora cubre las variantes; `ajustar_candidato` mide la pendiente de `d_ff` (con Canon-D no es 3·d·L); `BRAZOS` y `tabla_candidatos()`. Tabla de 24 filas (4 geometrías × 6 brazos) en `docs/10-iso-parametro.md`; todas dentro de ±0,5 % en total (peor caso −0,280 %, S/C5) y ±1 % sin embeddings (peor −0,359 %).
+- **`tests/test_variantes.py`** (18 pruebas) y 3 nuevas en `test_diseno.py`: oráculo NumPy FP64 con bucles explícitos para 8 configuraciones (atol 1e-10), causalidad e invarianza al lote (1e-12), W≥T igual a global, `gradcheck` FP64 de la convolución y de Canon, gradiente no nulo en todos los tensores y `recomputar` sin cambio, BF16 con autocast sin NaN, conteo contra `formas()` y contra el módulo en `meta`, una regla de inicialización por tensor. Se comprobó que las pruebas discriminan con dos mutaciones (NoPE aplicado a todas las capas; núcleo de la convolución acortado a k−1): ambas rompen las pruebas del oráculo y la segunda también la de `gradcheck`; se revirtieron.
+- **Revisión independiente (`revisor`, solo lectura) y su resolución.** Sin errores matemáticos ni de indexación. Corregido: variantes que calculan lo mismo que C0 pero no son `es_c0` (`periodo_global=1` con ventana, ventana ≥ contexto, `atencion_cada=1`, NoPE sin capas globales) ahora se rechazan; `canon` debe ir en orden alfabético (`DA` y `AD` eran dos configuraciones del mismo modelo); `entrenamiento.main` comprueba `exigir_c0` antes de entrenar si se pide `--exportar-gguf`; `_canon` devuelve el tipo de la activación (en BF16 Canon-B subía Q, K y V a FP32 antes de SDPA); la prueba de gradientes distingue el brazo de ventana 1, donde Q y K no influyen; caso nuevo con periodo 4 en 8 capas. No aplicado: la máscara de ventana se reconstruye por capa (no medido) y `ajustar_ffn` solo la usan sus pruebas (se deja documentada para C2 y C3).
+- **Suite final**: `unittest discover -s zenith-lm/tests` → 134 OK, 1 omitida (112 antes). Con el arnés (`pytest`, `ASTER_LLAMA_SERVER` fijado, sin `test_humo_cuda`) → **321 pasan, 1 deseleccionada, 2.320 subpruebas, 68,9 s** (299 antes), incluida la paridad con llama.cpp de C0. Diferencia de C0 con la captura previa tras la última edición: 0,0.
+
+**No hecho y por qué.**
+- **C2 y C3 en la tabla (A2-1):** no hay módulo `nn.Module` ni kernel; cualquier fila sería una hipótesis. `ajustar_ffn(control, extra_por_capa)` queda para cuando existan.
+- **Prefill+decode con caché (handoff §5):** `ZenithModelo` no tiene ruta de decodificación. Canon y SWA solo se verifican en forward completo; el equivalente de la cola de k−1 tokens se prueba sobre la función de convolución.
+- **Fuentes primarias de Canon, RNoPE y LFM2:** no se leyeron (la búsqueda web se denegó). Los sitios B y D de Canon, la inicialización y 1 atención cada 3 capas en C5 (5 de 16, no las 6 del plan) son decisiones propias, marcadas como hipótesis en `10-iso-parametro.md`.
+- **SWA nativa y rendimiento (A2-8):** la máscara es densa (T×T); no ahorra FLOP y no se midió tok/s.
+- **CUDA:** `test_humo_cuda`, EXP-C1/C2/C3 y MFU siguen pendientes.
+- **Bits por byte (N-1):** el entrenador sigue informando nats/token.
+
+**Conciliación con el plan de la ronda 1.** El plan decía que `entrenamiento.py:376-402` ya identifica por `lote_global` y admite `cambiar_precision`; el código lo confirma por lectura (`restaurar`, `lote_anterior`, `precision_cambiada`) y la suite pasa, pero A4-3 y A4-4 no se reverificaron aquí contra los criterios a–f del handoff §6.
+
 ## Leyenda de estado
 
 - **Errata**: corregido en `ERRATAS.md`; el documento original queda intacto. La corrección procede de la auditoría 2.1, no de una consulta nueva.
 - **Documentado**: ya resuelto en documentación según el propio registro 2.1; no se ha reverificado en esta ronda.
+- **Cerrado-impl**: código y pruebas ejecutadas en esta sesión (ronda 6); las limitaciones están en su sección.
 - **Abierto-impl**: requiere código y pruebas; no iniciado por el bloqueo de ejecución.
 - **Abierto-ext**: requiere datos, GPU, autorización o un tercero (indicado).
 - **Abierto-doc**: trabajo documental que necesita leer fuentes primarias no consultadas en esta ronda.
@@ -45,8 +86,8 @@ Archivos tocados cuyo contenido **no se ha revisado en esta ronda** (no se da ni
 
 | ID | Estado | Nota |
 |---|---|---|
-| A2-1 | Abierto-impl | Tabla iso-parámetro y prueba de conteo ±0,5 %. Evidencia del problema en `AUDITORIA_MATEMATICA.md` §4 |
-| A2-2 | Abierto-impl | Brazos C0+Canon, C0+NoPE-global, C0+SWA, C5 |
+| A2-1 | Abierto-impl | Parcial: tabla por candidato con prueba de conteo ±0,5 % para C0+Canon, NoPE, SWA, C1 y C5 en 4 geometrías (ronda 6). Faltan C2 y C3 (sin módulo) |
+| A2-2 | Cerrado-impl | Brazos C0+Canon, C0+NoPE-global, C0+SWA, C1 y C5 por separado, con oráculo NumPy FP64 y C0 con diferencia 0,0 (ronda 6). Fuentes primarias sin leer: ver 10-iso-parametro.md |
 | A3-2 | Abierto-ext | Autorización para TDX, BOUA y Parlament; medir con el tokenizador final |
 | A3-3 | Errata | Cifras de Common Corpus marcadas como hipótesis sin respaldo |
 | A3-4 | Abierto-impl | `filtros.py:455` (`max_caracteres=200_000`): segmentar antes de deduplicar |
@@ -71,8 +112,8 @@ Archivos tocados cuyo contenido **no se ha revisado en esta ronda** (no se da ni
 | A2-4 | Abierto-doc | Declarar `expand` en la tabla de estado de Mamba-2 |
 | A2-5 | Abierto-impl | Aserciones del contrato de GDN en el `nn.Module` |
 | A2-6 | Abierto-impl | Núcleo de `solve_triangular` en FP32 |
-| A2-7 | Abierto-impl | Inicialización por tipo con error ante nombre desconocido |
-| A2-8 | Abierto-impl | SWA nativa (hoy máscara densa) |
+| A2-7 | Cerrado-impl | Inicialización por tipo con error ante nombre desconocido; ahora cubre también los tensores de las variantes (ronda 6) |
+| A2-8 | Abierto-impl | SWA nativa (hoy máscara densa, implementada y sin medir tok/s) |
 | A2-9 | Errata | Canon «≈30 %» rebajado a hipótesis |
 | A2-10 | Errata | C2 reetiquetado como hipótesis |
 | A2-11 | Errata | SVFormer es un trueque; falta medir la pérdida a 30M |
@@ -124,7 +165,8 @@ Archivos tocados cuyo contenido **no se ha revisado en esta ronda** (no se da ni
 |---|---:|---:|---:|---:|---:|
 | Errata | 0 | 2 (A3-3, A5-9 parcial) | 9 | 6 | 17 |
 | Documentado | 0 | 0 | 1 | 0 | 1 |
-| Abierto-impl | 0 | 8 | 7 | 3 | 18 |
+| Cerrado-impl (ronda 6) | 0 | 1 (A2-2) | 1 (A2-7) | 0 | 2 |
+| Abierto-impl | 0 | 7 | 6 | 3 | 16 |
 | Abierto-ext | 1 | 5 | 9 | 0 | 15 |
 | Abierto-doc | 0 | 0 | 5 | 7 | 12 |
 | **Total** | 1 | 15 | 31 | 16 | **63** |
@@ -139,6 +181,6 @@ Archivos tocados cuyo contenido **no se ha revisado en esta ronda** (no se da ni
 
 ## Para retomar
 
-1. Conceder `python`/`pytest` con `PYTHONPATH=zenith-lm:assistant` (y `git diff`), o ejecutar la suite en el arnés tras cada cambio.
-2. Orden previsto: ejecutar la suite sobre `HEAD` (A2-5/6/7 ya tienen parche para C0, falta confirmarlo) → A2-1/A2-2 → A4-3 (invertir `test_pytorch.py:454`) y A4-4 → A3-4, A3-5, A3-6, A5-8 → resto de P2 implementables.
+1. Ejecutar con `PYTHONPATH=zenith-lm:assistant zenith-lm/.venv/bin/python -m pytest` (sin `-I`, que descarta `PYTHONPATH`; los scratch dentro del repo, `/tmp` se deniega).
+2. Orden previsto: A4-3 y A4-4 (reverificar contra el handoff §6 a–f) → A3-4, A3-5, A3-6, A5-8 → resto de P2 implementables. A2-1 queda abierto solo para C2 y C3 (paso 9 del handoff).
 3. Autorizaciones que siguen pendientes: descarga de Common Pile EN, TDX, BOUA y Parlament; sesión en la RTX 4060 para EXP-C1/C3 y `test_humo_cuda`; instalar `tokenizers==0.23.3`.

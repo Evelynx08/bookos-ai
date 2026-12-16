@@ -39,6 +39,7 @@ def _alinear(offset: int) -> int:
 
 
 def exportar(ruta: Path, cfg: ConfigZenith, pesos: dict[str, np.ndarray], ruta_tokenizador: Path) -> None:
+    cfg.exigir_c0("La exportación a GGUF qwen3")
     tokenizador = cargar(ruta_tokenizador)
     if tokenizador.get_vocab_size() != cfg.vocabulario:
         raise ValueError("El vocabulario del tokenizador no coincide con la configuración")

@@ -41,6 +41,7 @@ def _rotar(x, coseno, seno):
 def logits(cfg: ConfigZenith, pesos: dict[str, np.ndarray], ids, cache: Cache | None = None,
            desde: int = 0) -> tuple[np.ndarray, Cache]:
     """Evalúa un prefijo o añade un bloque consecutivo a su caché."""
+    cfg.exigir_c0("La referencia NumPy")
     ids = np.asarray(ids)
     if ids.ndim != 1 or ids.size == 0 or ids.dtype.kind not in "iu":
         raise ValueError("Se necesita un vector no vacío de IDs enteros")

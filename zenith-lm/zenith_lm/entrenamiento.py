@@ -459,6 +459,9 @@ def main():
     if args.cada_minutos is not None:
         configuracion["cada_minutos"] = args.cada_minutos
     entrenador = Entrenador(ConfigEntrenamiento(**configuracion))
+    if args.exportar_gguf:
+        # Fallar aquí y no tras entrenar: la guarda de `exportar` saltaría al final de horas de cómputo.
+        entrenador.config_modelo.exigir_c0("La exportación a GGUF qwen3")
     if args.reanudar:
         ultimo = punto_control.ultimo(entrenador.salida)
         if ultimo is None:

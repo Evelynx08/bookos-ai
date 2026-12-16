@@ -14,6 +14,7 @@ import torch.nn.functional as F
 from torch import nn
 from torch.utils.checkpoint import checkpoint
 
+from .ablacion import atencion_ventana
 from .configuracion import ConfigZenith
 from .lotes import IGNORAR
 
@@ -54,6 +55,21 @@ def _suma_ce(oculto: torch.Tensor, embedding: torch.Tensor, etiquetas: torch.Ten
     return F.cross_entropy(logits, etiquetas, ignore_index=IGNORAR, reduction="sum")
 
 
+def _conv_causal(x: torch.Tensor, w: torch.Tensor) -> torch.Tensor:
+    """Convolución causal por canal: y[t, c] = Σ_j w[c, j] · x[t-j, c], con x (B, T, C) y w (C, k).
+    El índice j es el retardo, así que w[:, 0] pesa el token actual. Son k productos elementales en
+    vez de `conv1d` con grupos: más legible y con k = 4 no se ha medido que `conv1d` gane (CPU solo)."""
+    t, k = x.shape[1], w.shape[1]
+    relleno = F.pad(x, (0, 0, k - 1, 0))
+    return sum(w[:, j] * relleno[:, k - 1 - j:k - 1 - j + t] for j in range(k))
+
+
+def _canon(x: torch.Tensor, w: torch.Tensor) -> torch.Tensor:
+    # Los pesos van en FP32 y la activación puede ir en BF16 (salida de un `F.linear` con autocast): el
+    # producto promueve a FP32, y sin devolverlo al tipo de entrada Q, K y V llegarían a SDPA en FP32.
+    return (x + _conv_causal(x, w)).to(x.dtype)
+
+
 class ZenithModelo(nn.Module):
     def __init__(self, cfg: ConfigZenith, dtype: torch.dtype = torch.float32, dispositivo="cpu",
                  recomputar: bool = False):
@@ -85,9 +101,19 @@ class ZenithModelo(nn.Module):
         proyecciones = set()
         for capa in range(self.cfg.capas):
             prefijo = f"blk.{capa}."
-            unitarios.update(prefijo + n for n in ("attn_norm", "attn_q_norm", "attn_k_norm", "ffn_norm"))
-            normales.update(prefijo + n for n in ("attn_q", "attn_k", "attn_v", "ffn_gate", "ffn_up"))
-            proyecciones.update(prefijo + n for n in ("attn_output", "ffn_down"))
+            if self.cfg.capa_conv(capa):
+                unitarios.update(prefijo + n for n in ("attn_norm", "ffn_norm"))
+                normales.update(prefijo + n for n in ("shortconv_in", "shortconv_conv", "ffn_gate", "ffn_up"))
+                proyecciones.update(prefijo + n for n in ("shortconv_out", "ffn_down"))
+                sitios = self.cfg.canon.replace("B", "")
+            else:
+                unitarios.update(prefijo + n for n in ("attn_norm", "attn_q_norm", "attn_k_norm", "ffn_norm"))
+                normales.update(prefijo + n for n in ("attn_q", "attn_k", "attn_v", "ffn_gate", "ffn_up"))
+                proyecciones.update(prefijo + n for n in ("attn_output", "ffn_down"))
+                sitios = self.cfg.canon
+            # Canon es un residual: con N(0, std) queda cerca de la identidad y, al no escribir en el
+            # flujo residual por una proyección de salida, no lleva el escalado por profundidad.
+            normales.update(f"{prefijo}canon_{s.lower()}" for s in sitios)
         pesos = self.pesos()
         esperados = {n + ".weight" for n in unitarios | normales | proyecciones}
         if pesos.keys() != esperados:
@@ -123,22 +149,41 @@ class ZenithModelo(nn.Module):
         def w(nombre):
             return self.peso(f"blk.{capa}.{nombre}.weight")
 
-        h = rms(x, w("attn_norm"), cfg.epsilon)
-        q = F.linear(h, w("attn_q")).view(b, t, cfg.cabezas, cfg.dim_cabeza)
-        k = F.linear(h, w("attn_k")).view(b, t, cfg.cabezas_kv, cfg.dim_cabeza)
-        v = F.linear(h, w("attn_v")).view(b, t, cfg.cabezas_kv, cfg.dim_cabeza)
-        q = rotar(rms(q, w("attn_q_norm"), cfg.epsilon), coseno, seno)
-        k = rotar(rms(k, w("attn_k_norm"), cfg.epsilon), coseno, seno)
-        # Con autocast, Q y K salen de la normalización en FP32 y V sigue en BF16/FP16.
-        q, k = q.to(v.dtype), k.to(v.dtype)
-        grupos = cfg.cabezas // cfg.cabezas_kv
-        q, k, v = q.transpose(1, 2), k.transpose(1, 2), v.transpose(1, 2)
-        # La cabeza j usa la cabeza K/V j // grupos, como el reshape (kv, grupos) de la referencia.
-        k, v = k.repeat_interleave(grupos, dim=1), v.repeat_interleave(grupos, dim=1)
-        a = F.scaled_dot_product_attention(q, k, v, is_causal=True)
-        x = x + F.linear(a.transpose(1, 2).reshape(b, t, -1), w("attn_output"))
-        h = rms(x, w("ffn_norm"), cfg.epsilon)
-        return x + F.linear(F.silu(F.linear(h, w("ffn_gate"))) * F.linear(h, w("ffn_up")), w("ffn_down"))
+        def canon(y, sitio):
+            return _canon(y, w(f"canon_{sitio}")) if sitio.upper() in cfg.canon else y
+
+        h = canon(rms(x, w("attn_norm"), cfg.epsilon), "a")
+        if cfg.capa_conv(capa):
+            b_, c_, x_ = F.linear(h, w("shortconv_in")).chunk(3, dim=-1)
+            x = x + F.linear(c_ * _conv_causal(b_ * x_, w("shortconv_conv")), w("shortconv_out"))
+        else:
+            q, k, v = F.linear(h, w("attn_q")), F.linear(h, w("attn_k")), F.linear(h, w("attn_v"))
+            if "B" in cfg.canon:
+                # La convolución es por canal, así que concatenar Q, K y V equivale a tres convoluciones.
+                dims = (q.shape[-1], k.shape[-1], v.shape[-1])
+                q, k, v = _canon(torch.cat((q, k, v), dim=-1), w("canon_b")).split(dims, dim=-1)
+            q = q.view(b, t, cfg.cabezas, cfg.dim_cabeza)
+            k = k.view(b, t, cfg.cabezas_kv, cfg.dim_cabeza)
+            v = v.view(b, t, cfg.cabezas_kv, cfg.dim_cabeza)
+            q, k = rms(q, w("attn_q_norm"), cfg.epsilon), rms(k, w("attn_k_norm"), cfg.epsilon)
+            if not (cfg.nope_global and cfg.capa_global(capa)):
+                q, k = rotar(q, coseno, seno), rotar(k, coseno, seno)
+            # Con autocast, Q y K salen de la normalización en FP32 y V sigue en BF16/FP16.
+            q, k = q.to(v.dtype), k.to(v.dtype)
+            grupos = cfg.cabezas // cfg.cabezas_kv
+            q, k, v = q.transpose(1, 2), k.transpose(1, 2), v.transpose(1, 2)
+            # La cabeza j usa la cabeza K/V j // grupos, como el reshape (kv, grupos) de la referencia.
+            k, v = k.repeat_interleave(grupos, dim=1), v.repeat_interleave(grupos, dim=1)
+            if not cfg.capa_local(capa):
+                a = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+            else:
+                # Máscara densa (T×T): válida para el cribado y para contrastar con la referencia, sin
+                # el ahorro de FLOP de una SWA nativa, que necesita un kernel o un runtime con caché circular.
+                a = atencion_ventana(q, k, v, cfg.ventana)
+            x = x + F.linear(a.transpose(1, 2).reshape(b, t, -1), w("attn_output"))
+        h = canon(rms(x, w("ffn_norm"), cfg.epsilon), "c")
+        puerta = canon(F.linear(h, w("ffn_gate")), "d")
+        return x + F.linear(F.silu(puerta) * F.linear(h, w("ffn_up")), w("ffn_down"))
 
     def ocultos(self, ids: torch.Tensor) -> torch.Tensor:
         """Estado final normalizado, (B, T, dim)."""

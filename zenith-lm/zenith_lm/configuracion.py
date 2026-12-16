@@ -19,6 +19,17 @@ class ConfigZenith:
     contexto: int = 2048
     theta: float = 1_000_000.0
     epsilon: float = 1e-6
+    # Variantes del Ciclo 2.2 (A2-2). Los valores por defecto son C0: no añaden tensores ni cambian
+    # una sola operación del modelo, y `es_c0` es lo que las guardas de exportación y presupuestos
+    # comprueban. Todas son enteros o cadenas para que `asdict` y JSON ida y vuelta no cambien el valor
+    # (una tupla volvería como lista y `restaurar` vería otro `modelo`).
+    ventana: int = 0          # SWA: claves visibles por consulta en las capas locales; 0 = todo global
+    periodo_global: int = 0   # la capa i es global si (i+1) % periodo == 0; el resto, local
+    nope_global: bool = False  # las capas globales no aplican RoPE (RNoPE)
+    canon: str = ""           # sitios Canon entre «ABCD» (A: tras attn_norm, B: sobre QKV, C: tras
+                              # ffn_norm, D: sobre la puerta del FFN)
+    nucleo_conv: int = 4      # núcleo de Canon y de la convolución con puertas
+    atencion_cada: int = 0    # C5: 0 = todas atención; N > 0 = solo cada N-ésima, el resto conv. con puertas
 
     def __post_init__(self):
         if any(type(n) is not int or n <= 0 for n in (
@@ -31,18 +42,69 @@ class ConfigZenith:
         if not (isfinite(self.theta) and isfinite(self.epsilon)
                 and self.theta > 0 and self.epsilon > 0):
             raise ValueError("Theta y epsilon deben ser finitos y positivos")
+        if any(type(n) is not int or n < 0 for n in (self.ventana, self.periodo_global, self.atencion_cada)) \
+                or type(self.nucleo_conv) is not int or self.nucleo_conv < 1:
+            raise ValueError("ventana, periodo_global y atencion_cada son enteros >= 0; nucleo_conv >= 1")
+        if type(self.nope_global) is not bool or type(self.canon) is not str:
+            raise ValueError("nope_global es booleano y canon una cadena de sitios")
+        # Ordenado para que «DA» y «AD» no sean dos configuraciones distintas del mismo modelo:
+        # `restaurar` compara el `modelo` guardado y el orden de `formas()` fija el del optimizador.
+        if self.canon != "".join(sorted(set(self.canon))) or not set(self.canon) <= set("ABCD"):
+            raise ValueError("canon son sitios de «ABCD» sin repetir y en orden alfabético")
+        # Un patrón sin efecto sería una variante que calcula lo mismo que C0 pero que `es_c0` rechaza.
+        if (self.periodo_global > 0) != (self.ventana > 0 or self.nope_global):
+            raise ValueError("periodo_global exige ventana o nope_global, y a la inversa")
+        if self.ventana > 0 and (self.periodo_global == 1 or self.ventana >= self.contexto):
+            raise ValueError("La ventana no recorta nada: todas las capas son globales o ventana >= contexto")
+        if self.nope_global and self.ventana == 0 and self.periodo_global > self.capas:
+            raise ValueError("nope_global sin capas globales no hace nada")
+        if self.atencion_cada > 0 and (self.periodo_global > 0):
+            raise ValueError("C5 (atencion_cada) no se combina con SWA ni NoPE")
+        if self.atencion_cada == 1:
+            raise ValueError("atencion_cada=1 deja todas las capas en atención: es C0")
+
+    @property
+    def es_c0(self) -> bool:
+        return (self.ventana == 0 and self.periodo_global == 0 and not self.nope_global
+                and not self.canon and self.atencion_cada == 0)
+
+    def exigir_c0(self, uso: str) -> None:
+        """Las rutas que solo modelan qwen3 (GGUF, referencia NumPy, presupuestos) rechazan variantes
+        en vez de dar una cifra o un archivo que no corresponde al modelo entrenado."""
+        if not self.es_c0:
+            raise ValueError(f"{uso} solo modela C0; esta configuración es una variante del Ciclo 2.2")
+
+    def capa_conv(self, capa: int) -> bool:
+        """True si la mezcla temporal de la capa es la convolución con puertas de C5."""
+        return self.atencion_cada > 0 and (capa + 1) % self.atencion_cada != 0
+
+    def capa_global(self, capa: int) -> bool:
+        return self.periodo_global == 0 or (capa + 1) % self.periodo_global == 0
+
+    def capa_local(self, capa: int) -> bool:
+        """Atención con ventana. En el brazo solo NoPE (`ventana == 0`) no hay capas locales: las no
+        globales son atención completa con RoPE."""
+        return self.ventana > 0 and not self.capa_global(capa)
 
     def formas(self) -> dict[str, tuple[int, ...]]:
         d, q, kv = self.dim, self.cabezas * self.dim_cabeza, self.cabezas_kv * self.dim_cabeza
+        k = self.nucleo_conv
         formas = {"token_embd.weight": (self.vocabulario, d), "output_norm.weight": (d,)}
-        por_capa = {
-            "attn_norm": (d,), "attn_q": (q, d), "attn_k": (kv, d),
-            "attn_v": (kv, d), "attn_output": (d, q),
-            "attn_q_norm": (self.dim_cabeza,), "attn_k_norm": (self.dim_cabeza,),
-            "ffn_norm": (d,), "ffn_gate": (self.ffn, d),
-            "ffn_up": (self.ffn, d), "ffn_down": (d, self.ffn),
-        }
+        canales_canon = {"a": d, "b": q + 2 * kv, "c": d, "d": self.ffn}
         for capa in range(self.capas):
+            if self.capa_conv(capa):
+                mezcla = {"attn_norm": (d,), "shortconv_in": (3 * d, d), "shortconv_conv": (d, k),
+                          "shortconv_out": (d, d)}
+            else:
+                mezcla = {"attn_norm": (d,), "attn_q": (q, d), "attn_k": (kv, d),
+                          "attn_v": (kv, d), "attn_output": (d, q),
+                          "attn_q_norm": (self.dim_cabeza,), "attn_k_norm": (self.dim_cabeza,)}
+            por_capa = {**mezcla, "ffn_norm": (d,), "ffn_gate": (self.ffn, d),
+                        "ffn_up": (self.ffn, d), "ffn_down": (d, self.ffn)}
+            for sitio in self.canon:
+                # El sitio B vive dentro de la atención: una capa convolucional no tiene QKV.
+                if not (sitio == "B" and self.capa_conv(capa)):
+                    por_capa[f"canon_{sitio.lower()}"] = (canales_canon[sitio.lower()], k)
             formas.update((f"blk.{capa}.{nombre}.weight", forma) for nombre, forma in por_capa.items())
         return formas
 
@@ -58,6 +120,7 @@ class ConfigZenith:
                             + (nucleo - 1) * (2 * self.cabezas_kv + self.cabezas) * h)
 
     def memoria(self, contexto: int, capas_gdn: int = 0) -> dict[str, int]:
+        self.exigir_c0("memoria()")
         if contexto < 1:
             raise ValueError("El contexto debe contener al menos un token")
         estado = self.estado_gdn(capas_gdn)
@@ -82,6 +145,7 @@ def presupuesto_entrenamiento(cfg: ConfigZenith, contexto: int, micro_lote: int 
                               recomputar: bool = False, trozo_perdida: int = 1024) -> dict[str, int]:
     """ESTIMACIÓN en bytes con tensores FP32. No incluye el contexto CUDA, el caché de asignaciones
     ni la fragmentación; sirve para dimensionar, no sustituye a una medición."""
+    cfg.exigir_c0("presupuesto_entrenamiento()")
     p = cfg.parametros()
     tokens = micro_lote * contexto
     por_capa = _activaciones_por_token_y_capa(cfg)
