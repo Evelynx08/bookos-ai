@@ -6,15 +6,23 @@ traducciones sin cognados y paráfrasis distantes que superan las capas léxicas
 se calibra sobre conjuntos independientes y no sustituye la revisión humana.
 """
 
-from dataclasses import dataclass
+from collections.abc import Iterable
+from dataclasses import dataclass, replace
+import hashlib
 import re
 import unicodedata
 
 import numpy as np
 
-from .filtros import PALABRAS, analizar_idioma
+from .filtros import PALABRAS, analizar_idioma, normalizar
 
 _PALABRA = re.compile(r"\w+", re.UNICODE)
+# Texto retenido (ZB-LM): se indexa por ventanas de palabras en vez de recorrer cada frase protegida.
+# Medido con prosa local ES (200.000 caracteres): el recorrido por frase cuesta 2,9 s con 297 frases,
+# 18 s con 2.000 y 89 s con 10.000, lineal en ambos factores; el índice cuesta lo mismo con cualquier
+# tamaño de retenido. Sin el retenido real no se pudo calibrar el umbral: son valores de partida.
+VENTANA = 8
+MIN_VENTANAS = 2
 # Valores de enumeraciones del esquema de herramientas: no distinguen ningún caso.
 _VALORES_COMUNES = frozenset({"wifi", "bluetooth", "avion", "oscuro", "claro", "ahorro", "equilibrado"})
 _FUNCIONALES = frozenset().union(*PALABRAS.values()) | frozenset(
@@ -42,6 +50,11 @@ def _contenido(texto: str) -> frozenset[str]:
 def _gramas(texto: str) -> frozenset[str]:
     texto = "".join(c for c in unicodedata.normalize("NFD", texto) if not unicodedata.combining(c))
     return frozenset(texto[i:i + 4] for i in range(len(texto) - 3))
+
+
+def _ventanas(palabras: list[str]) -> set[bytes]:
+    return {hashlib.blake2b(" ".join(palabras[i:i + VENTANA]).encode(), digest_size=8).digest()
+            for i in range(len(palabras) - VENTANA + 1)}
 
 
 def _tramos_semanticos(texto: str) -> list[str]:
@@ -77,6 +90,16 @@ class Hallazgo:
     puntuacion: float
 
 
+def _protegidos_del_banco() -> list[Protegido]:
+    from zenith_bench.casos import banco
+    protegidos = []
+    for caso in banco():
+        valores = tuple(v for alternativa in caso.modelo for _, args in alternativa
+                        for v in args.values() if isinstance(v, str))
+        protegidos.append(Protegido(f"{caso.clave}/{caso.idioma}", caso.idioma, caso.texto, valores))
+    return protegidos
+
+
 class Detector:
     def __init__(
         self,
@@ -86,7 +109,25 @@ class Detector:
         semantico: bool = False,
         codificador=None,
         umbral_semantico: float | None = None,
+        retenidos: Iterable[Protegido] = (),
     ):
+        # Un retenido que no puede dar `MIN_VENTANAS` ventanas no alcanzaría nunca el umbral (y con un
+        # umbral propio de 1 marcaría fórmulas fijas de 8 palabras): se protege como frase, ya normalizado.
+        # Protegidos y texto revisado pasan por la misma `normalizar`: si no, `coŀlegi` y `col·legi`
+        # solo coincidirían en la capa de ventanas y el resultado dependería de si el llamador normalizó.
+        protegidos = [replace(p, texto=normalizar(p.texto), valores=tuple(normalizar(v) for v in p.valores))
+                      for p in protegidos]
+        self._ventanas: dict[bytes, str] = {}
+        self._propias: dict[str, int] = {}
+        for r in retenidos:
+            normal = normalizar(r.texto)
+            palabras = _palabras(normal)
+            if len(palabras) < VENTANA + MIN_VENTANAS - 1:
+                protegidos.append(replace(r, texto=normal))
+                continue
+            for ventana in _ventanas(palabras):
+                if self._ventanas.setdefault(ventana, r.clave) == r.clave:
+                    self._propias[r.clave] = self._propias.get(r.clave, 0) + 1
         self.protegidos = protegidos
         self._exactos = {" ".join(_palabras(p.texto)): p for p in protegidos if _palabras(p.texto)}
         self._contenidos = [(p, _contenido(p.texto)) for p in protegidos]
@@ -151,18 +192,40 @@ class Detector:
         umbral_semantico: float | None = None,
     ) -> "Detector":
         """Protege todos los casos del banco (desarrollo y reservados): ninguno debe entrenar."""
-        from zenith_bench.casos import banco
-        protegidos = []
-        for caso in banco():
-            valores = tuple(v for alternativa in caso.modelo for _, args in alternativa
-                            for v in args.values() if isinstance(v, str))
-            protegidos.append(Protegido(f"{caso.clave}/{caso.idioma}", caso.idioma, caso.texto, valores))
         return cls(
-            protegidos,
+            _protegidos_del_banco(),
             gramas=gramas,
             semantico=semantico,
             codificador=codificador,
             umbral_semantico=umbral_semantico,
+        )
+
+    @classmethod
+    def desde_textos(
+        cls,
+        textos: Iterable[tuple[str, str]],
+        *,
+        con_banco: bool = True,
+        gramas: bool = True,
+        semantico: bool = False,
+        codificador=None,
+        umbral_semantico: float | None = None,
+    ) -> "Detector":
+        """Protege el texto retenido de ZB-LM, como los pares `(idioma, texto)` de `bits_por_byte`.
+
+        Se indexa por ventanas de palabras: no hay un caso por frase, así que el recorrido de
+        `desde_banco` no escala a documentos. Un retenido largo solo se defiende con ventanas
+        exactas: la capa semántica (opcional, por defecto apagada) cubre el banco y los retenidos
+        cortos, no las paráfrasis de un retenido largo. `con_banco` añade los casos del banco.
+        """
+        retenidos = [Protegido(f"zb-lm/{idioma}/{n}", idioma, texto) for n, (idioma, texto) in enumerate(textos)]
+        return cls(
+            _protegidos_del_banco() if con_banco else [],
+            gramas=gramas,
+            semantico=semantico,
+            codificador=codificador,
+            umbral_semantico=umbral_semantico,
+            retenidos=retenidos,
         )
 
     def _similitudes_matriz(self, q: np.ndarray, p: np.ndarray, d: float) -> np.ndarray:
@@ -175,6 +238,7 @@ class Detector:
         return sims
 
     def revisar(self, texto: str) -> list[Hallazgo]:
+        texto = normalizar(texto)
         palabras = _palabras(texto)
         normal = " ".join(palabras)
         hallazgos = []
@@ -188,6 +252,13 @@ class Detector:
         for valor, clave in self._valores.items():
             if re.search(rf"(?<!\w){re.escape(valor)}(?!\w)", normal):
                 hallazgos.append(Hallazgo("valor_reservado", clave, 1.0))
+        if self._ventanas:
+            aciertos: dict[str, int] = {}
+            for ventana in _ventanas(_palabras(texto)):
+                if (clave := self._ventanas.get(ventana)) is not None:
+                    aciertos[clave] = aciertos.get(clave, 0) + 1
+            hallazgos.extend(Hallazgo("ventanas", clave, round(n / self._propias[clave], 3))
+                             for clave, n in sorted(aciertos.items()) if n >= MIN_VENTANAS)
         ya = {h.clave for h in hallazgos}
         contenido = _contenido(texto)
         if len(contenido) >= MIN_COINCIDENCIAS:

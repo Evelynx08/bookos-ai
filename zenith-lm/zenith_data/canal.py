@@ -38,7 +38,7 @@ ESQUEMA = """
 CREATE TABLE IF NOT EXISTS progreso (fuente TEXT PRIMARY KEY, documentos INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS docs (
     fuente TEXT, doc TEXT, corpus TEXT, estado TEXT, motivo TEXT, idioma TEXT, particion TEXT,
-    original INTEGER, unico INTEGER, aceptado INTEGER, pii INTEGER, fragmento TEXT,
+    original INTEGER, unico INTEGER, aceptado INTEGER, pii INTEGER, fragmento TEXT, familia TEXT,
     PRIMARY KEY (fuente, doc));
 CREATE TABLE IF NOT EXISTS fragmentos (nombre TEXT PRIMARY KEY, corpus TEXT, particion TEXT, entrada TEXT);
 CREATE TABLE IF NOT EXISTS contadores (clave TEXT PRIMARY KEY, siguiente INTEGER NOT NULL);
@@ -96,7 +96,8 @@ class Canal:
                 else "entrenamiento")
 
     def _segmentos(self, fuente: str, item: dict):
-        familia = item.get("familia") or item.get("signatura")
+        # `is not None` y no «o»: una familia vacía debe fallar, no dejar el documento sin proteger.
+        familia = item["familia"] if item.get("familia") is not None else item.get("signatura")
         if familia is not None:
             if not isinstance(familia, str) or not normalizar(familia):
                 raise ValueError("La familia o signatura debe ser texto")
@@ -112,7 +113,7 @@ class Canal:
             else:
                 particion = explicita or self._particion(clave)
                 self.db.execute("INSERT INTO familias VALUES (?, ?)", (clave, particion))
-            item = {**item, "particion": particion}
+            item = {**item, "particion": particion, "clave_familia": clave}
         if item.get("mensajes") is not None:
             yield item
             return
@@ -128,7 +129,7 @@ class Canal:
         doc = str(item["id"])
         mensajes = item.get("mensajes")
         if mensajes is not None:
-            usuario = "\n".join(m["content"] for m in mensajes if m["role"] == "user" and m["content"])
+            usuario = normalizar("\n".join(m["content"] for m in mensajes if m["role"] == "user" and m["content"]))
             texto = normalizar("\n".join(m["content"] or json.dumps(m.get("tool_calls"), sort_keys=True)
                                          for m in mensajes))
         else:
@@ -144,7 +145,7 @@ class Canal:
             mascara = None
         original = len(ids)
         base = {"fuente": fuente, "doc": doc, "corpus": corpus, "original": original, "pii": pii,
-                "idioma": None, "particion": None}
+                "idioma": None, "particion": None, "familia": item.get("clave_familia")}
 
         def fila(estado, motivo, unico=0, aceptado=0, **extra):
             return {**base, "estado": estado, "motivo": motivo, "unico": unico, "aceptado": aceptado, **extra}
@@ -239,9 +240,10 @@ class Canal:
             for doc, *_ in items:
                 asignados[(id_fuente, doc)] = nombre
         self.db.executemany(
-            "INSERT OR REPLACE INTO docs VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+            "INSERT OR REPLACE INTO docs VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
             [(f["fuente"], f["doc"], f["corpus"], f["estado"], f["motivo"], f["idioma"], f["particion"],
-              f["original"], f["unico"], f["aceptado"], f["pii"], asignados.get((f["fuente"], f["doc"])))
+              f["original"], f["unico"], f["aceptado"], f["pii"], asignados.get((f["fuente"], f["doc"])),
+              f["familia"])
              for f in self._filas])
         self.db.execute("INSERT OR REPLACE INTO progreso VALUES (?, ?)", (id_fuente, leidos))
         self.db.commit()
@@ -257,6 +259,20 @@ class Canal:
             agrupadas[(corpus, particion)].append(json.loads(entrada))
         for (corpus, particion), entradas in agrupadas.items():
             escribir_indice(self.salida / "corpus" / corpus / particion, entradas, self.vocabulario)
+
+    def auditar_particiones(self) -> list[str]:
+        """Familias con algún documento aceptado fuera de la partición que se les asignó.
+
+        Debe devolver `[]`: una traducción o un segmento a cada lado de la partición hace optimistas
+        los bits por byte de validación (A3-5). Se compara contra `familias` y no contra los propios
+        documentos para detectar también una fila alterada, no solo una mezcla.
+
+        `[]` solo garantiza las familias declaradas: un documento sin `familia` ni `signatura` no
+        entra en la auditoría. `informe()["aceptados_sin_familia"]` dice cuántos son.
+        """
+        return [clave for (clave,) in self.db.execute(
+            "SELECT DISTINCT f.clave FROM familias f JOIN docs d ON d.familia = f.clave "
+            "WHERE d.estado = 'aceptado' AND d.particion != f.particion ORDER BY f.clave")]
 
     def informe(self, consumidos: int | None = None) -> dict:
         """Recuentos por corpus, idioma, fuente y motivo. `consumidos` viene del punto de control."""
@@ -276,6 +292,8 @@ class Canal:
             "por_fuente": agregados("fuente"),
             "por_particion": agregados("corpus, particion"),
             "por_estado_y_motivo": agregados("estado, motivo"),
+            "aceptados_sin_familia": self.db.execute(
+                "SELECT COUNT(*) FROM docs WHERE estado = 'aceptado' AND familia IS NULL").fetchone()[0],
             "fuentes": {i: {"revision": r, "obligaciones": json.loads(o)}
                         for i, r, o in self.db.execute("SELECT id, revision, obligaciones FROM fuentes")},
         }

@@ -80,6 +80,36 @@ Archivos tocados cuyo contenido **no se ha revisado en esta ronda** (no se da ni
 - **CUDA**: `test_humo_cuda` sigue omitida y no hay mediciones de GPU (no hay GPU en esta máquina).
 - C2/C3, SWA nativa, prefill+decode, fuentes primarias de Canon/RNoPE/LFM2 y el resto de hallazgos abiertos quedan como en la ronda 6. `REGISTRO_HALLAZGOS.md` no cambia.
 
+## Ronda 8 (2026-12-16): A3-4, A3-5 y A3-6 implementados con datos locales
+
+**Lo anterior sobre A3-4 y A3-5 estaba desfasado.** El commit `49a23c9` ya traía `segmentar_documento` y `Canal._segmentos` con la tabla `familias`; nadie los había ejecutado. Se verificaron y se endurecieron. Solo cambia código de `zenith_data/` (el pretokenizador `qwen2` no se toca; una prueba fija el SHA-256 de `PATRON`).
+
+**Fallos encontrados al ejecutar (sobre `HEAD`).**
+1. `segmentar_documento`: un texto de 200.001 caracteres dejaba una cola de 1 carácter, que el canal rechaza como `muy_corto` (se pierde el final del documento). Corregido dejando siempre una cola ≥ 64 caracteres (`MIN_CARACTERES`); no se funde con el segmento anterior porque ya estaría lleno y pasaría a `muy_largo`.
+2. Cortaba entre una letra y su marca combinante (con `"x"*199.999 + "é"` el corte duro dejaba `́` solo al inicio del segmento siguiente). Corregido retrocediendo el corte.
+3. `Canal._segmentos`: `item.get("familia") or item.get("signatura")` trataba una familia vacía como ausente y dejaba el documento sin proteger. Ahora falla con `ValueError`.
+4. Nada guardaba la familia en `docs`, así que «0 pares cruzando» no se podía auditar. Se añade la columna `docs.familia` y `Canal.auditar_particiones()` (devuelve las familias con algún aceptado fuera de la partición asignada; debe ser `[]`). **Un `estado.db` creado antes de este cambio no tiene la columna y falla al publicar**: no se migra porque aún no hay ningún piloto ejecutado.
+5. `normalizar` no tocaba `ŀ` ni U+22C5 (ver erratas A3-6). Ahora mapea `ŀ`→`l·`, `Ŀ`→`L·` y U+22C5 → `·` solo entre `l`/`L` con una letra a cada lado; U+0387 ya lo cubría NFC. Sin NFKC global ni mapa del `.` ASCII.
+
+**Barrido de ZB-LM retenido.** `Detector(…, retenidos=…)` y `Detector.desde_textos(pares (idioma, texto), con_banco=True, …)` indexan el retenido por ventanas de 8 palabras (`VENTANA`); un documento marca si comparte al menos `MIN_VENTANAS = 2` ventanas. Retenidos de menos de 9 palabras (los que no pueden dar 2 ventanas) se protegen como frase, ya normalizados. Motivo del índice, **medido** con prosa local ES de 200.000 caracteres y un detector solo léxico: el recorrido por frase de `revisar` cuesta 2,9 s con 297 frases, 18 s con 2.000 y 89 s con 10.000 (lineal en frases y en longitud); con el índice el mismo documento cuesta 0,06 s con 297, 2.000, 10.000 y 100.000 retenidos (la construcción tarda 2,4 s con 100.000). Los umbrales son valores de partida: no se calibraron.
+
+**Revisión independiente (`revisor`, solo lectura) y su resolución.** Corregido: (a) `normalizar` no era idempotente con la letra anterior a `l⋅l` descompuesta (`e`+U+0300): la regex iba antes de NFC; ahora va después, con prueba; (b) un retenido de 8 palabras marcaba con 1 sola ventana (`min(MIN_VENTANAS, propias)`), lo que habría marcado fórmulas fijas: ahora va por el camino de frase y desaparece el `min`; (c) los retenidos cortos no se normalizaban y no casaban con `ŀ`; (d) el docstring de `desde_textos` insinuaba semántica sobre retenidos largos, que no existe: ahora lo dice; (e) `auditar_particiones()` devolvía `[]` también cuando nadie declaraba familia: se documenta y `informe()` añade `aceptados_sin_familia`; (f) comentario falso sobre NFKC y U+22C5. **No corregido:** sin migración de `docs.familia` (ver punto 4), ventanas duplicadas con la misma `clave` en dos retenidos (el constructor público lo permite; `desde_textos` genera claves únicas), cola que `anonimizar` acorta por debajo del mínimo (sustituir un correo por `<correo>` la reduce), cadenas de marcas combinantes de más de 100.000 caracteres, coste de renormalizar en `revisar` (ahora una vez por llamada) y memoria del índice con retenidos de decenas de millones de palabras (sin medir).
+
+**Segunda revisión independiente (ronda 8, tras la primera) y su resolución.** Dos defectos corregidos, ambos reproducidos antes de tocar nada. (1) La cola se medía en bruto, pero `_evaluar` la normaliza y `strip` le quita el blanco inicial: `'a'*200000 + ' ' + 'b'*63` daba `[200000, 64]` en bruto y `[200000, 63]` normalizado, rechazado como `muy_corto`. Ahora el límite se fija en el último carácter visible anterior a `len - MIN_CARACTERES`. Esto sustituye la afirmación «la garantía es sobre el texto crudo» para blancos; la cola tras `anonimizar` sigue sin garantía. (2) `Canal._evaluar` pasaba el texto de usuario de una conversación al detector sin `normalizar`, y `Detector.revisar` solo normalizaba en la capa de ventanas: `Detector.desde_textos([('ca','El col·legi obre')], con_banco=False).revisar('El coŀlegi obre')` devolvía `[]`. Ahora `revisar` normaliza una vez al entrar, el constructor normaliza `texto` y `valores` de los protegidos, y el canal normaliza `usuario`. Efecto secundario aceptado: el banco también pasa por `normalizar` al construir el detector.
+
+**Tercera revisión (ronda 2 del flujo) y su resolución.** Un defecto nuevo del arreglo de la cola, reproducido antes de tocar: con `'a'*10 + ' '*200000 + 'b'*30` `ultimo_visible` cae por detrás de `inicio`, el corte no avanza y `segmentar_documento` emite `''` sin fin (medido: longitudes `[9, 0, 0, 0, 0, …]`), es decir, un canal colgado con memoria creciente ante un documento con un blanco largo y una cola de menos de 64 visibles. Corregido forzando `limite >= medio`, de modo que cada vuelta avanza al menos `MAX_CARACTERES // 2`; esa cola no puede cumplir el mínimo y se sacrifica como `muy_corto`, que es lo correcto. Prueba nueva `test_un_blanco_largo_antes_de_una_cola_corta_termina_y_conserva_el_texto` (acota con `islice`). Un fuzz aleatorio de 20.000 textos con `MAX=200`, `MIN=20` (blancos, saltos, marcas combinantes) no halló bucles, segmentos vacíos ni pérdida de texto, pero tampoco generaba blancos largos: por eso no vio este caso. El arreglo de `Detector`/`canal.py` de la ronda anterior se revisó por lectura y no mostró fallos.
+
+**Pruebas.** `tests/test_ciclo_2_2.py`, 21 pruebas tras la tercera revisión (20 antes; suite completa 343 pasadas, 1 deseleccionada, 71,5 s) (las 18 de arriba más la cola normalizada con cuatro separadores y el texto de usuario con `ŀ` por el canal; la prueba del retenido corto ya no envuelve el texto en `normalizar`). Suite final con `pytest` (`-p no:cacheprovider`, sin `test_humo_cuda`): **342 pasadas, 1 deseleccionada** en 70,7 s. Revertir cada uno de los tres arreglos de la segunda revisión hace fallar 6 comprobaciones de `test_ciclo_2_2.py`. Lo que sigue describe la primera tanda de pruebas (18). Suite: `unittest discover -s zenith-lm/tests` → línea base 135 OK y 1 omitida (46,0 s); tras los cambios **153 OK y 1 omitida** (47,1 s). Mutaciones comprobadas (cada una hace fallar al menos una prueba): quitar el límite de cola, quitar el retroceso por marca combinante, vaciar el mapa de `ŀ`, quitar la condición de letras de U+22C5 y aplicar NFKC global. Control negativo de A3-5: alterar una fila de `docs` a la otra partición hace que `auditar_particiones()` devuelva esa familia; la prueba comprueba además que sin familia el hash del contenido sí separaría al menos un par (si no, no distinguiría nada).
+
+**Coste medido por segmento de 200.000 caracteres** (prosa ES de `docs/`, tokenizador de 2.048 tokens, detector `desde_banco` léxico): `normalizar` 0,03 s, `encode` 0,13 s, `firma` MinHash 0,05 s, calidad 0,02 s, `analizar_idioma` 0,46 s, detector 1,6 s; ≈ 2,3 s por segmento, dominado por el detector. Es una medición de una máquina de desarrollo y con texto de esta documentación, no de TDX.
+
+**No hecho y por qué (pendiente).**
+- **A3-4, medida real:** `muy_largo` < 1 % en 1.000 documentos TDX necesita descargar TDX (sin autorizar). Solo se verificó el mecanismo con texto sintético.
+- **A3-5, barrido real:** el manifiesto sellado `ZB-LM-HeldOut` no existe en el repo. Se probó el mecanismo con un texto retenido de ejemplo; el barrido contra el retenido real queda pendiente de que exista. La capa semántica de `desde_textos` no corre por defecto (`semantico=False`) y no se ejecutó.
+- **Calibración** de `VENTANA` y `MIN_VENTANAS` con retenido y corpus reales. La prosa de `docs/` no sirve: sus documentos se citan entre sí (19 de 27 marcados incluso con 1 ventana).
+- **Riesgo aceptado:** `normalizar` solo se aplica a los datos de entrenamiento; un texto de usuario con `ŀ` en inferencia tokeniza distinto de lo visto.
+- CUDA, A3-7, A3-8 y la comprobación de A3-12 con `python -I` no se han tocado.
+
 ## Leyenda de estado
 
 - **Errata**: corregido en `ERRATAS.md`; el documento original queda intacto. La corrección procede de la auditoría 2.1, no de una consulta nueva.
@@ -103,9 +133,9 @@ Archivos tocados cuyo contenido **no se ha revisado en esta ronda** (no se da ni
 | A2-2 | Cerrado-impl | Brazos C0+Canon, C0+NoPE-global, C0+SWA, C1 y C5 por separado, con oráculo NumPy FP64 y C0 con diferencia 0,0 (ronda 6). Fuentes primarias sin leer: ver 10-iso-parametro.md |
 | A3-2 | Abierto-ext | Autorización para TDX, BOUA y Parlament; medir con el tokenizador final |
 | A3-3 | Errata | Cifras de Common Corpus marcadas como hipótesis sin respaldo |
-| A3-4 | Abierto-impl | `filtros.py:455` (`max_caracteres=200_000`): segmentar antes de deduplicar |
-| A3-5 | Abierto-impl | Partición por familia o signatura y barrido de ZB-LM retenido |
-| A3-6 | Abierto-impl | Mapa explícito de ela geminada en `filtros.normalizar`, patrón `qwen2` se mantiene; tabla de regresión |
+| A3-4 | Cerrado-impl | Cola mínima de 64 caracteres y sin corte antes de marca combinante (ronda 8). Criterio `muy_largo` < 1 % en 1.000 documentos TDX pendiente: sin descarga autorizada |
+| A3-5 | Cerrado-impl | `docs.familia`, `auditar_particiones()` con control negativo e índice de ventanas `Detector.desde_textos` (ronda 8). Barrido contra el `ZB-LM-HeldOut` real pendiente: el manifiesto no existe; umbrales sin calibrar |
+| A3-6 | Cerrado-impl | Mapa explícito en `normalizar`, `PATRON` intacto con SHA fijado y tabla de regresión con mutaciones (ronda 8). Pretokens/byte por dominio no medido: el patrón no cambia |
 | A3-7 | Abierto-ext | Necesita corpus real para fertilidad y bits por byte |
 | A3-8 | Abierto-ext | Medir en 5.000 documentos reales por idioma y género |
 | A4-1 | Abierto-ext | EXP-C1 en la RTX 4060; hasta entonces ninguna cifra de horas se cita como plan |
@@ -178,8 +208,8 @@ Archivos tocados cuyo contenido **no se ha revisado en esta ronda** (no se da ni
 |---|---:|---:|---:|---:|---:|
 | Errata | 0 | 2 (A3-3, A5-9 parcial) | 9 | 6 | 17 |
 | Documentado | 0 | 0 | 1 | 0 | 1 |
-| Cerrado-impl (ronda 6) | 0 | 1 (A2-2) | 1 (A2-7) | 0 | 2 |
-| Abierto-impl | 0 | 7 | 6 | 3 | 16 |
+| Cerrado-impl (rondas 6 y 8) | 0 | 4 (A2-2, A3-4, A3-5, A3-6) | 1 (A2-7) | 0 | 5 |
+| Abierto-impl | 0 | 4 | 6 | 3 | 13 |
 | Abierto-ext | 1 | 5 | 9 | 0 | 15 |
 | Abierto-doc | 0 | 0 | 5 | 7 | 12 |
 | **Total** | 1 | 15 | 31 | 16 | **63** |
@@ -188,12 +218,12 @@ Archivos tocados cuyo contenido **no se ha revisado en esta ronda** (no se da ni
 
 ## Criterios de finalización: estado real
 
-- **P0 y P1 resueltos o con bloqueo justificado: NO.** El P0 y 13 de los 15 P1 siguen abiertos (A3-3 y A5-9 tienen solo corrección documental; A5-9 conserva la condición de FTO). Los bloqueos externos (el P0 y 5 P1: datos sin autorizar, GPU ausente) están justificados; los 8 P1 `Abierto-impl` **no** lo están: dependen únicamente del bloqueo de ejecución de esta sesión.
-- **Pruebas ejecutadas y registradas:** solo la línea base sobre el árbol sin modificar.
-- **Validación independiente:** el diff de código de esta ronda es nulo, pero el commit `49a23c9` sí trae código sin ejecutar. Revisado por lectura en la ronda 3: `_entradas_gdn` (`ablacion.py:7-17`) y `reiniciar()` (`modelo.py:74-103`) hacen lo que dice la Conciliación; nada de ello está probado por ejecución.
+- **P0 y P1 resueltos o con bloqueo justificado: NO.** El P0 y 10 de los 15 P1 siguen abiertos (A2-2, A3-4, A3-5 y A3-6 cerrados en código, estos tres últimos con su criterio de datos reales pendiente) (A3-3 y A5-9 tienen solo corrección documental; A5-9 conserva la condición de FTO). Los bloqueos externos (el P0 y 5 P1: datos sin autorizar, GPU ausente) están justificados; los 4 P1 `Abierto-impl` que quedan no tienen bloqueo externo y siguen por hacer (el bloqueo de ejecución desapareció en la ronda 5).
+- **Pruebas ejecutadas y registradas:** ronda 8, suite completa con `pytest`: 342 pasadas y 1 deseleccionada (`test_humo_cuda`), más mutaciones de `test_ciclo_2_2.py` (ver Ronda 8).
+- **Validación independiente:** dos revisiones del diff de la ronda 8, ambas resueltas (ver Ronda 8). Del commit `49a23c9` sigue sin ejecutarse lo ajeno a A3-4/5/6; revisado por lectura en la ronda 3: `_entradas_gdn` (`ablacion.py:7-17`) y `reiniciar()` (`modelo.py:74-103`) hacen lo que dice la Conciliación; nada de ello está probado por ejecución.
 
 ## Para retomar
 
 1. Ejecutar con `PYTHONPATH=zenith-lm:assistant zenith-lm/.venv/bin/python -m pytest` (sin `-I`, que descarta `PYTHONPATH`; los scratch dentro del repo, `/tmp` se deniega).
-2. Orden previsto: A4-3 y A4-4 (reverificar contra el handoff §6 a–f) → A3-4, A3-5, A3-6, A5-8 → resto de P2 implementables. A2-1 queda abierto solo para C2 y C3 (paso 9 del handoff).
+2. Orden previsto: A4-3 y A4-4 (reverificar contra el handoff §6 a–f) → A5-8 (A3-4, A3-5 y A3-6 hechos en la ronda 8) → resto de P2 implementables. A2-1 queda abierto solo para C2 y C3 (paso 9 del handoff).
 3. Autorizaciones que siguen pendientes: descarga de Common Pile EN, TDX, BOUA y Parlament; sesión en la RTX 4060 para EXP-C1/C3 y `test_humo_cuda`; instalar `tokenizers==0.23.3`.

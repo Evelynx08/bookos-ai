@@ -226,9 +226,26 @@ class ResultadoIdioma:
     motivo: str
 
 
+_ELA_GEMINADA = str.maketrans({"ŀ": "l·", "Ŀ": "L·"})
+# U+22C5 solo se confunde con el punt volat entre dos eles; en un producto escalar o una lista
+# de símbolos matemáticos debe quedar intacto (la política conserva Unicode exacto en rutas y JSON).
+_PUNTO_OPERADOR_ENTRE_ELES = re.compile(r"(?<=[^\W\d_][lL])⋅(?=[lL][^\W\d_])")
+
+
 def normalizar(texto: str) -> str:
-    """NFC, saltos de línea Unix, sin controles salvo tabulador y salto, sin líneas en blanco de más."""
-    texto = unicodedata.normalize("NFC", texto.replace("\r\n", "\n").replace("\r", "\n"))
+    """NFC, ela geminada con punt volat, saltos de línea Unix, sin controles salvo tabulador y salto,
+    sin líneas en blanco de más.
+
+    La ela geminada catalana tiene tres grafías en circulación: `l·l` (U+00B7), `ŀl` (U+0140, un solo
+    carácter) y `l⋅l` (U+22C5). NFC solo lleva a U+00B7 la U+0387; las otras dos tokenizan y deduplican
+    como palabras distintas de `col·legi`. NFKC solo uniría la U+0140 (U+22C5 no tiene descomposición
+    de compatibilidad) y además destruiría ligaduras, superíndices y anchos completos, así que el
+    mapa es explícito.
+    """
+    texto = texto.replace("\r\n", "\n").replace("\r", "\n").translate(_ELA_GEMINADA)
+    # NFC antes que la regex: con la letra anterior descompuesta (`e` + U+0300) el lookbehind no la
+    # vería como letra y una segunda pasada cambiaría el resultado.
+    texto = _PUNTO_OPERADOR_ENTRE_ELES.sub("·", unicodedata.normalize("NFC", texto))
     texto = "".join(c for c in texto if c in "\n\t" or unicodedata.category(c) != "Cc")
     texto = re.sub(r"[ \t]+\n", "\n", texto)
     return re.sub(r"\n{3,}", "\n\n", texto).strip()
@@ -453,25 +470,44 @@ def identificar_idioma(texto: str) -> tuple[str | None, float]:
 
 
 MAX_CARACTERES = 200_000
+MIN_CARACTERES = 64
 
 
 def segmentar_documento(texto: str):
-    """Conserva el texto y evita el rechazo por longitud antes de tokenizar."""
+    """Conserva el texto y evita el rechazo por longitud antes de tokenizar.
+
+    Ningún segmento supera `MAX_CARACTERES` ni, salvo que el texto entero sea más corto, baja de
+    `MIN_CARACTERES`: una cola menor la rechazaría el canal como `muy_corto` y se perdería el final
+    del documento. Tampoco se corta entre una letra y su marca combinante.
+    """
     inicio = 0
     while len(texto) - inicio > MAX_CARACTERES:
-        limite = inicio + MAX_CARACTERES
+        # El límite deja siempre una cola aceptable; por eso no se funde la cola con el segmento
+        # anterior, que ya estaría lleno y pasaría a `muy_largo`.
+        # `_evaluar` normaliza cada segmento y `strip` le quita los blancos iniciales: la cola se mide
+        # desde su primer carácter visible. Medido: 'a'*200000 + ' ' + 'b'*63 daba [200000, 64] en
+        # bruto y [200000, 63] normalizado, rechazado como `muy_corto`.
+        ultimo_visible = len(texto) - MIN_CARACTERES
+        while texto[ultimo_visible].isspace():
+            ultimo_visible -= 1
         # Buscar solo en la última mitad evita emitir fragmentos diminutos.
         medio = inicio + MAX_CARACTERES // 2
+        # Con un blanco largo antes de una cola de menos de MIN_CARACTERES visibles, `ultimo_visible`
+        # cae por detrás de `inicio` y el corte no avanzaba: el generador emitía '' sin fin (medido con
+        # 'a'*10 + ' '*200000 + 'b'*30). Esa cola no puede cumplir el mínimo; se sacrifica ella, no el bucle.
+        limite = max(min(inicio + MAX_CARACTERES, ultimo_visible), medio)
         corte = texto.rfind("\n\n", medio, limite)
         if corte == -1:
             corte = max(texto.rfind(" ", medio, limite), texto.rfind("\n", medio, limite))
         fin = limite if corte == -1 else corte + 1
+        while fin > medio and unicodedata.category(texto[fin]).startswith("M"):
+            fin -= 1
         yield texto[inicio:fin]
         inicio = fin
     yield texto[inicio:]
 
 
-def motivos_de_baja_calidad(texto: str, min_caracteres: int = 64, max_caracteres: int = MAX_CARACTERES) -> list[str]:
+def motivos_de_baja_calidad(texto: str, min_caracteres: int = MIN_CARACTERES, max_caracteres: int = MAX_CARACTERES) -> list[str]:
     motivos = []
     if len(texto) < min_caracteres:
         motivos.append("muy_corto")
