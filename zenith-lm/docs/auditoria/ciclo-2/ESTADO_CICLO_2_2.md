@@ -12,6 +12,21 @@ Fecha de corte: 2026-12-16. Complementa `REGISTRO_HALLAZGOS.md` (que mantiene el
 
 **Única evidencia de ejecución disponible** (registrada por el arnés sobre el árbol **sin modificar**, no producida por esta ronda): `zenith-lm/.venv/bin/python -m pytest -v --tb=short` → 284 pasan, 1 omitida (`test_humo_cuda`: no hay GPU), 395 subpruebas, 98,67 s. El arnés lo marca como verificación incompleta por esa omisión. Ronda 0 midió además en `zenith-lm/tests`: 97 OK, 3 omitidas en 31 s, y 14 errores de importación si falta `PYTHONPATH=zenith-lm:assistant`. Esta máquina no tiene GPU ni `llama-server`: la calibración CUDA y la paridad HTTP siguen sin poder ejecutarse.
 
+## Conciliación (ronda 3, 2026-12-16): el commit `49a23c9` sí tocó código
+
+La sección anterior dice que no se modificó ningún archivo de código; eso describe la ronda 2, no el árbol actual. El commit `49a23c9` («improvement») cambió 14 archivos: 3 de documentación, 7 de código (`zenith_lm/`, `zenith_data/`) y 4 de pruebas. Esta ronda tampoco pudo ejecutar `python` (se pide aprobación y la sesión no es interactiva), así que **nada de lo que sigue está verificado por ejecución**; solo se leyó el diff.
+
+Leído en el diff de `modelo.py` y `ablacion.py`:
+- **A2-5:** `_entradas_gdn` valida claves normalizadas en L2 (con tolerancia por dtype), `beta` en [0, 1] y `log_alpha` ≤ 0 antes de `gdn_recurrente` y `gdn_wy`.
+- **A2-6 (parcial):** ambas rutas promueven a FP32 (FP64 si hay entradas FP64) y desactivan autocast; el estado se promueve igual. Falta la prueba de tolerancia en BF16 real.
+- **A2-7 (solo C0):** `reiniciar()` clasifica cada tensor como unitario, normal o proyección residual y lanza `ValueError` si el conjunto de pesos no coincide con el esperado. Las reglas están escritas para los tensores de C0 (`attn_*`, `ffn_*`); **cualquier variante con tensores nuevos hace fallar `reiniciar()` hasta que se añadan sus reglas**, lo cual es el comportamiento buscado, pero obliga a que A2-2 las declare.
+
+Archivos tocados cuyo contenido **no se ha revisado en esta ronda** (no se da ningún hallazgo por cerrado): `entrenamiento.py` y `punto_control.py` (A4-3, A4-4), `canal.py` y `filtros.py` (A3-4, A3-5), `procedencia.py` (A5-8), y las pruebas `test_ablacion.py`, `test_pytorch.py`, `test_zenith_data.py`, `test_procedencia.py`. Los estados de las tablas de abajo siguen siendo los de la ronda 2 hasta que se ejecute la suite sobre `HEAD`.
+
+**A2-1 y A2-2 siguen `Abierto-impl`.** El diseño aprobado (plan de la ronda 1) fija: `d_ff` múltiplo de 8 (con múltiplos de 64 no se alcanza ±0,5 %), tabla para XS, S y las dos geometrías de 125M, mezcladores dimensionados para recortar `d_ff` ≲ 13 %, y brazos de 12 h C0, C0+Canon, C0+RNoPE-SWA, C1 y C5. No se escribió código porque sin ejecución no se puede comprobar la paridad bit a bit de C0, que es la condición de aceptación.
+
+**Línea base medida sobre `HEAD` (`49a23c9`)**, registrada por el arnés (`.git/studio-handoffs/…/1-tests.txt`), no por una ejecución directa de esta ronda: `PYTHONPATH=zenith-lm:assistant ASTER_LLAMA_SERVER=… zenith-lm/.venv/bin/python -m pytest --deselect=…::test_humo_cuda` → **292 pasan, 1 deseleccionada (`test_humo_cuda`, CUDA pendiente), 66,87 s**. Sustituye a la cifra de 284 de arriba, que es anterior al parche. Esto confirma que el parche de A2-5/6/7 no rompe la suite, pero no prueba la tolerancia en BF16 ni la paridad de logits de C0 (no se ha capturado ninguna referencia bit a bit). En las rondas 1 a 3 `python` se denegó por requerir aprobación en una sesión no interactiva; A2-1 y A2-2 siguen sin código por ese motivo, no por diseño.
+
 ## Leyenda de estado
 
 - **Errata**: corregido en `ERRATAS.md`; el documento original queda intacto. La corrección procede de la auditoría 2.1, no de una consulta nueva.
@@ -120,10 +135,10 @@ Fecha de corte: 2026-12-16. Complementa `REGISTRO_HALLAZGOS.md` (que mantiene el
 
 - **P0 y P1 resueltos o con bloqueo justificado: NO.** El P0 y 13 de los 15 P1 siguen abiertos (A3-3 y A5-9 tienen solo corrección documental; A5-9 conserva la condición de FTO). Los bloqueos externos (el P0 y 5 P1: datos sin autorizar, GPU ausente) están justificados; los 8 P1 `Abierto-impl` **no** lo están: dependen únicamente del bloqueo de ejecución de esta sesión.
 - **Pruebas ejecutadas y registradas:** solo la línea base sobre el árbol sin modificar.
-- **Validación independiente:** no hay diff de código que revisar.
+- **Validación independiente:** el diff de código de esta ronda es nulo, pero el commit `49a23c9` sí trae código sin ejecutar. Revisado por lectura en la ronda 3: `_entradas_gdn` (`ablacion.py:7-17`) y `reiniciar()` (`modelo.py:74-103`) hacen lo que dice la Conciliación; nada de ello está probado por ejecución.
 
 ## Para retomar
 
 1. Conceder `python`/`pytest` con `PYTHONPATH=zenith-lm:assistant` (y `git diff`), o ejecutar la suite en el arnés tras cada cambio.
-2. Orden previsto: A2-7 → A2-1/A2-2 → A4-3 (invertir `test_pytorch.py:454`) y A4-4 → A3-4, A3-5, A3-6, A5-8 → resto de P2 implementables.
+2. Orden previsto: ejecutar la suite sobre `HEAD` (A2-5/6/7 ya tienen parche para C0, falta confirmarlo) → A2-1/A2-2 → A4-3 (invertir `test_pytorch.py:454`) y A4-4 → A3-4, A3-5, A3-6, A5-8 → resto de P2 implementables.
 3. Autorizaciones que siguen pendientes: descarga de Common Pile EN, TDX, BOUA y Parlament; sesión en la RTX 4060 para EXP-C1/C3 y `test_humo_cuda`; instalar `tokenizers==0.23.3`.
