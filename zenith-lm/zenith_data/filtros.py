@@ -452,7 +452,26 @@ def identificar_idioma(texto: str) -> tuple[str | None, float]:
     return None, 0.0
 
 
-def motivos_de_baja_calidad(texto: str, min_caracteres: int = 64, max_caracteres: int = 200_000) -> list[str]:
+MAX_CARACTERES = 200_000
+
+
+def segmentar_documento(texto: str):
+    """Conserva el texto y evita el rechazo por longitud antes de tokenizar."""
+    inicio = 0
+    while len(texto) - inicio > MAX_CARACTERES:
+        limite = inicio + MAX_CARACTERES
+        # Buscar solo en la última mitad evita emitir fragmentos diminutos.
+        medio = inicio + MAX_CARACTERES // 2
+        corte = texto.rfind("\n\n", medio, limite)
+        if corte == -1:
+            corte = max(texto.rfind(" ", medio, limite), texto.rfind("\n", medio, limite))
+        fin = limite if corte == -1 else corte + 1
+        yield texto[inicio:fin]
+        inicio = fin
+    yield texto[inicio:]
+
+
+def motivos_de_baja_calidad(texto: str, min_caracteres: int = 64, max_caracteres: int = MAX_CARACTERES) -> list[str]:
     motivos = []
     if len(texto) < min_caracteres:
         motivos.append("muy_corto")

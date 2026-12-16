@@ -52,6 +52,8 @@ def evaluar(fuente: dict) -> tuple[str, str]:
     if contenido is not None and (not isinstance(contenido, str) or contenido not in PERMITIDAS):
         return "rechazada", "Licencia del contenido fuera de la política"
     if fuente.get("tipo") == "web_rastreada":
+        if contenido is None:
+            return "pendiente", "La licencia de colección no se extiende al contenido sin evidencia por página"
         return "pendiente", "La ficha de colección no acredita los derechos de cada página"
     if fuente.get("verificacion_pendiente", False) is not False:
         return "pendiente", "Falta verificar el alcance o los derechos del lote"

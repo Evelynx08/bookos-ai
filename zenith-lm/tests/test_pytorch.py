@@ -196,6 +196,13 @@ class Gradientes(unittest.TestCase):
         self.assertEqual(int(validos), int(validos16))
         self.assertLess(abs(float(suma - suma16) / int(validos)), 0.05)
 
+    def test_inicializacion_rechaza_tensores_sin_regla(self):
+        modelo = ZenithModelo(CONFIGURACIONES["gqa_2_grupos"])
+        pesos = {**modelo.pesos(), "dt_bias": torch.nn.Parameter(torch.empty(16))}
+        with patch.object(modelo, "pesos", return_value=pesos):
+            with self.assertRaisesRegex(ValueError, "dt_bias"):
+                modelo.reiniciar(0)
+
     def test_inicializacion_reproducible_e_independiente_del_generador_global(self):
         cfg = self.cfg
         a, b = ZenithModelo(cfg), ZenithModelo(cfg)
@@ -443,6 +450,51 @@ class PuntosDeControl(unittest.TestCase):
             corte = punto_control.cargar(raiz / "s2" / punto_control.nombre(6))
             torch.testing.assert_close(corte["rng"]["cpu"], b["rng"]["cpu"], atol=0, rtol=0)
 
+    def test_reanuda_con_otro_microlote_y_mismas_muestras(self):
+        with TemporaryDirectory() as d:
+            raiz = Path(d)
+            cfg = self._preparar(raiz, micro_lote=4, acumulacion=2)
+            continuo = Entrenador(cfg)
+            continuo.entrenar()
+            parcial = Entrenador(replace(cfg, salida=str(raiz / "interrumpido")))
+            parcial.entrenar(6)
+            reanudado = Entrenador(replace(parcial.cfg, micro_lote=2, lote_global=8))
+            reanudado.restaurar(parcial.salida / punto_control.nombre(6))
+            reanudado.entrenar()
+            self.assertEqual(continuo.estado, reanudado.estado)
+            for nombre, peso in continuo.modelo.pesos().items():
+                torch.testing.assert_close(peso, reanudado.modelo.peso(nombre), rtol=0, atol=1e-5)
+            self.assertIn("cambio_microlote", (reanudado.salida / "metricas.jsonl").read_text())
+
+    def test_fin_de_sesion_guarda_el_ultimo_paso_completo(self):
+        with TemporaryDirectory() as d:
+            e = Entrenador(self._preparar(Path(d)))
+            paso = e.paso
+
+            def solicitar_fin():
+                registro = paso()
+                (e.salida / "FIN_SESION").touch()
+                return registro
+
+            with patch.object(e, "paso", side_effect=solicitar_fin):
+                e.entrenar()
+            self.assertEqual(e.estado.paso, 1)
+            ruta = punto_control.ultimo(e.salida)
+            self.assertEqual(punto_control.cargar(ruta)["estado"]["paso"], 1)
+
+    def test_rechaza_precision_distinta_salvo_autorizacion(self):
+        with TemporaryDirectory() as d:
+            cfg = self._preparar(Path(d))
+            original = Entrenador(cfg)
+            original.entrenar(1)
+            destino = Entrenador(replace(cfg, precision="bf16"))
+            ruta = original.salida / punto_control.nombre(1)
+            with self.assertRaisesRegex(ValueError, "--cambiar-precision"):
+                destino.restaurar(ruta)
+            destino.restaurar(ruta, cambiar_precision=True)
+            self.assertEqual(destino.estado, original.estado)
+            self.assertIn("cambio_precision", (destino.salida / "metricas.jsonl").read_text())
+
     def test_rechaza_puntos_manipulados_incompletos_o_de_otra_configuracion(self):
         with TemporaryDirectory() as d:
             raiz = Path(d)
@@ -468,6 +520,19 @@ class PuntosDeControl(unittest.TestCase):
             punto_control.guardar(incompatible, {"versiones": {"torch": torch.torch_version.TorchVersion("2.15")}})
             with self.assertRaisesRegex(pickle.UnpicklingError, "TorchVersion"):
                 punto_control.cargar(incompatible)
+
+    def test_espejo_verificado_ignora_el_punto_corrupto_mas_reciente(self):
+        with TemporaryDirectory() as d:
+            raiz = Path(d)
+            espejo = raiz / "espejo"
+            rutas = [raiz / punto_control.nombre(paso) for paso in (1, 2)]
+            for ruta in rutas:
+                punto_control.guardar(ruta, {"valor": 7}, espejo=espejo)
+                self.assertTrue(punto_control.verificar_copia(ruta, espejo / ruta.name))
+            corrupto = espejo / rutas[-1].name
+            corrupto.write_bytes(b"parcial")
+            self.assertFalse(punto_control.verificar_copia(rutas[-1], corrupto))
+            self.assertEqual(punto_control.ultimo(espejo), espejo / rutas[0].name)
 
     def test_cambiar_el_horizonte_exige_bandera_y_queda_registrado(self):
         with TemporaryDirectory() as d:

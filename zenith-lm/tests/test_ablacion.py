@@ -35,12 +35,30 @@ class Ablacion(unittest.TestCase):
     def test_wy_reproduce_gradientes_de_proyecciones_puertas_y_estado(self):
         for semilla in (3, 17, 47):
             with self.subTest(semilla=semilla):
-                datos = tuple(t.requires_grad_() for t in entradas_gdn(semilla, torch.float64))
+                datos = entradas_gdn(semilla, torch.float64)
+                datos[3][..., 1] = -1000
+                datos[4][..., 3] = 0
+                datos[4][..., 4] = 1
+                datos = tuple(t.requires_grad_() for t in datos)
                 esperados, estado = gdn_recurrente(*datos)
                 gradientes = torch.autograd.grad(esperados.square().sum() + estado.square().sum(), datos)
                 obtenidos, estado = gdn_wy(*datos, bloque=4)
                 otros = torch.autograd.grad(obtenidos.square().sum() + estado.square().sum(), datos)
                 torch.testing.assert_close(otros, gradientes, atol=1e-11, rtol=0)
+
+    def test_contrato_gdn_y_estado_bf16_en_fp32(self):
+        datos = entradas_gdn(17, torch.float64)
+        for operacion in (gdn_recurrente, lambda *xs: gdn_wy(*xs, bloque=4)):
+            with self.assertRaisesRegex(ValueError, "normalizadas"):
+                operacion(datos[0], datos[1] * 2, *datos[2:])
+            for puertas in ((datos[3].abs() + 1, datos[4]), (datos[3], datos[4] + 1)):
+                with self.assertRaisesRegex(ValueError, "beta"):
+                    operacion(*datos[:3], *puertas, datos[-1])
+            bf16 = tuple(t.to(torch.bfloat16) for t in datos)
+            resultado = operacion(*bf16)
+            self.assertTrue(all(t.dtype == torch.float32 for t in resultado))
+            # Con estas entradas BF16 la desviación máxima medida frente a FP64 fue 0,0061.
+            torch.testing.assert_close(resultado, operacion(*datos), atol=0.008, rtol=0, check_dtype=False)
 
     def test_prefill_wy_continua_en_modo_recurrente_y_respeta_causalidad(self):
         *secuencias, estado = entradas_gdn(47, torch.float64)

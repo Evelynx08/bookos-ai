@@ -1,6 +1,6 @@
 # Registro de hallazgos — Auditoría Ciclo 2.1
 
-Identificadores únicos con el prefijo del subagente que los detectó: `A1` fuentes, `A2` arquitecturas y matemáticas, `A3` corpus y tokenizador, `A4` rendimiento, energía e infraestructura, `A5` legal, `A6` integridad del repositorio. El detalle y la evidencia completa de cada uno están en el documento indicado. **Estado** de todos al cierre: *Abierto* (esta auditoría no corrige nada).
+Identificadores únicos con el prefijo del subagente que los detectó: `A1` fuentes, `A2` arquitecturas y matemáticas, `A3` corpus y tokenizador, `A4` rendimiento, energía e infraestructura, `A5` legal, `A6` integridad del repositorio. El detalle y la evidencia completa de cada uno están en el documento indicado. **Estado** de todos al cierre de la auditoría 2.1: *Abierto* (esta auditoría no corrige nada). El estado actual por hallazgo está en `ESTADO_CICLO_2_2.md` y las correcciones a documentos ajenos en `ERRATAS.md`.
 
 Gravedad: **P0** bloquea de forma segura, legal o científicamente válida la fase afectada · **P1** debe corregirse antes de implementar o ejecutar el componente · **P2** mejora recomendable · **P3** observación menor.
 

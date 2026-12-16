@@ -80,12 +80,25 @@ class ZenithModelo(nn.Module):
         generador = torch.Generator(device="cpu")
         generador.manual_seed(semilla)
         residual = 1 / sqrt(2 * self.cfg.capas)
-        for nombre, p in self.pesos().items():
-            if p.ndim == 1:
+        unitarios = {"output_norm"}
+        normales = {"token_embd"}
+        proyecciones = set()
+        for capa in range(self.cfg.capas):
+            prefijo = f"blk.{capa}."
+            unitarios.update(prefijo + n for n in ("attn_norm", "attn_q_norm", "attn_k_norm", "ffn_norm"))
+            normales.update(prefijo + n for n in ("attn_q", "attn_k", "attn_v", "ffn_gate", "ffn_up"))
+            proyecciones.update(prefijo + n for n in ("attn_output", "ffn_down"))
+        pesos = self.pesos()
+        esperados = {n + ".weight" for n in unitarios | normales | proyecciones}
+        if pesos.keys() != esperados:
+            raise ValueError(f"Tensores sin regla de inicialización o ausentes: {sorted(pesos.keys() ^ esperados)}")
+        for nombre, p in pesos.items():
+            tipo = nombre.removesuffix(".weight")
+            if tipo in unitarios:
                 p.fill_(1.0)
                 continue
             w = torch.randn(p.shape, generator=generador, dtype=torch.float32) * std
-            if nombre.endswith(("attn_output.weight", "ffn_down.weight")):
+            if tipo in proyecciones:
                 w *= residual
             p.copy_(w)
 

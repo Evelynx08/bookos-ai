@@ -27,7 +27,7 @@ from zenith_lm.tokenizador import ESPECIALES, cargar
 
 from .contaminacion import Detector
 from .conversaciones import tokenizar_conversacion
-from .filtros import analizar_idioma, anonimizar, motivos_de_baja_calidad, normalizar
+from .filtros import analizar_idioma, anonimizar, MAX_CARACTERES, motivos_de_baja_calidad, normalizar, segmentar_documento
 from .similitud import IndiceDuplicados, huella_exacta
 
 # Separa el preentrenamiento natural, las instrucciones sintéticas y la especialización en BookOS.
@@ -43,6 +43,7 @@ CREATE TABLE IF NOT EXISTS docs (
 CREATE TABLE IF NOT EXISTS fragmentos (nombre TEXT PRIMARY KEY, corpus TEXT, particion TEXT, entrada TEXT);
 CREATE TABLE IF NOT EXISTS contadores (clave TEXT PRIMARY KEY, siguiente INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS fuentes (id TEXT PRIMARY KEY, revision TEXT, obligaciones TEXT);
+CREATE TABLE IF NOT EXISTS familias (clave TEXT PRIMARY KEY, particion TEXT NOT NULL);
 """
 
 
@@ -89,6 +90,39 @@ class Canal:
         self._pendientes: dict[tuple[str, str, str], list] = defaultdict(list)
         self._filas: list[tuple] = []
         self._tokens_pendientes = 0
+
+    def _particion(self, clave: str) -> str:
+        return ("validacion" if int(huella_exacta(clave)[:8], 16) % 100 < self.pct_validacion
+                else "entrenamiento")
+
+    def _segmentos(self, fuente: str, item: dict):
+        familia = item.get("familia") or item.get("signatura")
+        if familia is not None:
+            if not isinstance(familia, str) or not normalizar(familia):
+                raise ValueError("La familia o signatura debe ser texto")
+            clave = normalizar(familia).casefold()
+            explicita = item.get("particion")
+            if explicita is not None and explicita not in PARTICIONES:
+                raise ValueError(f"Partición desconocida: {explicita}")
+            asignada = self.db.execute("SELECT particion FROM familias WHERE clave=?", (clave,)).fetchone()
+            if asignada:
+                particion = asignada[0]
+                if explicita is not None and explicita != particion:
+                    raise ValueError("La partición explícita contradice la familia o signatura")
+            else:
+                particion = explicita or self._particion(clave)
+                self.db.execute("INSERT INTO familias VALUES (?, ?)", (clave, particion))
+            item = {**item, "particion": particion}
+        if item.get("mensajes") is not None:
+            yield item
+            return
+        texto = normalizar(item["texto"])
+        if len(texto) <= MAX_CARACTERES:
+            yield {**item, "texto": texto}
+            return
+        particion = item.get("particion") or self._particion(f"{fuente}:{item['id']}")
+        for numero, parte in enumerate(segmentar_documento(texto), 1):
+            yield {**item, "texto": parte, "id": f"{item['id']}#segmento-{numero}", "particion": particion}
 
     def _evaluar(self, fuente: str, corpus: str, item: dict, idioma_declarado: str | None) -> tuple:
         doc = str(item["id"])
@@ -138,8 +172,7 @@ class Canal:
             return fila("rechazado", f"idioma_discrepante:{idioma_declarado}", unico, idioma=idioma), None
         if self.detector and (hallazgos := self.detector.revisar(analizado)):
             return fila("rechazado", f"contaminacion:{hallazgos[0].tipo}", unico, idioma=idioma), None
-        particion = item.get("particion") or (
-            "validacion" if int(huella_exacta(texto)[:8], 16) % 100 < self.pct_validacion else "entrenamiento")
+        particion = item.get("particion") or self._particion(texto)
         if particion not in PARTICIONES:
             raise ValueError(f"Partición desconocida: {particion}")
         return (fila("aceptado", "", unico, original, idioma=idioma, particion=particion),
@@ -164,12 +197,14 @@ class Canal:
             for n, item in enumerate(documentos):
                 if n < hechos:
                     continue
-                resultado, aceptado = self._evaluar(id_fuente, corpus, item, idioma_declarado)
-                self._filas.append(resultado)
-                if aceptado:
-                    *clave, ids, mascara = aceptado
-                    self._pendientes[tuple(clave)].append((resultado["doc"], ids, mascara))
-                    self._tokens_pendientes += len(ids)
+                # La unidad de progreso sigue siendo el documento de origen.
+                for segmento in self._segmentos(id_fuente, item):
+                    resultado, aceptado = self._evaluar(id_fuente, corpus, segmento, idioma_declarado)
+                    self._filas.append(resultado)
+                    if aceptado:
+                        *clave, ids, mascara = aceptado
+                        self._pendientes[tuple(clave)].append((resultado["doc"], ids, mascara))
+                        self._tokens_pendientes += len(ids)
                 leidos = n + 1
                 # Un lote de rechazos también debe liberar sus filas aunque produzca cero tokens.
                 if self._tokens_pendientes >= self.tam_fragmento or len(self._filas) >= 4096:

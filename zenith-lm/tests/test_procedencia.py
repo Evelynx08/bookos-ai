@@ -34,6 +34,14 @@ class Procedencia(unittest.TestCase):
                          "rechazada")
         self.assertEqual(evaluar(dict(base, licencia_coleccion="LicenseRef-BookOS"))[0], "rechazada")
 
+    def test_cc0_del_contenedor_web_no_autoriza_el_contenido(self):
+        fuente = dict(FUENTE, tipo="web_rastreada", licencia_coleccion="CC0-1.0", licencia_contenido=None)
+        estado, motivo = evaluar(fuente)
+        self.assertEqual(estado, "pendiente")
+        self.assertIn("por página", motivo)
+        with self.assertRaises(PermissionError):
+            exigir_leible(fuente)
+
     def test_revision_inmutable_obligatoria(self):
         fuente_sin_revision = {k: v for k, v in FUENTE.items() if k != "revision"}
         self.assertIn("commit", evaluar(fuente_sin_revision)[1])

@@ -59,6 +59,31 @@ class IndiceDesfasado(unittest.TestCase):
 
 
 class CanalDatos(unittest.TestCase):
+    def test_segmentos_conservan_texto_y_particion_de_origen(self):
+        from zenith_data.filtros import MAX_CARACTERES, segmentar_documento
+        texto = "Esto es un párrafo con palabras.\n\n" * 7370
+        partes = list(segmentar_documento(texto))
+        self.assertGreater(len(partes), 1)
+        self.assertEqual("".join(partes), texto)
+        self.assertTrue(all(len(p) <= MAX_CARACTERES for p in partes))
+        with TemporaryDirectory() as d:
+            raiz = Path(d)
+            tok = raiz / "tok.json"
+            entrenar_bpe(["Aquest document està en català."], tok, 384)
+            canal = Canal(raiz / "salida", tok, None, pct_validacion=50)
+            try:
+                cat = {"id": "ca", "familia": "DOGV/2026/34", "texto": texto}
+                esp = {"id": "es", "signatura": "dogv/2026/34", "texto": "documento"}
+                a = list(canal._segmentos("dogv-ca", cat))
+                b, = canal._segmentos("dogv-es", esp)
+                self.assertEqual({doc["particion"] for doc in a}, {b["particion"]})
+                self.assertEqual(len({doc["id"] for doc in a}), len(a))
+                otra = "validacion" if b["particion"] == "entrenamiento" else "entrenamiento"
+                with self.assertRaisesRegex(ValueError, "contradice"):
+                    list(canal._segmentos("dogv-ca", dict(cat, particion=otra)))
+            finally:
+                canal.cerrar()
+
     def test_reanuda_el_canal_con_fragmentos_identicos_y_cuenta_duplicados(self):
         frase = "Este documento explica por qué las cajas del almacén se colocan sobre las mesas. "
         texto = frase + "El conductor prepara una lista diferente cuando llega desde otra ciudad."

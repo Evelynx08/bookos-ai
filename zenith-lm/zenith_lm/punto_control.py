@@ -7,6 +7,8 @@ o a medio escribir se rechaza sin ejecutar nada de su contenido.
 import hashlib
 import os
 import re
+import shutil
+import tempfile
 from pathlib import Path
 
 import torch
@@ -30,18 +32,50 @@ def nombre(paso: int) -> str:
     return f"punto-{paso:08d}.pt"
 
 
-def guardar(ruta: Path, contenido: dict) -> str:
-    """Escribe en un temporal, sincroniza y publica con `os.replace`. La huella se publica la última:
-    un corte entre ambos deja un punto sin huella, que `cargar` rechaza."""
-    temporal = ruta.with_name(f".{ruta.name}.tmp")
-    torch.save({"version": VERSION, **contenido}, temporal)
+def _publicar(temporal: Path, ruta: Path, huella: str) -> None:
     with temporal.open("rb") as f:
         os.fsync(f.fileno())
-    huella = _huella(temporal)
+    firma = _ruta_huella(temporal)
+    with firma.open("w", encoding="ascii") as f:
+        f.write(huella + "\n")
+        f.flush()
+        os.fsync(f.fileno())
     os.replace(temporal, ruta)
-    huella_tmp = _ruta_huella(ruta).with_name(f".{_ruta_huella(ruta).name}.tmp")
-    huella_tmp.write_text(huella + "\n", encoding="ascii")
-    os.replace(huella_tmp, _ruta_huella(ruta))
+    os.replace(firma, _ruta_huella(ruta))
+    fd = os.open(ruta.parent, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def verificar_copia(origen: Path, destino: Path) -> bool:
+    """Contrasta ambas copias con la huella registrada en el origen."""
+    try:
+        esperada = _ruta_huella(origen).read_text(encoding="ascii").strip()
+        return _huella(origen) == esperada and (destino == origen or _huella(destino) == esperada)
+    except FileNotFoundError:
+        return False
+
+
+def guardar(ruta: Path, contenido: dict, *, espejo: Path | None = None) -> str:
+    """La firma se publica al final para que un corte no deje visible un punto corrupto."""
+    mismo_directorio = espejo is not None and espejo.resolve() == ruta.parent.resolve()
+    if mismo_directorio:
+        raise ValueError("El espejo debe apuntar a un directorio diferente")
+    with tempfile.TemporaryDirectory(dir=ruta.parent) as tmp:
+        temporal = Path(tmp) / ruta.name
+        torch.save({"version": VERSION, **contenido}, temporal)
+        huella = _huella(temporal)
+        _publicar(temporal, ruta, huella)
+    if espejo is not None:
+        espejo.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=espejo) as tmp:
+            temporal = Path(tmp) / ruta.name
+            shutil.copyfile(ruta, temporal)
+            if _huella(temporal) != huella:
+                raise ValueError(f"La copia no reproduce la huella SHA-256: {ruta.name}")
+            _publicar(temporal, espejo / ruta.name, huella)
     return huella
 
 
@@ -67,9 +101,11 @@ def _completos(directorio: Path) -> list[Path]:
 
 
 def ultimo(directorio: Path) -> Path | None:
-    """El punto con más pasos cuya huella existe; los incompletos se ignoran."""
-    candidatos = _completos(directorio)
-    return candidatos[-1] if candidatos else None
+    """Busca el punto más reciente que todavía coincide con su huella."""
+    for ruta in reversed(_completos(directorio)):
+        if verificar_copia(ruta, ruta):
+            return ruta
+    return None
 
 
 def rotar(directorio: Path, conservar: int) -> list[Path]:

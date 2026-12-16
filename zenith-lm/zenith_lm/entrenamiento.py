@@ -11,6 +11,7 @@ import hashlib
 import json
 import math
 import os
+import signal
 import subprocess
 import time
 from dataclasses import asdict, dataclass, field
@@ -63,6 +64,9 @@ class ConfigEntrenamiento:
     determinista: bool = False
     # 0 conserva todos los puntos; N > 0 deja solo los N más recientes tras cada guardado.
     conservar_puntos: int = 0
+    lote_global: int | None = None
+    cada_minutos: float | None = None
+    espejo: str | None = None
 
     def __post_init__(self):
         if self.precision not in PRECISIONES:
@@ -74,12 +78,22 @@ class ConfigEntrenamiento:
         if min(self.micro_lote, self.acumulacion, self.pasos, self.trozo_perdida, self.nan_max_consecutivos,
                self.cada_punto_control, self.cada_registro) < 1 or self.calentamiento < 0:
             raise ValueError("Tamaños de lote, pasos y límites deben ser positivos")
+        if self.lote_global is not None:
+            if self.lote_global < self.micro_lote or self.lote_global % self.micro_lote:
+                raise ValueError("El lote global debe ser un múltiplo positivo del microlote")
+            object.__setattr__(self, "acumulacion", self.lote_global // self.micro_lote)
+        if self.cada_minutos is not None and (not math.isfinite(self.cada_minutos) or self.cada_minutos <= 0):
+            raise ValueError("El intervalo de guardado debe ser finito y positivo")
         if self.conservar_puntos < 0:
             raise ValueError("conservar_puntos no puede ser negativo")
         if not (0 <= self.lr_minimo_ratio <= 1 and self.lr > 0 and self.recorte > 0):
             raise ValueError("Tasa de aprendizaje o recorte fuera de rango")
         if isinstance(self.modelo, str) and self.modelo not in PRESETS:
             raise ValueError(f"Preset desconocido: {self.modelo}")
+
+    @property
+    def muestras_por_paso(self) -> int:
+        return self.micro_lote * self.acumulacion
 
     def config_modelo(self) -> ConfigZenith:
         return PRESETS[self.modelo] if isinstance(self.modelo, str) else ConfigZenith(**self.modelo)
@@ -208,7 +222,7 @@ class Entrenador:
         modo que acumular da el mismo gradiente que procesar el lote de una vez.
         """
         cfg, estado = self.cfg, self.estado
-        global_ = cfg.micro_lote * cfg.acumulacion
+        global_ = cfg.muestras_por_paso
         x, y, procedencias = self.conjunto.lote_con_procedencia(estado.muestras, global_)
         validos_por_muestra = np.count_nonzero(y != IGNORAR, axis=1)
         validos = int(validos_por_muestra.sum())
@@ -281,7 +295,8 @@ class Entrenador:
             "tokens_procesados_s": procesados / segundos if segundos > 0 else None,
             "tokens_s": validos / segundos if segundos > 0 else None, "segundos_paso": segundos,
             "saltado": saltado, "motivo_salto": motivo, "saltados_total": estado.saltados,
-            "muestras": estado.muestras,
+            "muestras": estado.muestras, "dispositivo": str(self.dispositivo),
+            "micro_lote": cfg.micro_lote, "lote_global": cfg.muestras_por_paso, "precision": cfg.precision,
             "consumidos_por_fuente": dict(estado.consumidos_por_fuente),
             "consumidos_por_idioma": dict(estado.consumidos_por_idioma),
             "escala_fp16": self.escalador.get_scale() if self.escalador else None,
@@ -318,17 +333,21 @@ class Entrenador:
         with (self.salida / "metricas.jsonl").open("a", encoding="utf-8") as f:
             f.write(json.dumps(registro, ensure_ascii=False) + "\n")
 
-    def entrenar(self, hasta: int | None = None) -> None:
+    def entrenar(self, hasta: int | None = None, *, detener=None) -> None:
         cfg = self.cfg
         objetivo = cfg.pasos if hasta is None else hasta
+        proximo = time.monotonic() + cfg.cada_minutos * 60 if cfg.cada_minutos else math.inf
         while self.estado.paso < objetivo:
+            if (self.salida / "FIN_SESION").exists() or (detener is not None and detener()):
+                break
             registro = self.paso()
             if self.estado.paso % cfg.cada_registro == 0:
                 self._registrar(registro)
             if cfg.cada_evaluacion and self.validacion and self.estado.paso % cfg.cada_evaluacion == 0:
                 self._registrar({"paso": self.estado.paso, "evaluacion": self.evaluar(self.validacion)})
-            if self.estado.paso % cfg.cada_punto_control == 0:
+            if self.estado.paso % cfg.cada_punto_control == 0 or time.monotonic() >= proximo:
                 self.guardar()
+                proximo = time.monotonic() + cfg.cada_minutos * 60 if cfg.cada_minutos else math.inf
         if self._guardado_en != self.estado.paso:
             self.guardar()
 
@@ -341,7 +360,7 @@ class Entrenador:
             "estado": asdict(self.estado),
             "rng": {"cpu": torch.get_rng_state(),
                     "cuda": torch.cuda.get_rng_state_all() if self.dispositivo.type == "cuda" else None},
-            "configuracion": json.dumps(asdict(self.cfg), sort_keys=True),
+            "configuracion": json.dumps({**asdict(self.cfg), "lote_global": self.cfg.muestras_por_paso}, sort_keys=True),
             "huella_datos": self.conjunto.huella,
             "huella_muestras": self.conjunto.huella_muestras(),
             "huella_pesos": huella_pesos(self.modelo),
@@ -349,13 +368,13 @@ class Entrenador:
             "dispositivo": self.dispositivo.type,
             "versiones": {"torch": str(torch.__version__), "numpy": str(np.__version__)},
             "commit": _commit(),
-        })
+        }, espejo=Path(self.cfg.espejo) if self.cfg.espejo else None)
         self._guardado_en = self.estado.paso
         if self.cfg.conservar_puntos:
             punto_control.rotar(self.salida, self.cfg.conservar_puntos)
         return ruta
 
-    def restaurar(self, ruta: Path, nuevo_horizonte: bool = False) -> None:
+    def restaurar(self, ruta: Path, nuevo_horizonte: bool = False, *, cambiar_precision: bool = False) -> None:
         """`nuevo_horizonte` acepta que `pasos` difiera del punto. La tasa de aprendizaje depende de
         `pasos` (el coseno se estira o se encoge), así que cambiarlo a mitad de entrenamiento hace
         saltar la tasa en el paso de reanudación; por eso hay que pedirlo y queda registrado."""
@@ -364,7 +383,13 @@ class Entrenador:
         actual = asdict(self.cfg)
         # Solo se exige lo que cambiaría la trayectoria; alargar los intervalos es legítimo.
         # `trozo_perdida` cambia el orden de la suma de la entropía cruzada y con ello los últimos bits.
-        for clave in ("modelo", "semilla", "micro_lote", "acumulacion", "contexto", "precision",
+        lote_anterior = anterior.get("lote_global") or anterior["micro_lote"] * anterior["acumulacion"]
+        if lote_anterior != self.cfg.muestras_por_paso:
+            raise ValueError("El punto de control se hizo con otra configuración: lote_global")
+        precision_cambiada = anterior["precision"] != actual["precision"]
+        if precision_cambiada and not cambiar_precision:
+            raise ValueError("El punto usa otra precisión. Pasa --cambiar-precision si es intencionado")
+        for clave in ("modelo", "semilla", "contexto",
                       "lr", "lr_minimo_ratio", "calentamiento", "beta1", "beta2", "epsilon_adam",
                       "weight_decay", "recorte", "trozo_perdida"):
             if anterior[clave] != actual[clave]:
@@ -382,8 +407,12 @@ class Entrenador:
         with torch.no_grad():
             for nombre, p in pesos.items():
                 p.copy_(punto["pesos"][nombre])
-        self.optimizador.load_state_dict(punto["optimizador"])
-        if self.escalador and punto["escalador"]:
+        optimizador = punto["optimizador"]
+        for previo, grupo in zip(optimizador["param_groups"], self.optimizador.param_groups, strict=True):
+            # El dispositivo actual decide dónde vive el contador de cada parámetro.
+            previo["fused"] = grupo["fused"]
+        self.optimizador.load_state_dict(optimizador)
+        if self.escalador and punto["escalador"] and not precision_cambiada:
             self.escalador.load_state_dict(punto["escalador"])
         estado = punto["estado"]
         self.estado = Estado(**estado)
@@ -391,11 +420,19 @@ class Entrenador:
             self.estado.consumidos_por_fuente["historico_sin_procedencia"] = self.estado.tokens
             self.estado.consumidos_por_idioma["historico_sin_procedencia"] = self.estado.tokens
         torch.set_rng_state(punto["rng"]["cpu"])
-        if punto["rng"]["cuda"] is not None and self.dispositivo.type == "cuda":
-            torch.cuda.set_rng_state_all(punto["rng"]["cuda"])
+        rng_cuda = punto["rng"]["cuda"]
+        if self.dispositivo.type == "cuda" and rng_cuda is not None and len(rng_cuda) == torch.cuda.device_count():
+            torch.cuda.set_rng_state_all(rng_cuda)
         if huella_pesos(self.modelo) != punto["huella_pesos"]:
             raise ValueError("Los pesos restaurados no reproducen la huella del punto")
         self._guardado_en = self.estado.paso
+        if anterior["micro_lote"] != actual["micro_lote"]:
+            self._registrar({"evento": "cambio_microlote", "paso": self.estado.paso,
+                             "anterior": anterior["micro_lote"], "actual": actual["micro_lote"],
+                             "lote_global": lote_anterior})
+        if precision_cambiada:
+            self._registrar({"evento": "cambio_precision", "paso": self.estado.paso,
+                             "anterior": anterior["precision"], "actual": actual["precision"]})
         if horizonte_cambiado:
             self._registrar({"evento": "nuevo_horizonte", "paso": self.estado.paso,
                              "pasos_anterior": anterior["pasos"], "pasos_nuevo": actual["pasos"]})
@@ -413,16 +450,34 @@ def main():
     parser.add_argument("--reanudar", action="store_true", help="Continúa desde el último punto de control")
     parser.add_argument("--nuevo-horizonte", action="store_true",
                         help="Acepta reanudar con un `pasos` distinto del punto (la tasa de aprendizaje salta)")
+    parser.add_argument("--cambiar-precision", action="store_true", help="Autoriza cambiar la precisión al reanudar")
+    parser.add_argument("--cada-minutos", type=float, help="Intervalo adicional entre guardados")
     parser.add_argument("--hasta", type=int, help="Detiene el entrenamiento en este paso (guarda un punto)")
     parser.add_argument("--exportar-gguf", type=Path)
     args = parser.parse_args()
-    entrenador = Entrenador(ConfigEntrenamiento.desde_json(args.config))
+    configuracion = json.loads(args.config.read_text(encoding="utf-8"))
+    if args.cada_minutos is not None:
+        configuracion["cada_minutos"] = args.cada_minutos
+    entrenador = Entrenador(ConfigEntrenamiento(**configuracion))
     if args.reanudar:
         ultimo = punto_control.ultimo(entrenador.salida)
         if ultimo is None:
             raise SystemExit("No hay ningún punto de control válido para reanudar")
-        entrenador.restaurar(ultimo, args.nuevo_horizonte)
-    entrenador.entrenar(args.hasta)
+        entrenador.restaurar(ultimo, args.nuevo_horizonte, cambiar_precision=args.cambiar_precision)
+    interrumpido = False
+
+    def solicitar_fin(_senal, _marco):
+        nonlocal interrumpido
+        interrumpido = True
+
+    # Guardar a mitad de actualizar AdamW rompería la coherencia entre pesos y muestras.
+    anterior_term = signal.signal(signal.SIGTERM, solicitar_fin)
+    anterior_int = signal.signal(signal.SIGINT, solicitar_fin)
+    try:
+        entrenador.entrenar(args.hasta, detener=lambda: interrumpido)
+    finally:
+        signal.signal(signal.SIGTERM, anterior_term)
+        signal.signal(signal.SIGINT, anterior_int)
     if args.exportar_gguf:
         entrenador.exportar_gguf(args.exportar_gguf)
     print(json.dumps({"paso": entrenador.estado.paso, "tokens": entrenador.estado.tokens,
