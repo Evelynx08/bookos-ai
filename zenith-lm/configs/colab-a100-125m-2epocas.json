@@ -1,0 +1,20 @@
+{
+  "modelo": "125m",
+  "datos": "{ZENITH_DATOS}/datos",
+  "salida": "zenith-salida",
+  "tokenizador": "{ZENITH_DATOS}/tokenizer.json",
+  "semilla": 0,
+  "contexto": 2048,
+  "micro_lote": 8,
+  "lote_global": 32,
+  "pasos": 18840,
+  "lr": 0.0006,
+  "calentamiento": 300,
+  "cada_punto_control": 500,
+  "conservar_puntos": 3,
+  "precision": "auto",
+  "recomputar": false,
+  "dispositivo": "cuda",
+  "datos_validacion": "{ZENITH_DATOS}/validacion",
+  "cada_evaluacion": 500
+}

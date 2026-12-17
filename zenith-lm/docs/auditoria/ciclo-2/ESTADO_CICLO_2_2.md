@@ -110,6 +110,72 @@ Archivos tocados cuyo contenido **no se ha revisado en esta ronda** (no se da ni
 - **Riesgo aceptado:** `normalizar` solo se aplica a los datos de entrenamiento; un texto de usuario con `ŀ` en inferencia tokeniza distinto de lo visto.
 - CUDA, A3-7, A3-8 y la comprobación de A3-12 con `python -I` no se han tocado.
 
+## Ronda 10 (2026-12-16): A4-3 y A4-4 verificados contra el handoff §6 en CPU
+
+Pruebas en `tests/test_reanudacion.py` (12) y ampliación de `tests/test_colab.py`. Cada sospecha del plan se probó contra `HEAD` antes de tocar código. Línea base: 156 OK y 1 omitida (`test_humo_cuda`), 47,2 s. Tras los cambios: **168 OK y 1 omitida**, 82 s (el SIGTERM real y los subprocesos de la CLI añaden ~35 s).
+
+**Criterios, con resultado medido sobre `HEAD`.**
+- **a) Micro-lote** (`mb=4, acc=2` → reanudar con `mb=2, acc=4`, mismo lote global): ya pasaba (`test_reanuda_con_otro_microlote_y_mismas_muestras`, atol 1e-5, evento `cambio_microlote`).
+- **c) Precisión:** la parte de CPU ya pasaba (fp32→bf16 sin bandera se rechaza; con `--cambiar-precision` continúa y registra `cambio_precision`). **La parte fp16 (GradScaler a 65.536, 0 pasos NaN) no se pudo probar sin CUDA.** Por lectura, `restaurar` no carga el escalador guardado cuando la precisión cambia, y el nuevo `GradScaler("cuda")` arranca en 65.536 (valor por defecto de PyTorch, no medido aquí).
+- **d) Corte** entre `os.replace(pesos)` y `os.replace(huella)`: pasaba. `ultimo()` devuelve el punto anterior y la reanudación coincide con la ejecución continua (atol 1e-5).
+- **f) SIGTERM real a un subproceso** (`python -m zenith_lm.entrenamiento`): pasaba. Sale con código 0, deja un punto con el último paso registrado y vuelve a reanudar; el guardado tarda bastante menos de 30 s con el modelo diminuto (el límite de la prueba es 30 s; no se midió el tiempo exacto, y con el 125M y Drive será otro).
+- `--cada-minutos` (con `1e-9` guarda en cada paso aunque `cada_punto_control=1000`) y la huella truncada o vacía: pasaban.
+
+**Fallos reproducidos y corregidos.**
+1. **`FIN_SESION` no se consumía.** Tras una parada por `FIN_SESION`, el siguiente `--reanudar` salía con código 0 sin dar ni un paso (reproducido: `3 != 12`). Es el escenario PC→Colab→PC. Ahora `entrenar` borra el fichero al detectarlo. Consecuencia: un `FIN_SESION` que alguien deja *antes* de lanzar el proceso también se consume y ese proceso sale sin entrenar; no se distingue por fecha.
+2. **Huella con bytes no ASCII** (copia corrupta de Drive): `UnicodeDecodeError` desde `verificar_copia`/`cargar`, y `ultimo()` no caía al punto anterior. Ahora cuenta como huella que no coincide (`_leer_huella`).
+3. **El espejo no rotaba:** con `conservar_puntos=2` el local quedaba con 2 y el espejo con 4 (reproducido). Ahora se rota también, porque la cuota de Drive es la que se agota.
+4. **`--reanudar` ignoraba el espejo:** si el disco local se perdía (Colab recicla la sesión), salía con «No hay ningún punto de control válido» aunque Drive tuviera uno. Ahora elige el último válido entre local y espejo y, si gana el espejo, lo trae con `punto_control.traer` (misma copia con verificación SHA-256 que `guardar`). Con el último del espejo corrupto se queda con el anterior (prueba por CLI).
+5. **Cuaderno:** montaba Drive con `readonly=True` (el espejo no podía escribir), `subprocess.run(timeout=…)` mataba el proceso sin guardar y no usaba `--cada-minutos`. Ahora hay `ESPEJO_EN_DRIVE` (apagado de fábrica), `ESPEJO`, `CADA_MINUTOS`, y al agotar `MINUTOS_MAXIMOS` se envía SIGTERM. `test_colab.py` comprueba esto sobre el código de las celdas, pero **el cuaderno no se ejecutó**: las celdas siguen inertes con `EJECUTAR=False`.
+
+**Decisión sin cambio.** Si falla el espejo, `guardar` lanza y aborta el entrenamiento, con el punto local ya escrito y válido. Se mantiene: un espejo que falla en silencio dejaría a Colab sin copia fuera de la sesión sin que nadie lo sepa.
+
+**Pendiente (no hecho y por qué).**
+- **CUDA:** criterio b (CPU↔CUDA fp32), criterio c con fp16 real, `perfil_hardware`, reintento por `OutOfMemoryError`, `precision`/`micro_lote="auto"`, EXP-C1/C2/C3.
+- **Drive real:** latencia y atomicidad de `os.replace` sobre FUSE, tiempo del espejo del 125M, comportamiento de `drive.mount` con escritura.
+- **Cuaderno y configuración (A4-5, A4-6):** `colab-t4-125m.json` sigue apuntando a `/content/drive` (criterio g del handoff sigue incumplido por la ruta de datos), sigue la regla fija CUDA ≥ 13.2, no hay copia de datos con SHA-256 ni `perfil_hardware`, ni limpieza de `/content` al final.
+- Sin revisión independiente en esta ronda.
+
+## Ronda 11 (2026-12-16): A4-5 y A4-6, cuaderno y configuración sin rutas ni CUDA fijos
+
+Suite: **177 OK y 3 omitidas** (`test_humo_cuda` y dos más que dependen de `llama-server`/CUDA; no se miró cuáles en esta ronda), 115 s. `test_colab.py` pasa de 1 a 10 pruebas. Se comprobó una mutación (quitar la exigencia de capacidad ≥ 8 en `elegir_precision`): la prueba correspondiente falla.
+
+**Cambios.**
+- `configs/colab-t4-125m.json`: datos y tokenizador cuelgan de `{ZENITH_DATOS}`, `precision: "auto"`, `lote_global: 32` en lugar de `acumulacion: 32` (así `MICRO_LOTE` se puede cambiar sin tocar el lote global), `salida` relativa. **Esta configuración ya no la carga el entrenador directamente** (`auto` no es una precisión válida): hay que pasarla por el cuaderno, que la renderiza en `SALIDA/config.json`.
+- Cuaderno: todas las rutas cuelgan de `BASE` (`ZENITH_BASE`, o `/content` si existe, o `./zenith-colab`). Copia de código y datos a disco local verificando SHA-256 contra `indice.json` (copia por temporal, `indice.json` el último, comprueba el espacio libre antes). Detección de GPU con `nvidia-smi --query-gpu` y, sobre todo, un kernel real en el entorno creado; sin regla de versión CUDA ni rueda fija. Por defecto usa el PyTorch de Colab (`TORCH_INDICE = None`); con un índice instala la versión de `requisitos/cuda.txt`. `PRECISION = "auto"` elige bf16 solo con capacidad ≥ 8 (en una T4, `torch.cuda.is_bf16_supported()` devuelve True por emulación). `REANUDAR = "auto"` reanuda si `SALIDA` o el espejo tienen un punto válido. `CAMBIAR_PRECISION` y `NUEVO_HORIZONTE` son opciones explícitas, apagadas, y solo se pasan al reanudar. El espejo a Drive sigue apagado.
+- `requisitos/cuda.txt`: sin la comprobación de CUDA 13.2. La tabla capacidad→rueda **no se rellenó**: no se pudo verificar qué índices incluyen sm_75/sm_89 (sin red).
+
+**Verificado en local (CPU, `MONTAR_DRIVE=False`, `EJECUTAR=False`).** Las celdas se ejecutan sin tocar disco ni llamar a `subprocess`, e imprimen el plan de rutas. `preparar_entrada` copia datos sintéticos con índice real, es idempotente, recopia un fragmento dañado, rechaza un origen corrupto sin publicar `indice.json` y falla por espacio insuficiente. `renderizar_config` produce una configuración que acepta `ConfigEntrenamiento`. `hay_punto_valido` se probó con el `punto_control` real (sin huella, huella correcta, corrupto, espejo ausente).
+
+**Pendiente (no hecho y por qué).**
+- **Colab real:** `nvidia-smi --query-gpu` con `compute_cap` (depende del controlador), `venv` con `system_site_packages` sobre el Python de Colab, `pip install numpy tokenizers` sin versiones fijadas (las anteriores `numpy==2.5.3` y `tokenizers==0.23.3` no se comprobaron para el Python de Colab), el kernel de humo en una T4, `drive.mount` con escritura y el tiempo de copia de datos reales. Nada de esto se ejecutó.
+- `perfil_hardware()` y `micro_lote="auto"` del handoff no existen: `MICRO_LOTE` es manual (`None` usa el de la configuración).
+- No hay celda de limpieza de `/content` al final (handoff §3.1) ni manifiesto `datos.sha256` (A4-9): la verificación usa el `indice.json`, que ya lleva el SHA-256 de cada fragmento.
+- `entrenamiento.py:174` sigue usando `torch.cuda.is_bf16_supported()` sin exigir capacidad ≥ 8: en una T4 aceptaría `bf16` pedido a mano. El cuaderno lo evita, el entrenador no.
+- Sin revisión independiente.
+
+### Validación en Colab T4 (2026-12-16, mismo día)
+
+Cuenta Colab Pro, runtime Python 3.13.18, PyTorch 2.14.1+cu130, **Tesla T4 (capacidad 7.5, 14.912 MiB útiles)**, 1 hilo de CPU. Datos **sintéticos** (cadena determinista, vocabulario 32.768) y `tokenizer.json` vacío: no hay corpus real ni tokenizador entrenado.
+
+**Fallo real encontrado y corregido:** el Python de sistema de Colab no trae `ensurepip`, así que `venv.EnvBuilder(with_pip=True)` fallaba. Ahora el venv se crea sin pip y se instala con `pip --python`. Prueba de regresión en `test_colab.py`.
+
+**125M, 4 pasos, lote global 32 × 2.048 tokens, micro-lote 1 con recomputación** (misma semilla y datos):
+
+| | fp16 (T4) | fp32 (T4, control) |
+|---|---|---|
+| pérdida pasos 1–4 | 10,4295 · 9,4043 · 8,9605 · 11,9690 | 10,4295 · 9,4043 · 8,9605 · 11,9690 |
+| pérdida de validación (paso 4) | 8,6761 | 8,6789 |
+| tokens procesados/s (pasos 2–4) | 4.147–5.721 | 1.943–2.037 |
+| VRAM pico asignada / reservada | 2.637 / 3.038 MiB | 2.585 / 2.674 MiB |
+| pasos saltados, escala GradScaler | 0, constante en 65.536 | — |
+
+Conclusiones y límites: fp16 y fp32 coinciden a ~3·10⁻⁵ en la pérdida, sin pasos saltados ni NaN en 4 pasos (no prueba estabilidad a largo plazo; la escala nunca llegó a cambiar). La pérdida **sube en el paso 4 (11,97)** igual en ambas precisiones, luego no es de fp16; hipótesis no comprobada: calentamiento de solo 10 pasos con lr 6e-4 y tokens aún no vistos. Con 4 pasos no se puede juzgar la calidad del aprendizaje. Tiempo total 138,7 s (fp16, con espejo a Drive y 2 checkpoints de 1,5 GB) frente a 172,0 s (fp32 sin espejo): por diferencia, el espejo cuesta del orden de 20 s por checkpoint de 1,5 GB (estimación, no medida directa). El espejo rota bien en Drive (`conservar_puntos=1` deja solo el paso 4).
+
+**Traspaso PC → Colab (modelo mínimo de ~0,1 M parámetros, no el 125M):** PC en CPU con bf16, micro-lote 2, pasos 0→2; Colab reanuda desde el espejo de Drive en T4 con fp16 y micro-lote 4 (`cambio_microlote` y `cambio_precision` registrados), pasos 3 y 4: pérdida 3,62632 y 3,33961 frente a 3,62617 y 3,33959 de la ejecución continua en el PC (CPU, bf16); validación 3,11261 vs 3,11262. **El resultado no es bit a bit.** Se probó GradScaler fp16 real sobre una reanudación, sin saltos.
+
+**No hecho:** el regreso Colab → PC (`punto_control.cargar` en el PC sobre el punto del paso 4) porque el conector de Drive solo devuelve el archivo en base64 y no cabe en el contexto; hay que descargar a mano `MyDrive/zenith/salida/punto-00000004.pt` y su `.sha256`. L4 y A100: solo hay configs (`colab-l4-125m.json`, `colab-a100-125m.json`, micro-lote 4 y 8, sin medir); la comparativa de tokens/s, VRAM y unidades por millón de tokens necesita ejecutarlas en esas GPU (cambio de runtime manual). Corpus real: no descargado, ver decisión pendiente (CATalog son 232 Parquet, 65,5 GiB, sin `pyarrow` en el repo).
+
 ## Leyenda de estado
 
 - **Errata**: corregido en `ERRATAS.md`; el documento original queda intacto. La corrección procede de la auditoría 2.1, no de una consulta nueva.
@@ -140,8 +206,8 @@ Archivos tocados cuyo contenido **no se ha revisado en esta ronda** (no se da ni
 | A3-8 | Abierto-ext | Medir en 5.000 documentos reales por idioma y género |
 | A4-1 | Abierto-ext | EXP-C1 en la RTX 4060; hasta entonces ninguna cifra de horas se cita como plan |
 | A4-2 | Abierto-ext | `vram_reservada_pico_mib` de 400M en la 4060 |
-| A4-3 | Abierto-impl | Identidad por `lote_global`, `--cambiar-precision`; hay que invertir `test_pytorch.py:454` |
-| A4-4 | Abierto-impl | Espejo verificado a Drive, `--cada-minutos`, `FIN_SESION`/SIGTERM |
+| A4-3 | Cerrado-impl en CPU (ronda 10) | Identidad por `lote_global`, `--cambiar-precision`. Pendiente: fp16 con GradScaler y CPU↔CUDA (sin GPU) |
+| A4-4 | Cerrado-impl en CPU (ronda 10) | Espejo verificado y rotado, `--reanudar` desde el espejo, `--cada-minutos`, `FIN_SESION`/SIGTERM. Pendiente: Drive real y el resto del cuaderno (A4-5/6) |
 | A5-8 | Abierto-impl | Regla «licencia de contenedor ≠ de contenido» en `procedencia.py` con prueba |
 | A5-9 | Errata | F209 corregida (Huawei, pendiente). **No cerrado del todo**: el criterio exige además FTO profesional antes de MoE o cuantización con recorte |
 
@@ -165,8 +231,8 @@ Archivos tocados cuyo contenido **no se ha revisado en esta ronda** (no se da ni
 | A3-10 | Abierto-ext | Docs/s medidos en piloto |
 | A3-12 | Abierto-ext | Instalar `tokenizers==0.23.3` en `.venv`; ya figura en `requisitos/`, pendiente de confirmación expresa |
 | A3-13 | Abierto-ext | Medir solapamiento de ALIA DOGV `va` |
-| A4-5 | Abierto-impl | Rutas del cuaderno parametrizadas, prueba g |
-| A4-6 | Abierto-impl | Tabla capacidad→rueda; quitar la regla fija CUDA ≥13.2 |
+| A4-5 | Cerrado-impl en CPU (ronda 11) | Rutas colgando de `{ZENITH_DATOS}`/`BASE`, `precision: "auto"` resuelta por el cuaderno. Sin ejecutar en Colab |
+| A4-6 | Parcial (ronda 11) | Regla CUDA ≥13.2 y `cu132` eliminadas; kernel de humo. Tabla capacidad→rueda sin rellenar (sin red) |
 | A4-7 | Abierto-doc | Cubierto por el Nivel −1 de `PLAN_EXPERIMENTAL_OPTIMIZADO.md`; pendiente de ejecutar |
 | A4-8 | Abierto-ext | EXP-C1 por GPU |
 | A4-9 | Abierto-impl | Manifiesto `datos.sha256`; rehash solo al copiar |
@@ -199,7 +265,7 @@ Archivos tocados cuyo contenido **no se ha revisado en esta ronda** (no se da ni
 | A6-1 | Errata | GradScaler solo con fp16 |
 | A6-2 | Errata | Recuento de pruebas actualizado con la evidencia del arnés |
 | A6-3 | Errata | Misma fuente con dos nombres; `procedencia.evaluar()` sin verificar |
-| A6-4 | Abierto-impl | `test_colab.py` debe cubrir `readonly`, `cu132` y la ruta de salida |
+| A6-4 | Cerrado-impl (ronda 11) | `test_colab.py` cubre `readonly`, `cu132`, rutas `/content/` y la ruta de salida |
 | A6-5 | Errata | Ruta de `zenith-inference` |
 
 ## Totales
@@ -225,5 +291,5 @@ Archivos tocados cuyo contenido **no se ha revisado en esta ronda** (no se da ni
 ## Para retomar
 
 1. Ejecutar con `PYTHONPATH=zenith-lm:assistant zenith-lm/.venv/bin/python -m pytest` (sin `-I`, que descarta `PYTHONPATH`; los scratch dentro del repo, `/tmp` se deniega).
-2. Orden previsto: A4-3 y A4-4 (reverificar contra el handoff §6 a–f) → A5-8 (A3-4, A3-5 y A3-6 hechos en la ronda 8) → resto de P2 implementables. A2-1 queda abierto solo para C2 y C3 (paso 9 del handoff).
+2. Orden previsto: A4-3 y A4-4 hechos en CPU en la ronda 10 → A4-5/A4-6 hechos en la ronda 11 (queda la tabla de ruedas y probar en Colab) → A5-8 (A3-4, A3-5 y A3-6 hechos en la ronda 8) → resto de P2 implementables. A2-1 queda abierto solo para C2 y C3 (paso 9 del handoff).
 3. Autorizaciones que siguen pendientes: descarga de Common Pile EN, TDX, BOUA y Parlament; sesión en la RTX 4060 para EXP-C1/C3 y `test_humo_cuda`; instalar `tokenizers==0.23.3`.

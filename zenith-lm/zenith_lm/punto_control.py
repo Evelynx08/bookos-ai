@@ -28,6 +28,15 @@ def _huella(ruta: Path) -> str:
     return resumen.hexdigest()
 
 
+def _leer_huella(ruta: Path) -> str:
+    """Huella registrada junto a `ruta`. Una firma con bytes que no son ASCII es una copia dañada, no un
+    fallo del programa: devuelve "" (que nunca iguala un SHA-256) para que `ultimo` caiga al punto anterior."""
+    try:
+        return _ruta_huella(ruta).read_text(encoding="ascii").strip()
+    except UnicodeDecodeError:
+        return ""
+
+
 def nombre(paso: int) -> str:
     return f"punto-{paso:08d}.pt"
 
@@ -52,7 +61,7 @@ def _publicar(temporal: Path, ruta: Path, huella: str) -> None:
 def verificar_copia(origen: Path, destino: Path) -> bool:
     """Contrasta ambas copias con la huella registrada en el origen."""
     try:
-        esperada = _ruta_huella(origen).read_text(encoding="ascii").strip()
+        esperada = _leer_huella(origen)
         return _huella(origen) == esperada and (destino == origen or _huella(destino) == esperada)
     except FileNotFoundError:
         return False
@@ -69,19 +78,31 @@ def guardar(ruta: Path, contenido: dict, *, espejo: Path | None = None) -> str:
         huella = _huella(temporal)
         _publicar(temporal, ruta, huella)
     if espejo is not None:
-        espejo.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory(dir=espejo) as tmp:
-            temporal = Path(tmp) / ruta.name
-            shutil.copyfile(ruta, temporal)
-            if _huella(temporal) != huella:
-                raise ValueError(f"La copia no reproduce la huella SHA-256: {ruta.name}")
-            _publicar(temporal, espejo / ruta.name, huella)
+        _copiar_verificado(ruta, espejo, huella)
     return huella
+
+
+def _copiar_verificado(origen: Path, directorio: Path, huella: str) -> Path:
+    directorio.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=directorio) as tmp:
+        temporal = Path(tmp) / origen.name
+        shutil.copyfile(origen, temporal)
+        if _huella(temporal) != huella:
+            raise ValueError(f"La copia no reproduce la huella SHA-256: {origen.name}")
+        _publicar(temporal, directorio / origen.name, huella)
+    return directorio / origen.name
+
+
+def traer(origen: Path, directorio: Path) -> Path:
+    """Copia un punto válido de otro directorio (el espejo de Drive) con el mismo protocolo que `guardar`."""
+    if not verificar_copia(origen, origen):
+        raise ValueError(f"El punto de origen no coincide con su huella SHA-256: {origen.name}")
+    return _copiar_verificado(origen, directorio, _leer_huella(origen))
 
 
 def cargar(ruta: Path) -> dict:
     try:
-        esperada = _ruta_huella(ruta).read_text(encoding="ascii").strip()
+        esperada = _leer_huella(ruta)
     except FileNotFoundError:
         raise ValueError(f"Falta la huella SHA-256 de {ruta.name}: punto incompleto") from None
     if _huella(ruta) != esperada:

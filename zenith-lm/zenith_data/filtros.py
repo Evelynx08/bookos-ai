@@ -470,6 +470,7 @@ def identificar_idioma(texto: str) -> tuple[str | None, float]:
 
 
 MAX_CARACTERES = 200_000
+VENTANA_VOCABULARIO = 2_000
 MIN_CARACTERES = 64
 
 
@@ -522,7 +523,14 @@ def motivos_de_baja_calidad(texto: str, min_caracteres: int = MIN_CARACTERES, ma
         motivos.append("pocas_letras")
     palabras = PALABRA.findall(texto)
     if len(palabras) >= 50:
-        if len({p.casefold() for p in palabras}) / len(palabras) < 0.2:
+        # Palabras únicas / totales cae con la longitud (ley de Heaps): en segmentos de ~30.000 palabras de
+        # libros reales da 0,10–0,20 y en ventanas de 2.000, 0,22–0,39 (medido sobre 11 segmentos de DOAB,
+        # que el umbral sobre el segmento entero descartaba: 77 % de los tokens del inglés de la muestra).
+        # Se mide por ventanas de tamaño fijo y se usa la mediana; en textos cortos es la razón de siempre.
+        n = min(len(palabras), VENTANA_VOCABULARIO)
+        razones = sorted(len({p.casefold() for p in palabras[i:i + n]}) / n
+                         for i in range(0, len(palabras) - n + 1, n))
+        if razones[len(razones) // 2] < 0.2:
             motivos.append("vocabulario_repetitivo")
         if not 3 <= sum(map(len, palabras)) / len(palabras) <= 12:
             motivos.append("longitud_de_palabra_anomala")

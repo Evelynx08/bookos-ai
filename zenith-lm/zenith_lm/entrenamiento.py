@@ -337,8 +337,13 @@ class Entrenador:
         cfg = self.cfg
         objetivo = cfg.pasos if hasta is None else hasta
         proximo = time.monotonic() + cfg.cada_minutos * 60 if cfg.cada_minutos else math.inf
+        fin_sesion = self.salida / "FIN_SESION"
         while self.estado.paso < objetivo:
-            if (self.salida / "FIN_SESION").exists() or (detener is not None and detener()):
+            if fin_sesion.exists():
+                # Se consume: si sobreviviera, el siguiente `--reanudar` (PC → Colab → PC) saldría sin dar un paso.
+                fin_sesion.unlink(missing_ok=True)
+                break
+            if detener is not None and detener():
                 break
             registro = self.paso()
             if self.estado.paso % cfg.cada_registro == 0:
@@ -372,6 +377,9 @@ class Entrenador:
         self._guardado_en = self.estado.paso
         if self.cfg.conservar_puntos:
             punto_control.rotar(self.salida, self.cfg.conservar_puntos)
+            # El espejo es Drive, donde la cuota se agota antes que en el disco local.
+            if self.cfg.espejo:
+                punto_control.rotar(Path(self.cfg.espejo), self.cfg.conservar_puntos)
         return ruta
 
     def restaurar(self, ruta: Path, nuevo_horizonte: bool = False, *, cambiar_precision: bool = False) -> None:
@@ -463,9 +471,16 @@ def main():
         # Fallar aquí y no tras entrenar: la guarda de `exportar` saltaría al final de horas de cómputo.
         entrenador.config_modelo.exigir_c0("La exportación a GGUF qwen3")
     if args.reanudar:
-        ultimo = punto_control.ultimo(entrenador.salida)
-        if ultimo is None:
+        # Colab pierde el disco local al reciclar la sesión; el espejo puede ir por delante o ser el único.
+        candidatos = [punto_control.ultimo(entrenador.salida)]
+        if configuracion.get("espejo"):
+            candidatos.append(punto_control.ultimo(Path(configuracion["espejo"])))
+        validos = [p for p in candidatos if p is not None]
+        if not validos:
             raise SystemExit("No hay ningún punto de control válido para reanudar")
+        ultimo = max(validos, key=lambda p: p.name)
+        if ultimo.parent != entrenador.salida:
+            ultimo = punto_control.traer(ultimo, entrenador.salida)
         entrenador.restaurar(ultimo, args.nuevo_horizonte, cambiar_precision=args.cambiar_precision)
     interrumpido = False
 

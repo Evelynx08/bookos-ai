@@ -1,10 +1,15 @@
-# RTX 4060 (Ada, capacidad 8.9): BF16 nativo.
-# El índice cu132 publica torch 2.15.0 para Linux x86_64 y Python 3.11–3.14.
-# La comprobación del índice no mide compatibilidad con el controlador local. Comprueba CUDA 13.2
-# con `nvidia-smi` antes de instalar. Verifica el resultado con
+# RTX 4060 (Ada, capacidad 8.9): BF16 nativo. Colab T4 (Turing, capacidad 7.5): sin BF16 nativo, FP16.
+# La rueda se elige por su índice, no por la versión de CUDA que anuncie `nvidia-smi`: esa cifra es el
+# máximo que admite el controlador, no lo que hay instalado. La compatibilidad real se comprueba con
 #   python -m zenith_lm.entorno
-# Instalar con:
-#   uv pip install --python zenith-lm/.venv/bin/python --index-url https://download.pytorch.org/whl/cu132 -r zenith-lm/requisitos/cuda.txt
+# (`cuda.disponible` y `cuda.dispositivos[].capacidad`) y con un kernel de verdad: una rueda sin código
+# para la capacidad de la GPU pasa `is_available()` y falla al lanzar el primer kernel.
+# NO VERIFICADO (sin red ni GPU al escribir esto): qué índices de PyTorch incluyen sm_75 (Turing) y
+# sm_89 (Ada). Rellena aquí la tabla capacidad → índice tras ejecutarlo, con la salida de
+# `torch.cuda.get_arch_list()` de cada rueda. El cuaderno de Colab usa por defecto el PyTorch que trae
+# la sesión (`TORCH_INDICE = None`).
+# Instalar con (sustituye <indice> por el de la rueda elegida):
+#   uv pip install --python zenith-lm/.venv/bin/python --index-url https://download.pytorch.org/whl/<indice> -r zenith-lm/requisitos/cuda.txt
 torch==2.15.0
 numpy
 tokenizers

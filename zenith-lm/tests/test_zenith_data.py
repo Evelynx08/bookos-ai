@@ -4,6 +4,7 @@ import gzip
 import hashlib
 import io
 import json
+import random
 import sqlite3
 import unittest
 from contextlib import closing
@@ -15,7 +16,9 @@ from test_procedencia import FUENTE
 from zenith_data.adquisicion import ErrorAdquisicion, descargar
 from zenith_data.canal import ESQUEMA, Canal, leer_jsonl, leer_jsonl_gz, leer_texto
 from zenith_data.contaminacion import Detector, Protegido
-from zenith_lm.lotes import escribir_fragmento
+from zenith_data.fusion import fusionar
+from zenith_data.filtros import PALABRA, motivos_de_baja_calidad
+from zenith_lm.lotes import ConjuntoTokens, escribir_fragmento, escribir_indice
 from zenith_lm.tokenizador import entrenar as entrenar_bpe
 
 PROTEGIDOS = [Protegido("inventario", "es", "archiva los comprobantes originales del inventario"),
@@ -156,6 +159,52 @@ class CanalDatos(unittest.TestCase):
         self.assertFalse(anterior.contaminado(CONTROL_FUGAS[3][1]))
         self.assertEqual(actual.revisar(CONTROL_FUGAS[3][1])[0].tipo, "4gramas")
         self.assertTrue(all(not actual.contaminado(t) for _, t, fuga in CONTROL_FUGAS if not fuga))
+
+
+class Fusion(unittest.TestCase):
+    def test_une_salidas_con_nombres_que_chocan_y_el_resultado_se_lee(self):
+        with TemporaryDirectory() as d:
+            raiz = Path(d)
+            (raiz / "tok").mkdir()
+            entrenar_bpe(test_exportacion.TEXTOS * 4, raiz / "tok" / "tokenizer.json", 384)
+            for nombre, idioma, base in (("en0", "en", 10), ("es0", "es", 100)):
+                for particion in ("entrenamiento", "validacion"):
+                    directorio = raiz / nombre / "corpus" / "preentrenamiento" / particion
+                    entrada = escribir_fragmento(directorio, "frag-00000", list(range(base, base + 40)),
+                                                 idioma=idioma, corpus="preentrenamiento")
+                    escribir_indice(directorio, [entrada], 384)
+            resumen = fusionar(raiz, raiz / "destino")
+            self.assertEqual(resumen, {"entrenamiento": {"en": 40, "es": 40}, "validacion": {"en": 40, "es": 40}})
+            conjunto = ConjuntoTokens(raiz / "destino" / "datos", contexto=8, semilla=0)
+            self.assertEqual(len(conjunto.entradas), 2)
+            self.assertTrue((raiz / "destino" / "tokenizer.json.sha256").is_file())
+
+
+class FiltroVocabulario(unittest.TestCase):
+    @staticmethod
+    def _palabra(i: int) -> str:
+        letras = ""
+        i += 1
+        while i:
+            i, resto = divmod(i, 26)
+            letras += "abcdefghijklmnopqrstuvwxyz"[resto]
+        return "pa" + letras + "e"
+
+    def test_un_segmento_largo_de_prosa_normal_no_se_descarta_por_su_longitud(self):
+        # Zipf sobre 8.000 palabras: en 30.000 palabras la razón únicas/totales es ~0,16 (el umbral
+        # antiguo, 0,2, lo descartaba) y en ventanas de 2.000 es ~0,43, como la prosa real.
+        vocabulario = [self._palabra(i) for i in range(8000)]
+        pesos = [1 / (i + 1) for i in range(8000)]
+        azar = random.Random(0)
+        texto = " ".join(azar.choices(vocabulario, pesos, k=30_000))
+        palabras = PALABRA.findall(texto)
+        self.assertLess(len(set(palabras)) / len(palabras), 0.2)
+        self.assertNotIn("vocabulario_repetitivo", motivos_de_baja_calidad(texto))
+
+    def test_el_texto_repetitivo_se_sigue_descartando_corto_o_largo(self):
+        frase = "uno dos tres cuatro cinco seis siete ocho nueve diez "
+        for repeticiones in (10, 3000):
+            self.assertIn("vocabulario_repetitivo", motivos_de_baja_calidad(frase * repeticiones))
 
 
 if __name__ == "__main__":
