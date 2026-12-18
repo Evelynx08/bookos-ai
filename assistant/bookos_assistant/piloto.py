@@ -8,6 +8,11 @@ import subprocess
 import time
 
 
+def modo():
+    """El valor 1 conserva las reglas locales; solo-texto las deshabilita."""
+    return os.environ.get("BOOKOS_ZENITH_PILOTO", "")
+
+
 def _objeto(pares):
     objeto = dict(pares)
     if len(objeto) != len(pares):

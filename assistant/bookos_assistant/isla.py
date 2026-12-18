@@ -9,7 +9,6 @@ isla, que vuelven por la señal `ActivityAction`.
 from __future__ import annotations
 
 import json
-import os
 import subprocess
 import threading
 import time
@@ -17,6 +16,7 @@ import time
 from PySide6.QtCore import QObject, QProcess, QRunnable, QSettings, QThreadPool, QTimer, Signal, Slot
 from PySide6.QtDBus import QDBusConnection, QDBusInterface, QDBusPendingCallWatcher
 
+from . import piloto
 from .actions import Resultado, ejecutar
 from .activacion import EscuchaActivacion
 from .identidad import ErrorIdentidad, Identidad, VerificadorVoz, extraer_orden, ruta_configuracion
@@ -364,8 +364,9 @@ class Zenith(QObject):
         self.ultima_voz = None
         self._publicar("escuchando")
         self.vad.start()
-        from .agente import preparar
-        threading.Thread(target=preparar, daemon=True, name="zenith-precarga-agente").start()
+        if piloto.modo() != "solo-texto":
+            from .agente import preparar
+            threading.Thread(target=preparar, daemon=True, name="zenith-precarga-agente").start()
 
     def mantener(self) -> None:
         """La tecla del asistente sigue abajo: escuchar hasta que se suelte."""
@@ -533,7 +534,7 @@ class Zenith(QObject):
                 titulo = "Necesito más información"
             self._publicar("respuesta", titulo, resultado.mensaje)
         # Una respuesta del modelo puede repetir la pregunta en los argumentos de espeak.
-        if self.salida_voz and os.environ.get("BOOKOS_ZENITH_PILOTO") != "1":
+        if self.salida_voz and piloto.modo() not in ("1", "solo-texto"):
             try:
                 self.hablando = subprocess.Popen(
                     ["espeak-ng", "-v", "es", resultado.mensaje],

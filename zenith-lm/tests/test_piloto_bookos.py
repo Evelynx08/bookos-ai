@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from types import SimpleNamespace
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -44,8 +45,9 @@ class PilotoBookOS(unittest.TestCase):
             entrenar([es["pregunta"], en["pregunta"]], tok, vocabulario=384)
             sha = huella_archivo(tok)
             Path(str(tok) + ".sha256").write_text(sha)
-            with patch.multiple(piloto, BASE=tok, BPE=tok, SHA_BASE=sha, SHA_BPE=sha,
-                                RESERVA=vistos, SHA_RESERVA=huella_archivo(vistos)):
+            with (patch.multiple(piloto, BASE=tok, BPE=tok, SHA_BASE=sha, SHA_BPE=sha,
+                                 RESERVA=vistos, SHA_RESERVA=huella_archivo(vistos)),
+                  patch.object(piloto.shutil, "disk_usage", return_value=SimpleNamespace(free=5 * 2**30))):
                 piloto.preparar(lote, salida, huella_archivo(revision), huella_archivo(reserva))
             datos = ConjuntoTokens(salida / "datos", 256, 0)
             for i in range(2):
@@ -53,6 +55,16 @@ class PilotoBookOS(unittest.TestCase):
                 self.assertEqual(y[y != IGNORAR][-1], IM_END)
                 self.assertEqual(sum(y == IM_END), 1)
                 self.assertEqual(y[list(x).index(IM_END) - 1], IGNORAR)
+
+    def test_control_de_disco_rechaza_antes_de_leer_datos(self):
+        with TemporaryDirectory() as d:
+            salida = Path(d)
+            with (patch.object(piloto.shutil, "disk_usage", return_value=SimpleNamespace(free=5 * 2**30 - 1)),
+                  patch.object(piloto.admision, "_sellar") as leer):
+                with self.assertRaisesRegex(ValueError, "5 GiB libres"):
+                    piloto.preparar(salida, salida, None, None)
+                leer.assert_not_called()
+            self.assertEqual(list(salida.iterdir()), [])
 
     def test_rechaza_pasos_saltados_y_pesos_identicos(self):
         punto = dict(estado=dict(paso=2, saltados=0), huella_pesos=piloto.PESOS)

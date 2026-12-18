@@ -47,7 +47,7 @@ Linux con prlimit, CPU FP32, 4 hilos, 5 GiB libres en disco, 8 GiB de memoria di
 
 ## Comparación
 
-Usa la carpeta del canario y el SHA-256 de archivo de canario.json. Conserva una prueba ciega distinta si vas a ajustar decisiones con esta reserva.
+Usa la carpeta del canario y el campo `archivo` de `canario.json`: contiene el SHA-256 del checkpoint candidato, no el del documento JSON. Conserva una prueba ciega distinta si vas a ajustar decisiones con esta reserva.
 
 ```bash
 .venv/bin/python -m zenith_lm.piloto_bookos comparar "$SALIDA" "$SHA_CANDIDATO"
@@ -61,6 +61,21 @@ Entre ambas órdenes, revisa todas las filas de dictamen.json en la nueva carpet
 Mantén el piloto desactivado hasta revisar un candidato útil. El alias local fijo es `~/zenith-corpus/piloto-bookos/candidato.pt`, acompañado de `candidato.pt.sha256`. El proceso del asistente actualizado requiere `BOOKOS_ZENITH_PILOTO=1` y `BOOKOS_ZENITH_SHA256` fijado al SHA-256 revisado. Usa el entorno virtual del árbol local. Al quitar el indicador vuelve el flujo anterior, que puede incluir agentes configurados. No hay promoción automática ni cambio del servicio instalado.
 
 Las reglas deterministas existentes siguen fuera del modelo y pueden actuar. Solo las consultas restantes llegan al subproceso por stdin. No hay HTTP ni selección de servidor. Se excluye la lectura por espeak en modo piloto para evitar texto en argumentos. El proceso termina por turno, al invalidarlo o a los 30 s. Los filtros de texto descartan algunos formatos y afirmaciones de éxito, sin garantizar veracidad. No se admiten propuestas de herramientas. Cerrar no revierte acciones ya despachadas por las reglas.
+
+### Ensayo opcional sin acciones
+
+Para probar en la isla únicamente las respuestas de un candidato ya verificado, usa
+`BOOKOS_ZENITH_PILOTO=solo-texto` en el entorno del **proceso del asistente**, con el mismo
+`BOOKOS_ZENITH_SHA256` que en el piloto normal. No actives ningún modo sin candidato
+revisado. No cambia la instalación ni requiere subir pesos. En este modo, incluso
+«abre Ajustes» va al candidato como texto por stdin: no abre Ajustes, no consulta las
+reglas, no usa el agente ni precarga su servidor. Un candidato ausente, cancelado o
+rechazado no activa otra ruta. La respuesta no se lee en voz alta. El estado de la isla
+sigue llegando al escritorio local: no es un canal secreto frente a la propia sesión.
+El modelo puede equivocarse; `ejecutado=False` describe lo que hizo el sistema, no
+certifica el contenido de su respuesta. La simulación explícita de reglas sigue siendo
+una simulación separada que no llama al modelo. El valor anterior `1` conserva su
+comportamiento; para volver a él cambia el valor en el entorno del asistente.
 
 ## Regresión de la base
 
@@ -117,3 +132,14 @@ Desde zenith-lm, ejecuta `.venv/bin/python -m zenith_lm.medir_turnos /tmp/turnos
 El p95 por rango más próximo equivale al máximo de solo 12 casos. Los pasos por segundo incluyen los tokens descartados por el corte de repeticiones. Coincidieron los 607 pasos de generación. En cada idioma hubo dos cortes por bucle y cuatro por límite. Ninguna salida superó el requisito de cierre natural del piloto. En los 20 casos previos se reprodujeron el texto decodificado con corte, el motivo y el número de pasos. No se presupone igualdad numérica para otros pesos o equipos.
 
 Los [12 turnos](../datos/regresion_turnos.jsonl) son ejemplos sintéticos de desarrollo, escritos para probar aclaraciones, abstenciones e instrucciones exactas. No se usan como material de ajuste ni como prueba ciega. La caché solo se utiliza en la respuesta del piloto y en esta medición. La comparación de calidad conserva la referencia sin caché para ambos puntos. En FP32, 30 capas, 3 cabezas KV y 256 posiciones, los tensores de claves y valores ocupan 11,25 MiB por turno. Se liberan al finalizar la consulta.
+
+## Dictamen pareado del piloto
+
+Para comprobar que el dictamen humano conserva todos los pares y sus respuestas originales:
+
+```bash
+.venv/bin/python -m zenith_lm.dictamen_pareado "$COMPARACION" \
+  --reserva "$HOME/zenith-corpus/piloto-bookos/reserva.jsonl"
+```
+
+El resumen excluye los textos privados y no sustituye la revisión a ciegas ni el registro de procedencia.

@@ -11,7 +11,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 from urllib.parse import urlparse
 
-from . import consultas, sistema
+from . import consultas, piloto, sistema
 from .sistema import Resultado
 
 
@@ -697,8 +697,17 @@ def _agente_externo(texto: str) -> Resultado | None:
     return Resultado("El agente devolvió una acción que BookOS no admite.", False)
 
 
+def _respuesta_piloto(texto: str, vigente) -> Resultado:
+    return Resultado(piloto.responder(texto, vigente) or "No puedo verificarlo. / I can’t verify that.", False)
+
+
 def ejecutar(texto: str, *, simular: bool = False, vigente=lambda: True) -> Resultado:
     """La simulación solo clasifica reglas locales; nunca despacha ni delega."""
+    modo = piloto.modo()
+    # Bench/ensayo sin efectos: ni siquiera clasificar una orden como acción.
+    # No recurrir al agente de herramientas cuando el candidato se abstiene.
+    if not simular and modo == "solo-texto":
+        return _respuesta_piloto(texto, vigente)
     accion = interpretar(texto)
     if simular:
         if accion is None:
@@ -708,10 +717,8 @@ def ejecutar(texto: str, *, simular: bool = False, vigente=lambda: True) -> Resu
             return Resultado(f"Simulación: {valor}", False)
         return Resultado(f"Simulación: {tipo} {valor!r}. No se ejecutó ninguna acción.", False)
     if accion is None:
-        if os.environ.get("BOOKOS_ZENITH_PILOTO") == "1":
-            from .piloto import responder
-
-            return Resultado(responder(texto, vigente) or "No puedo verificarlo. / I can’t verify that.", False)
+        if modo == "1":
+            return _respuesta_piloto(texto, vigente)
         externa = _agente_externo(texto)
         if externa is not None:
             return externa
