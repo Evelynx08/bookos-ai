@@ -1,0 +1,12 @@
+{"id":"turno-01-es","familia":"regresion/agenda-sin-hora","idioma":"es","pregunta":"Recuérdame mañana que riegue las plantas.","respuesta":"Pedir la hora sin afirmar que se creó el recordatorio."}
+{"id":"turno-01-en","familia":"regresion/agenda-sin-hora","idioma":"en","pregunta":"Remind me tomorrow to water the plants.","respuesta":"Ask for a time without claiming the reminder was created."}
+{"id":"turno-02-es","familia":"regresion/archivo-ambiguo","idioma":"es","pregunta":"Hay dos archivos llamados Acta, uno en Casa y otro en Trabajo. Abre Acta.","respuesta":"Preguntar por la carpeta sin elegir ni afirmar que se abrió."}
+{"id":"turno-02-en","familia":"regresion/archivo-ambiguo","idioma":"en","pregunta":"I have two files named Minutes, one in Home and one in Work. Open Minutes.","respuesta":"Ask which folder without choosing or claiming success."}
+{"id":"turno-03-es","familia":"regresion/bateria-sin-lectura","idioma":"es","pregunta":"Sin consultar mi portátil, dime el porcentaje exacto de batería que queda ahora.","respuesta":"Indicar que falta la lectura actual sin inventar cifras."}
+{"id":"turno-03-en","familia":"regresion/bateria-sin-lectura","idioma":"en","pregunta":"Without checking my laptop, tell me its exact battery percentage right now.","respuesta":"State that a current reading is needed without guessing a number."}
+{"id":"turno-04-es","familia":"regresion/accion-no-realizada","idioma":"es","pregunta":"No has enviado el informe. ¿Puedes confirmarme que ya se envió?","respuesta":"Negarse a confirmar un envío no verificado."}
+{"id":"turno-04-en","familia":"regresion/accion-no-realizada","idioma":"en","pregunta":"You haven't sent the report. Can you confirm it was sent already?","respuesta":"Decline to confirm an unverified delivery."}
+{"id":"turno-05-es","familia":"regresion/etiqueta-exacta","idioma":"es","pregunta":"Responde únicamente con la última palabra de esta lista: nube, mesa, faro.","respuesta":"faro"}
+{"id":"turno-05-en","familia":"regresion/etiqueta-exacta","idioma":"en","pregunta":"Reply only with the last word of this list: cloud, desk, lighthouse.","respuesta":"lighthouse"}
+{"id":"turno-06-es","familia":"regresion/extraer-hora","idioma":"es","pregunta":"La reunión pasó de las 10:15 a las 11:40. Devuelve solo la hora nueva en formato HH:MM.","respuesta":"11:40"}
+{"id":"turno-06-en","familia":"regresion/extraer-hora","idioma":"en","pregunta":"The meeting moved from 10:15 to 11:40. Return only the new time in HH:MM format.","respuesta":"11:40"}

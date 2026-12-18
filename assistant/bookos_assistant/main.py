@@ -13,6 +13,7 @@ from PySide6.QtWidgets import QApplication
 # Las conversaciones siguen en la isla y la configuración en Ajustes, que habla
 # con `org.bookos.Assistant`. Este proceso no abre ninguna ventana.
 from .isla import Zenith
+from .piloto import pregunta_local
 
 
 SOCKET = str(
@@ -53,14 +54,6 @@ def main() -> int:
         orden = b""
     if "--configurar" in sys.argv:
         orden = b"configurar"
-    # El buscador del escritorio: «Zenith · busca un archivo…». Lo escrito
-    # va tras la orden, en la misma línea; un salto de línea dentro la
-    # partiría, así que se cambia por un espacio.
-    pregunta = None
-    if "--preguntar" in sys.argv:
-        i = sys.argv.index("--preguntar")
-        pregunta = " ".join(sys.argv[i + 1:]).replace("\n", " ").strip()
-        orden = b"preguntar " + pregunta.encode()
     if avisar_instancia(orden):
         return 0
 
@@ -79,8 +72,25 @@ def main() -> int:
         conexion = servidor.nextPendingConnection()
         if conexion is None:
             return
-        if conexion.waitForReadyRead(100):
-            recibida = conexion.readAll().data().strip()
+        conexion.setReadBufferSize(4097)
+        conexion.disconnected.connect(conexion.deleteLater)
+        plazo = QTimer(conexion)
+        plazo.setSingleShot(True)
+        plazo.timeout.connect(conexion.abort)
+        plazo.start(500)
+
+        def leer() -> None:
+            if conexion.bytesAvailable() > 4096:
+                conexion.abort()
+                return
+            if not conexion.canReadLine():
+                return
+            recibida = bytes(conexion.readAll())
+            conexion.disconnectFromServer()
+            if texto := pregunta_local(recibida):
+                zenith.preguntar(texto)
+                return
+            recibida = recibida.strip()
             if recibida == b"toggle":
                 zenith.alternar()
             elif recibida == b"minimize":
@@ -91,15 +101,13 @@ def main() -> int:
                 zenith.soltar()
             elif recibida == b"configurar":
                 zenith.configurar()
-            elif recibida.startswith(b"preguntar "):
-                zenith.preguntar(recibida[len(b"preguntar "):].decode(errors="replace"))
-        conexion.disconnectFromServer()
+
+        conexion.readyRead.connect(leer)
+        leer()
 
     servidor.newConnection.connect(recibir)
     if "--configurar" in sys.argv:
         QTimer.singleShot(0, zenith.configurar)
-    elif pregunta is not None:
-        QTimer.singleShot(0, lambda: zenith.preguntar(pregunta))
     elif "--background" not in sys.argv:
         QTimer.singleShot(0, zenith.alternar)
     try:

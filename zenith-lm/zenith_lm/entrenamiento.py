@@ -20,9 +20,9 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from . import punto_control
+from . import afinacion, punto_control
 from .configuracion import PRESETS, ConfigZenith
-from .lotes import IGNORAR, ConjuntoTokens, MezclaTokens
+from .lotes import IGNORAR, ConjuntoTokens, MezclaTokens, huella_archivo
 from .modelo import ZenithModelo
 
 PRECISIONES = ("fp32", "bf16", "fp16")
@@ -67,8 +67,11 @@ class ConfigEntrenamiento:
     lote_global: int | None = None
     cada_minutos: float | None = None
     espejo: str | None = None
+    sft: bool = False
 
     def __post_init__(self):
+        if type(self.sft) is not bool or (self.sft and not self.tokenizador):
+            raise ValueError("Un SFT exige sft=true y la ruta al tokenizador original")
         if self.precision not in PRECISIONES:
             raise ValueError(f"Precisión desconocida: {self.precision}")
         if self.dispositivo not in ("cpu", "cuda", "auto"):
@@ -156,7 +159,7 @@ def _memoria_proceso_mib() -> dict[str, int]:
 
 
 class Entrenador:
-    def __init__(self, cfg: ConfigEntrenamiento):
+    def __init__(self, cfg: ConfigEntrenamiento, *, salida_nueva: bool = False):
         self.cfg = cfg
         self.estado = Estado()
         if cfg.hilos:
@@ -174,6 +177,18 @@ class Entrenador:
         if cfg.precision == "bf16" and self.dispositivo.type == "cuda" and not torch.cuda.is_bf16_supported():
             raise RuntimeError("Esta GPU no soporta BF16; usa fp16")
         self.config_modelo = cfg.config_modelo()
+        self.linaje_sft: dict | None = None
+        self.sha_tokenizador_sft: str | None = None
+        if cfg.sft:
+            from .tokenizador import cargar
+            ruta = Path(cfg.tokenizador)
+            tok = cargar(ruta)
+            if tok.get_vocab_size() != self.config_modelo.vocabulario:
+                raise ValueError("El tokenizador SFT no tiene el vocabulario del modelo")
+            self.sha_tokenizador_sft = huella_archivo(ruta)
+            datos = [f["ruta"] for f in cfg.datos] if isinstance(cfg.datos, list) else [cfg.datos]
+            for carpeta in datos + ([cfg.datos_validacion] if cfg.datos_validacion else []):
+                afinacion.validar_corpus_sft(Path(carpeta), self.sha_tokenizador_sft)
         contexto = cfg.contexto or self.config_modelo.contexto
         if contexto > self.config_modelo.contexto:
             raise ValueError("El contexto de entrenamiento supera el del modelo")
@@ -196,8 +211,40 @@ class Entrenador:
             fused=self.dispositivo.type == "cuda")
         self.escalador = torch.amp.GradScaler("cuda") if cfg.precision == "fp16" else None
         self.salida = Path(cfg.salida)
-        self.salida.mkdir(parents=True, exist_ok=True)
+        self.salida.mkdir(mode=0o700 if cfg.sft else 0o777, parents=True, exist_ok=not salida_nueva)
+        if salida_nueva and cfg.espejo:
+            Path(cfg.espejo).mkdir(mode=0o700, parents=True, exist_ok=False)
         self._guardado_en = -1
+
+    def iniciar_sft(self, ruta: Path, sha_original: str) -> None:
+        """Copia sólo los pesos de un punto verificado; conserva Opt/RNG de la nueva ejecución."""
+        if (not self.cfg.sft or self.linaje_sft is not None or self.estado != Estado()
+                or self.optimizador.state):
+            raise ValueError("Sólo se puede inicializar un SFT nuevo, antes de su primer paso")
+        if afinacion.validar_sha256(sha_original) != self.sha_tokenizador_sft:
+            raise ValueError("El tokenizador SFT no coincide con la huella original declarada")
+        ruta = ruta.resolve(strict=True)
+        for destino in (self.salida, Path(self.cfg.espejo) if self.cfg.espejo else None):
+            if destino is not None and ruta.is_relative_to(destino.resolve()):
+                raise ValueError("El punto base no puede vivir dentro de la salida o espejo del SFT")
+        punto = punto_control.cargar(ruta)
+        sha_registrado = punto.get("tokenizador_sha256")
+        if sha_registrado is not None and sha_registrado != sha_original:
+            raise ValueError("La huella declarada no reproduce el tokenizador registrado por el punto base")
+        pesos = afinacion.pesos_de_base(
+            punto, self.config_modelo,
+            lambda p: (isinstance(p, torch.Tensor) and p.dtype == torch.float32 and p.layout == torch.strided
+                       and p.device.type == "cpu" and bool(torch.isfinite(p).all())))
+        sha_punto = afinacion.validar_sha256(ruta.with_name(ruta.name + ".sha256").read_text(
+            encoding="ascii").strip())
+        # Descartar estado de AdamW, RNG, posiciones y escalador de preentrenamiento.
+        del punto
+        with torch.no_grad():
+            for nombre, destino in self.modelo.pesos().items():
+                destino.copy_(pesos[nombre])
+        torch.manual_seed(self.cfg.semilla)
+        self.linaje_sft = {"punto_base_sha256": sha_punto, "tokenizador_sha256": sha_original}
+        self._registrar({"evento": "iniciar_sft", "paso": 0, "linaje_sft": self.linaje_sft})
 
     def lr(self, paso: int) -> float:
         """Calentamiento lineal y coseno hasta `lr·lr_minimo_ratio`. Solo depende del paso, así que
@@ -221,6 +268,8 @@ class Entrenador:
         La pérdida de cada microlote se divide por los objetivos válidos de TODO el lote global, de
         modo que acumular da el mismo gradiente que procesar el lote de una vez.
         """
+        if self.cfg.sft and self.linaje_sft is None:
+            raise ValueError("Inicializa o reanuda el SFT antes de entrenar")
         cfg, estado = self.cfg, self.estado
         global_ = cfg.muestras_por_paso
         x, y, procedencias = self.conjunto.lote_con_procedencia(estado.muestras, global_)
@@ -357,6 +406,8 @@ class Entrenador:
             self.guardar()
 
     def guardar(self) -> Path:
+        if self.cfg.sft and self.linaje_sft is None:
+            raise ValueError("No se puede guardar un SFT sin un punto de partida")
         ruta = self.salida / punto_control.nombre(self.estado.paso)
         punto_control.guardar(ruta, {
             "pesos": {n: p.detach().cpu() for n, p in self.modelo.pesos().items()},
@@ -373,6 +424,8 @@ class Entrenador:
             "dispositivo": self.dispositivo.type,
             "versiones": {"torch": str(torch.__version__), "numpy": str(np.__version__)},
             "commit": _commit(),
+            **({"linaje_sft": self.linaje_sft, "tokenizador_sha256": self.sha_tokenizador_sft}
+               if self.linaje_sft else {}),
         }, espejo=Path(self.cfg.espejo) if self.cfg.espejo else None)
         self._guardado_en = self.estado.paso
         if self.cfg.conservar_puntos:
@@ -389,6 +442,13 @@ class Entrenador:
         punto = punto_control.cargar(ruta)
         anterior = json.loads(punto["configuracion"])
         actual = asdict(self.cfg)
+        if anterior.get("sft", False) != actual["sft"]:
+            raise ValueError("El SFT debe iniciarse desde los pesos base, no reanudar el preentrenamiento")
+        linaje = punto.get("linaje_sft")
+        if self.cfg.sft:
+            if not isinstance(linaje, dict) or linaje.get("tokenizador_sha256") != self.sha_tokenizador_sft:
+                raise ValueError("El punto SFT pertenece a otro tokenizador o no tiene linaje")
+            afinacion.validar_sha256(linaje.get("punto_base_sha256"))
         # Solo se exige lo que cambiaría la trayectoria; alargar los intervalos es legítimo.
         # `trozo_perdida` cambia el orden de la suma de la entropía cruzada y con ello los últimos bits.
         lote_anterior = anterior.get("lote_global") or anterior["micro_lote"] * anterior["acumulacion"]
@@ -434,6 +494,7 @@ class Entrenador:
         if huella_pesos(self.modelo) != punto["huella_pesos"]:
             raise ValueError("Los pesos restaurados no reproducen la huella del punto")
         self._guardado_en = self.estado.paso
+        self.linaje_sft = linaje if self.cfg.sft else None
         if anterior["micro_lote"] != actual["micro_lote"]:
             self._registrar({"evento": "cambio_microlote", "paso": self.estado.paso,
                              "anterior": anterior["micro_lote"], "actual": actual["micro_lote"],
@@ -455,7 +516,10 @@ class Entrenador:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True)
-    parser.add_argument("--reanudar", action="store_true", help="Continúa desde el último punto de control")
+    inicio = parser.add_mutually_exclusive_group()
+    inicio.add_argument("--reanudar", action="store_true", help="Continúa desde el último punto de control")
+    inicio.add_argument("--iniciar-desde", type=Path, help="SFT nuevo: copia exclusivamente pesos de un checkpoint local")
+    parser.add_argument("--sha256-tokenizador-base", help="Huella original del BPE (requerida con --iniciar-desde)")
     parser.add_argument("--nuevo-horizonte", action="store_true",
                         help="Acepta reanudar con un `pasos` distinto del punto (la tasa de aprendizaje salta)")
     parser.add_argument("--cambiar-precision", action="store_true", help="Autoriza cambiar la precisión al reanudar")
@@ -466,7 +530,28 @@ def main():
     configuracion = json.loads(args.config.read_text(encoding="utf-8"))
     if args.cada_minutos is not None:
         configuracion["cada_minutos"] = args.cada_minutos
-    entrenador = Entrenador(ConfigEntrenamiento(**configuracion))
+    cfg = ConfigEntrenamiento(**configuracion)
+    if cfg.sft and args.hasta is not None and not 1 <= args.hasta <= cfg.pasos:
+        parser.error("--hasta debe estar dentro de 1..pasos del SFT")
+    if cfg.sft and args.exportar_gguf is not None:
+        destino = args.exportar_gguf
+        if destino.exists() or destino.is_symlink() or not destino.resolve().is_relative_to(Path(cfg.salida).resolve()):
+            parser.error("Exporta el SFT a un fichero nuevo dentro de su propia salida")
+    if cfg.sft and not (args.reanudar or args.iniciar_desde):
+        parser.error("Para SFT usa --iniciar-desde con el punto base, o --reanudar en la salida SFT")
+    if args.iniciar_desde:
+        if not cfg.sft or not args.sha256_tokenizador_base or args.nuevo_horizonte or args.cambiar_precision:
+            parser.error("--iniciar-desde exige sft=true y --sha256-tokenizador-base; no es una reanudación")
+        try:
+            afinacion.validar_sha256(args.sha256_tokenizador_base)
+            afinacion.validar_destinos(args.iniciar_desde, Path(cfg.salida), Path(cfg.espejo) if cfg.espejo else None)
+        except (ValueError, OSError) as error:
+            parser.error(str(error))
+    elif args.sha256_tokenizador_base:
+        parser.error("--sha256-tokenizador-base sólo se usa junto con --iniciar-desde")
+    entrenador = Entrenador(cfg, salida_nueva=args.iniciar_desde is not None)
+    if args.iniciar_desde:
+        entrenador.iniciar_sft(args.iniciar_desde, args.sha256_tokenizador_base)
     if args.exportar_gguf:
         # Fallar aquí y no tras entrenar: la guarda de `exportar` saltaría al final de horas de cómputo.
         entrenador.config_modelo.exigir_c0("La exportación a GGUF qwen3")

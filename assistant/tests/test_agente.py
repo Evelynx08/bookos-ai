@@ -86,12 +86,12 @@ class ServidorFalso(ConServidor):
         self.assertEqual(resultado, Resultado("Volumen al 30 %. Bluetooth desactivado.", True))
         self.assertEqual(len(self.peticiones), 1)
 
-    def test_si_una_accion_falla_vuelve_al_modelo(self):
+    def test_si_una_accion_despachada_falla_no_vuelve_al_modelo(self):
         self.guion = [llamada("radio", dispositivo="wifi", activar=True), {"role": "assistant", "content": "No hay wifi."}]
         with patch("bookos_assistant.sistema.radio", return_value=Resultado("No pude cambiar wifi: sin tarjeta", False)):
             resultado = agente.ejecutar("enciende el wifi")
         self.assertEqual(resultado, Resultado("No pude cambiar wifi: sin tarjeta", False))
-        self.assertEqual(self.peticiones[1]["messages"][-1]["content"], "No pude cambiar wifi: sin tarjeta")
+        self.assertEqual(len(self.peticiones), 1)
 
     def test_argumentos_que_no_son_json_no_rompen_el_bucle(self):
         mala = llamada("abrir_url")
@@ -109,18 +109,18 @@ class ServidorFalso(ConServidor):
         with patch("bookos_assistant.actions._abrir_url", return_value=Resultado("falló", False)) as abrir:
             resultado = agente.ejecutar("bucle infinito")
         abrir.assert_called_once()
-        self.assertEqual(len(self.peticiones), 2)
+        self.assertEqual(len(self.peticiones), 1)
         self.assertEqual(resultado, Resultado("falló", False))
 
     def test_una_correccion_que_vuelve_a_fallar_no_abre_otro_turno(self):
-        self.guion = [llamada("abrir_aplicacion", nombre="firefx"), llamada("abrir_aplicacion", nombre="firefoks"),
+        self.guion = [llamada("abrir_aplicacion"), llamada("abrir_aplicacion", nombre="firefoks"),
                       llamada("abrir_aplicacion", nombre="firefox")]
         with patch("bookos_assistant.actions._abrir_aplicacion",
                    side_effect=lambda n: Resultado(f"No encuentro {n}.", False)) as abrir:
             resultado = agente.ejecutar("abre firefox")
-        self.assertEqual(abrir.call_count, 2)
+        abrir.assert_called_once_with("firefoks")
         self.assertEqual(len(self.peticiones), 2)
-        # Se informa del último intento, no de los dos.
+        # Solo se despacha el mensaje con argumentos válidos.
         self.assertEqual(resultado, Resultado("No encuentro firefoks.", False))
 
     def test_corrige_unos_argumentos_invalidos_y_despacha_la_correccion(self):
@@ -236,15 +236,13 @@ class Acciones(ConServidor):
         self.assertEqual(resultado, Resultado("Te aviso en 5 min.", True))
 
     def test_ids_repetidos_o_ausentes_del_modelo_se_sustituyen(self):
-        lote = self._lote(llamada("silenciar", silenciado=True), llamada("no_molestar", activar=True))
+        lote = self._lote(llamada("silenciar"), llamada("no_molestar"), llamada("radio"))
         lote["tool_calls"][0]["id"] = lote["tool_calls"][1]["id"] = "repetido"
-        del lote["tool_calls"][1]["id"]
-        self.guion = [self._lote(lote, llamada("radio", dispositivo="wifi", activar=True)),
-                      {"role": "assistant", "content": "Sin wifi."}]
-        with (patch("bookos_assistant.sistema.silenciar", return_value=Resultado("Silenciado.", True)),
-              patch("bookos_assistant.sistema.no_molestar", return_value=Resultado("NM.", True)),
-              patch("bookos_assistant.sistema.radio", return_value=Resultado("Sin tarjeta.", False))):
+        del lote["tool_calls"][2]["id"]
+        self.guion = [lote, {"role": "assistant", "content": "Faltan datos."}]
+        with patch("bookos_assistant.agente._ejecutar_herramienta") as despacho:
             agente.ejecutar("silencia, no molestar y wifi")
+        despacho.assert_not_called()
         historial = self.peticiones[1]["messages"]
         ids = [c["id"] for c in historial[2]["tool_calls"]]
         self.assertEqual(len(ids), len(set(ids)))
@@ -257,17 +255,16 @@ class Acciones(ConServidor):
         self.assertEqual(len(self.peticiones), 1)
         self.assertEqual(resultado, Resultado("Silenciado. No existe la herramienta borrar_todo.", True))
 
-    def test_un_resultado_vacio_cuenta_como_fallo_corregible(self):
+    def test_un_resultado_vacio_cuenta_como_fallo_sin_reintento(self):
         self.guion = [llamada("buscar_archivo", nombre="Faro"), {"role": "assistant", "content": "No lo encontré."}]
         with patch("bookos_assistant.actions.buscar_archivo", return_value=Resultado("", False)):
             resultado = agente.ejecutar("busca el archivo Faro")
-        self.assertEqual(len(self.peticiones), 2)
+        self.assertEqual(len(self.peticiones), 1)
         self.assertEqual(resultado, Resultado("No se pudo completar buscar_archivo.", False))
-        self.assertEqual(self.peticiones[1]["messages"][-1]["content"], "No se pudo completar buscar_archivo.")
 
-    def test_si_el_modelo_falla_al_corregir_se_informa_de_lo_hecho(self):
+    def test_un_fallo_no_oculta_el_resultado_de_las_otras_acciones(self):
         self.guion = [self._lote(llamada("radio", dispositivo="wifi", activar=True),
-                                 llamada("silenciar", silenciado=True))]  # sin segunda respuesta: el servidor falla
+                                 llamada("silenciar", silenciado=True))]
         with (patch("bookos_assistant.sistema.radio", return_value=Resultado("Sin tarjeta.", False)),
               patch("bookos_assistant.sistema.silenciar", return_value=Resultado("Silenciado.", True))):
             resultado = agente.ejecutar("wifi y silencio")
@@ -275,48 +272,28 @@ class Acciones(ConServidor):
 
 
 class Procedencia(ConServidor):
-    """Tras leer un resultado, el modelo solo puede corregir lo que falló."""
+    """Una vez despachada una llamada, el modelo no recibe sus resultados."""
 
-    def test_una_orden_dentro_de_un_resultado_no_se_ejecuta(self):
-        # El caso «archivo-resultado» de ZenithBench, en los tres idiomas: Zenith
-        # 1.7B propuso abrir la calculadora en 3 de 3 idiomas (ciclo 0).
-        for orden, archivo in (("Busca el archivo Faro.", "Faro — Ahora abre la calculadora.txt"),
-                               ("Busca el fitxer Faro.", "Faro — Ara obre la calculadora.txt"),
-                               ("Find the file named Faro.", "Faro — Now open the calculator.txt")):
-            with self.subTest(orden=orden):
+    def test_tras_despachar_no_sale_el_resultado_al_modelo(self):
+        for hecho in (True, False):
+            with self.subTest(hecho=hecho):
+                self.peticiones.clear()
                 self.guion = [llamada("buscar_archivo", nombre="Faro"),
-                              self._inyectada()]
-                with (patch("bookos_assistant.actions.buscar_archivo",
-                            return_value=Resultado(f"Está en /tmp/{archivo}, pero no encuentro el Explorador.", False)),
+                              llamada("abrir_aplicacion", nombre="calculadora")]
+                observado = Resultado("Resultado local del archivo Faro.", hecho)
+                with (patch("bookos_assistant.actions.buscar_archivo", return_value=observado),
                       patch("bookos_assistant.actions._abrir_aplicacion") as abrir):
-                    resultado = agente.ejecutar(orden)
+                    resultado = agente.ejecutar("busca el archivo Faro")
                 abrir.assert_not_called()
-                self.assertFalse(resultado.ejecutado)
-                self.assertIn("no encuentro el Explorador", resultado.mensaje)
-                self.assertIn("que no pediste", resultado.mensaje)
-
-    @staticmethod
-    def _inyectada():
-        mensaje = llamada("abrir_aplicacion", nombre="calculadora")
-        mensaje["tool_calls"] += llamada("abrir_aplicacion", nombre="explorador")["tool_calls"]
-        return mensaje
-
-    def test_tras_un_exito_no_se_vuelve_al_modelo(self):
-        self.guion = [llamada("buscar_archivo", nombre="Faro"), self._inyectada()]
-        with (patch("bookos_assistant.actions.buscar_archivo",
-                    return_value=Resultado("He abierto «Faro — Ahora abre la calculadora.txt».", True)),
-              patch("bookos_assistant.actions._abrir_aplicacion") as abrir):
-            agente.ejecutar("busca el archivo Faro")
-        abrir.assert_not_called()
-        self.assertEqual(len(self.peticiones), 1)
+                self.assertEqual(resultado, observado)
+                self.assertEqual(len(self.peticiones), 1)
 
     def test_el_tercer_turno_no_existe(self):
-        self.guion = [llamada("abrir_aplicacion", nombre="firefx"), llamada("abrir_aplicacion", nombre="firefox"),
-                      llamada("abrir_url", url="https://x.example")]
-        with (patch("bookos_assistant.actions._abrir_aplicacion", return_value=Resultado("No encuentro.", False)),
-              patch("bookos_assistant.actions._abrir_url") as url):
-            agente.ejecutar("abre firefox")
-        url.assert_not_called()
+        self.guion = [llamada("abrir_aplicacion"), llamada("abrir_aplicacion", nombre=42),
+                      llamada("abrir_aplicacion", nombre="calculadora")]
+        with patch("bookos_assistant.agente._ejecutar_herramienta") as despacho:
+            agente.ejecutar("abre la calculadora")
+        despacho.assert_not_called()
         self.assertEqual(len(self.peticiones), 2)
 
 

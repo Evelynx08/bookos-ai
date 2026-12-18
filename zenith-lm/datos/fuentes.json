@@ -180,7 +180,7 @@
       "en",
       "es"
     ],
-    "licencia_coleccion": "Apache-2.0",
+    "licencia_coleccion": "CC-BY-4.0",
     "licencia_contenido": null,
     "evidencia": "https://github.com/kubernetes/website/blob/main/LICENSE",
     "fecha_evidencia": "2026-12-15",
@@ -267,6 +267,7 @@
     "evidencia": "https://huggingface.co/datasets/common-pile/doab_filtered/blob/defb24ca72ef6aba6ce0228b669eec06dcfbffbc/README.md",
     "revision": "defb24ca72ef6aba6ce0228b669eec06dcfbffbc",
     "fecha_evidencia": "2026-12-16",
+    "verificacion_pendiente": true,
     "atribucion": "Common Pile v0.1, subconjunto DOAB (Directory of Open Access Books), Kandpal et al. 2025. Solo se leen los libros cuyo metadata.license es CC BY 4.0; título, URL y licencia de cada libro quedan en el manifiesto de atribución del corpus.",
     "detalle_evidencia": "La ficha (403.992 documentos) mezcla CC BY y CC BY-SA y admite que la licencia por documento puede ser inexacta. El lector descarta todo documento cuya licencia no sea CC BY 4.0 (CC BY 3.0 y BY-SA quedan fuera de la política). Verificación por muestreo de la licencia declarada contra el libro original: pendiente."
   }

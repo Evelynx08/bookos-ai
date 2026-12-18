@@ -59,8 +59,11 @@ def escribir_fragmento(directorio: Path, nombre: str, tokens, mascara=None,
     return entrada
 
 
-def escribir_indice(directorio: Path, entradas: list[dict], vocabulario: int) -> None:
+def escribir_indice(directorio: Path, entradas: list[dict], vocabulario: int,
+                   tokenizador_sha256: str | None = None) -> None:
     indice = {"version": VERSION_INDICE, "vocabulario": vocabulario, "fragmentos": entradas}
+    if tokenizador_sha256 is not None:
+        indice["tokenizador_sha256"] = tokenizador_sha256
     _escribir_atomico(directorio / "indice.json",
                       json.dumps(indice, ensure_ascii=False, indent=2, sort_keys=True).encode("utf-8"))
 

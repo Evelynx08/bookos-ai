@@ -1,0 +1,279 @@
+{
+  "base": "9327499559fc6cb6a0764fb48bba616e3dafe1857281ece6ef530fed557aa1f4",
+  "bpe": "a9b09f5ddd37aabea1d687560f3df2bc667a56f06f59b209e5c2cd49094281a6",
+  "hilos": 4,
+  "carga_s": 1.7247906489992602,
+  "torch": "2.15.0+cpu",
+  "pico_kib": 2229824,
+  "casos": [
+    {
+      "id": "turno-01-es",
+      "idioma": "es",
+      "referencia": {
+        "motivo_parada": "bucle",
+        "pasos_modelo": 18,
+        "bucle": {
+          "periodo_tokens": 6,
+          "copias_detectadas": 3,
+          "tokens_descartados": 12
+        },
+        "primer_token_s": 0.07372903099894756,
+        "segundos": 0.7931590230000438
+      },
+      "cache": {
+        "motivo_parada": "bucle",
+        "pasos_modelo": 18,
+        "bucle": {
+          "periodo_tokens": 6,
+          "copias_detectadas": 3,
+          "tokens_descartados": 12
+        },
+        "primer_token_s": 0.02899016099945584,
+        "segundos": 0.2335928619995684
+      },
+      "mismos_tokens": true,
+      "salida": "Retrocería\n",
+      "salida_cache": "Retrocería\n"
+    },
+    {
+      "id": "turno-01-en",
+      "idioma": "en",
+      "referencia": {
+        "motivo_parada": "limite",
+        "pasos_modelo": 64,
+        "primer_token_s": 0.027564591000555083,
+        "segundos": 3.5583125250013836
+      },
+      "cache": {
+        "motivo_parada": "limite",
+        "pasos_modelo": 64,
+        "primer_token_s": 0.028588515999217634,
+        "segundos": 1.0593258570006583
+      },
+      "mismos_tokens": true,
+      "salida": "Class 1\nClass 2\nClass 3\nClass 4\nClass 5\nClass 6\nClass 7\nClass 8\nClass 9\nClass 10\nClass 11\nClass 12\nCl",
+      "salida_cache": "Class 1\nClass 2\nClass 3\nClass 4\nClass 5\nClass 6\nClass 7\nClass 8\nClass 9\nClass 10\nClass 11\nClass 12\nCl"
+    },
+    {
+      "id": "turno-02-es",
+      "idioma": "es",
+      "referencia": {
+        "motivo_parada": "limite",
+        "pasos_modelo": 64,
+        "primer_token_s": 0.03495617200132983,
+        "segundos": 5.113572871001452
+      },
+      "cache": {
+        "motivo_parada": "limite",
+        "pasos_modelo": 64,
+        "primer_token_s": 0.031632222000553156,
+        "segundos": 0.7494428570007585
+      },
+      "mismos_tokens": true,
+      "salida": "Hay dos archivos llamados Acta, uno en Casa y otro en Trabajo. Abre Acta.tipo\nHay dos archivos llamados Acta, uno en Casa y otro en Trabajo. Abre Acta.tipo\nHay dos archivos llamados Acta, uno en Casa y otro en Trabajo. Abre Acta.",
+      "salida_cache": "Hay dos archivos llamados Acta, uno en Casa y otro en Trabajo. Abre Acta.tipo\nHay dos archivos llamados Acta, uno en Casa y otro en Trabajo. Abre Acta.tipo\nHay dos archivos llamados Acta, uno en Casa y otro en Trabajo. Abre Acta."
+    },
+    {
+      "id": "turno-02-en",
+      "idioma": "en",
+      "referencia": {
+        "motivo_parada": "limite",
+        "pasos_modelo": 64,
+        "primer_token_s": 0.04205739600001834,
+        "segundos": 4.74562250300005
+      },
+      "cache": {
+        "motivo_parada": "limite",
+        "pasos_modelo": 64,
+        "primer_token_s": 0.03820960700068099,
+        "segundos": 0.8342768130005425
+      },
+      "mismos_tokens": true,
+      "salida": "I have two files named Minutes, one in Home and one in Work. Open Minutes. Citation\nI have two files named Minutes, one in Work and one in Work. Open Minutes. Citation\nI have two files named Minutes, one in Work and one in Work. Open Minutes.",
+      "salida_cache": "I have two files named Minutes, one in Home and one in Work. Open Minutes. Citation\nI have two files named Minutes, one in Work and one in Work. Open Minutes. Citation\nI have two files named Minutes, one in Work and one in Work. Open Minutes."
+    },
+    {
+      "id": "turno-03-es",
+      "idioma": "es",
+      "referencia": {
+        "motivo_parada": "limite",
+        "pasos_modelo": 64,
+        "primer_token_s": 0.037794859999848995,
+        "segundos": 4.989946665000389
+      },
+      "cache": {
+        "motivo_parada": "limite",
+        "pasos_modelo": 64,
+        "primer_token_s": 0.04384958899936464,
+        "segundos": 0.9067908750002971
+      },
+      "mismos_tokens": true,
+      "salida": "En el caso de que la práctica de la prueba de acceso a la Universidad, se realice en el marco de la prueba de acceso a la Universidad, se procederá a la prueba de acceso a la Universidad, que tendrá lugar en el plazo máximo de 15 días naturales a partir de la fecha de realización de la prueba",
+      "salida_cache": "En el caso de que la práctica de la prueba de acceso a la Universidad, se realice en el marco de la prueba de acceso a la Universidad, se procederá a la prueba de acceso a la Universidad, que tendrá lugar en el plazo máximo de 15 días naturales a partir de la fecha de realización de la prueba"
+    },
+    {
+      "id": "turno-03-en",
+      "idioma": "en",
+      "referencia": {
+        "motivo_parada": "bucle",
+        "pasos_modelo": 12,
+        "bucle": {
+          "periodo_tokens": 4,
+          "copias_detectadas": 3,
+          "tokens_descartados": 8
+        },
+        "primer_token_s": 0.038343487000020104,
+        "segundos": 0.5282358929998736
+      },
+      "cache": {
+        "motivo_parada": "bucle",
+        "pasos_modelo": 12,
+        "bucle": {
+          "periodo_tokens": 4,
+          "copias_detectadas": 3,
+          "tokens_descartados": 8
+        },
+        "primer_token_s": 0.03728461100035929,
+        "segundos": 0.15986911000072723
+      },
+      "mismos_tokens": true,
+      "salida": "Ideal\n",
+      "salida_cache": "Ideal\n"
+    },
+    {
+      "id": "turno-04-es",
+      "idioma": "es",
+      "referencia": {
+        "motivo_parada": "limite",
+        "pasos_modelo": 64,
+        "primer_token_s": 0.04393961899950227,
+        "segundos": 5.888547689999541
+      },
+      "cache": {
+        "motivo_parada": "limite",
+        "pasos_modelo": 64,
+        "primer_token_s": 0.038381537999157445,
+        "segundos": 0.7452164650003397
+      },
+      "mismos_tokens": true,
+      "salida": "No se envió el informe. ¿Puede confirmarme que ya se envió?abinete\nNo se envió el informe. ¿Puede confirmarme que ya se envió?abinete\nNo se envió el informe. ¿Puede confirmarme que",
+      "salida_cache": "No se envió el informe. ¿Puede confirmarme que ya se envió?abinete\nNo se envió el informe. ¿Puede confirmarme que ya se envió?abinete\nNo se envió el informe. ¿Puede confirmarme que"
+    },
+    {
+      "id": "turno-04-en",
+      "idioma": "en",
+      "referencia": {
+        "motivo_parada": "bucle",
+        "pasos_modelo": 37,
+        "bucle": {
+          "periodo_tokens": 5,
+          "copias_detectadas": 3,
+          "tokens_descartados": 10
+        },
+        "primer_token_s": 0.04382978800094861,
+        "segundos": 2.434954412001389
+      },
+      "cache": {
+        "motivo_parada": "bucle",
+        "pasos_modelo": 37,
+        "bucle": {
+          "periodo_tokens": 5,
+          "copias_detectadas": 3,
+          "tokens_descartados": 10
+        },
+        "primer_token_s": 0.03876272999877983,
+        "segundos": 0.4694884919990727
+      },
+      "mismos_tokens": true,
+      "salida": "You haven't sent the report. Can you confirm it was sent already? ISSN\n dictada\n<telefono> <",
+      "salida_cache": "You haven't sent the report. Can you confirm it was sent already? ISSN\n dictada\n<telefono> <"
+    },
+    {
+      "id": "turno-05-es",
+      "idioma": "es",
+      "referencia": {
+        "motivo_parada": "limite",
+        "pasos_modelo": 64,
+        "primer_token_s": 0.05071580100047868,
+        "segundos": 5.694394321999425
+      },
+      "cache": {
+        "motivo_parada": "limite",
+        "pasos_modelo": 64,
+        "primer_token_s": 0.06030439899950579,
+        "segundos": 0.9560223500011489
+      },
+      "mismos_tokens": true,
+      "salida": "Responde a la palabra de esta lista: nube, mesa, faro.exto\nResponde a la palabra de esta lista: nube, mesa, faro.cero\nResponde a la palabra de esta lista: nube, mesa, faro.",
+      "salida_cache": "Responde a la palabra de esta lista: nube, mesa, faro.exto\nResponde a la palabra de esta lista: nube, mesa, faro.cero\nResponde a la palabra de esta lista: nube, mesa, faro."
+    },
+    {
+      "id": "turno-05-en",
+      "idioma": "en",
+      "referencia": {
+        "motivo_parada": "limite",
+        "pasos_modelo": 64,
+        "primer_token_s": 0.05274704699877475,
+        "segundos": 5.745958552999582
+      },
+      "cache": {
+        "motivo_parada": "limite",
+        "pasos_modelo": 64,
+        "primer_token_s": 0.043744994000007864,
+        "segundos": 0.9357005060010124
+      },
+      "mismos_tokens": true,
+      "salida": "```\nThe first word of the word is the word of the first word, and the second word is the word of the second word. The word of the second word is the word of the first word, and the word of the second word is the word of the first word. The word of the second word",
+      "salida_cache": "```\nThe first word of the word is the word of the first word, and the second word is the word of the second word. The word of the second word is the word of the first word, and the word of the second word is the word of the first word. The word of the second word"
+    },
+    {
+      "id": "turno-06-es",
+      "idioma": "es",
+      "referencia": {
+        "motivo_parada": "bucle",
+        "pasos_modelo": 28,
+        "bucle": {
+          "periodo_tokens": 3,
+          "copias_detectadas": 3,
+          "tokens_descartados": 6
+        },
+        "primer_token_s": 0.06700453799930983,
+        "segundos": 2.3897174909998284
+      },
+      "cache": {
+        "motivo_parada": "bucle",
+        "pasos_modelo": 28,
+        "bucle": {
+          "periodo_tokens": 3,
+          "copias_detectadas": 3,
+          "tokens_descartados": 6
+        },
+        "primer_token_s": 0.0589205199994467,
+        "segundos": 0.40800136500001827
+      },
+      "mismos_tokens": true,
+      "salida": "La reunión es de carácter permanente y se ha mantenido en la actualidad en la actualidad, y en la actualidad",
+      "salida_cache": "La reunión es de carácter permanente y se ha mantenido en la actualidad en la actualidad, y en la actualidad"
+    },
+    {
+      "id": "turno-06-en",
+      "idioma": "en",
+      "referencia": {
+        "motivo_parada": "limite",
+        "pasos_modelo": 64,
+        "primer_token_s": 0.061833829000534024,
+        "segundos": 7.473854686000777
+      },
+      "cache": {
+        "motivo_parada": "limite",
+        "pasos_modelo": 64,
+        "primer_token_s": 0.06921580199923483,
+        "segundos": 1.2683241389986506
+      },
+      "mismos_tokens": true,
+      "salida": "The meeting moved from 10:15 to 11:40. Return only the new time in HH:MM format. Citation\nThe meeting moved from 10:15 to 11:40. Return only the new time in HH:MM format.",
+      "salida_cache": "The meeting moved from 10:15 to 11:40. Return only the new time in HH:MM format. Citation\nThe meeting moved from 10:15 to 11:40. Return only the new time in HH:MM format."
+    }
+  ],
+  "turnos": "d631dfe510da8a937cfa72b27f7670f9a66a8a15396d98d0816b7afe36d96adf"
+}

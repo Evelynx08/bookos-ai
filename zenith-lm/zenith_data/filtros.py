@@ -5,6 +5,7 @@ ortografía, n-gramas de caracteres y detección de mezcla por segmentos e intra
 """
 
 from dataclasses import dataclass
+from functools import lru_cache
 import re
 import unicodedata
 
@@ -278,6 +279,22 @@ def _es_nombre_propio_interno(token: str, indice: int, hay_minusculas: bool) -> 
     return token[0].isupper() and not token.isupper() and any(c.islower() for c in token[1:])
 
 
+def _rasgos_token(tok: str) -> tuple[tuple[str, ...], tuple[tuple[str, float], ...]]:
+    morfologia = tuple(idioma for idioma, patron in RASGOS.items() if patron.search(tok))
+    ortografia = []
+    for idioma, gramas in _NGRAMAS_IDIOMA.items():
+        aciertos = sum(1 for g in gramas if g in tok)
+        if aciertos:
+            ortografia.append((idioma, min(0.7, 0.35 * aciertos)))
+    return morfologia, tuple(ortografia)
+
+
+# La puntuación global y la de cada segmento reutilizan los mismos rasgos.
+# Solo se conservan palabras cortas y el LRU acota memoria por proceso.
+_RASGOS_TOKEN_CACHE = lru_cache(maxsize=8192)(_rasgos_token)
+_MAX_CARACTERES_EN_CACHE = 64
+
+
 def _puntuar_segmento(segmento: str) -> dict:
     tokens_orig = PALABRA.findall(segmento)
     tokens_norm = [t.casefold() for t in tokens_orig]
@@ -337,18 +354,19 @@ def _puntuar_segmento(segmento: str) -> dict:
         puntos["es"] += 1.4 * signos_es
         exclusivos["es"] += 1.4 * signos_es
 
-    # Rasgos ortográficos/morfológicos por palabra no préstamo.
+    # Solo se reutilizan los rasgos del token normalizado, no sus puntos en
+    # contexto (un nombre propio no suma a exclusivos). Mantener el orden de
+    # las sumas evita variar los redondeos y el veredicto del documento.
     for _, _, tok, propio in tokens_no_prestamos:
-        for idioma, patron in RASGOS.items():
-            if patron.search(tok):
-                puntos[idioma] += 1.4
-                if not propio:
-                    exclusivos[idioma] += 1.4
-        # N-gramas de caracteres como señal auxiliar acotada por token.
-        for idioma, gramas in _NGRAMAS_IDIOMA.items():
-            aciertos = sum(1 for g in gramas if g in tok)
-            if aciertos:
-                puntos[idioma] += min(0.7, 0.35 * aciertos)
+        morfologia, ortografia = (
+            _RASGOS_TOKEN_CACHE(tok) if len(tok) <= _MAX_CARACTERES_EN_CACHE else _rasgos_token(tok)
+        )
+        for idioma in morfologia:
+            puntos[idioma] += 1.4
+            if not propio:
+                exclusivos[idioma] += 1.4
+        for idioma, puntos_token in ortografia:
+            puntos[idioma] += puntos_token
 
     # Puntuación de otros idiomas latinos (FR, DE, IT, PT).
     otros_tok = sum(1 for _, _, tok, _ in tokens_no_prestamos if tok in _OTROS_IDIOMAS_PALABRAS)

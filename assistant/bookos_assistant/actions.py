@@ -697,9 +697,21 @@ def _agente_externo(texto: str) -> Resultado | None:
     return Resultado("El agente devolvió una acción que BookOS no admite.", False)
 
 
-def ejecutar(texto: str) -> Resultado:
+def ejecutar(texto: str, *, simular: bool = False, vigente=lambda: True) -> Resultado:
+    """La simulación solo clasifica reglas locales; nunca despacha ni delega."""
     accion = interpretar(texto)
+    if simular:
+        if accion is None:
+            return Resultado("Simulación: ninguna regla local coincide; no se consultó al modelo.", False)
+        tipo, valor = accion
+        if tipo == "mensaje":
+            return Resultado(f"Simulación: {valor}", False)
+        return Resultado(f"Simulación: {tipo} {valor!r}. No se ejecutó ninguna acción.", False)
     if accion is None:
+        if os.environ.get("BOOKOS_ZENITH_PILOTO") == "1":
+            from .piloto import responder
+
+            return Resultado(responder(texto, vigente) or "No puedo verificarlo. / I can’t verify that.", False)
         externa = _agente_externo(texto)
         if externa is not None:
             return externa

@@ -2,3 +2,19 @@ __pycache__/
 .venv/
 *.gguf
 .recursos/
+
+# Los pesos y fragmentos del proyecto se mantienen fuera del repositorio público.
+# No cubre archivos ya seguidos por Git ni hace privada una copia publicada.
+*.pt
+*.pt.sha256
+*.pth
+*.pth.sha256
+*.safetensors
+*.safetensors.sha256
+*.tok
+*.msk
+estado.db*
+zenith-salida/
+salida/
+checkpoint*/
+checkpoints/

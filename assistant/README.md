@@ -100,11 +100,16 @@ BOOKOS_LLM_PRELOAD=0                      # opcional: evita precargar el modelo 
 - **Lo que hace el modelo, lo comprueba el programa.** Cada llamada se valida
   contra su esquema antes de ejecutarse: tipos exactos (`"false"` no es un
   booleano), argumentos obligatorios y valores permitidos. Las acciones válidas
-  se ejecutan todas, una vez cada una. Si alguna tenía argumentos inválidos, el
-  modelo tiene un único turno para corregirla; en ese turno solo se acepta la
-  misma herramienta que falló. Una orden que aparezca dentro del resultado de una
-  herramienta (un nombre de archivo que diga «abre la calculadora») no se
-  ejecuta: el modelo puede obedecerla, pero el programa la descarta y lo dice.
+  de un mensaje estructurado se ejecutan una vez cada una. No se actúa si el
+  modelo mezcla texto y llamadas en un mismo mensaje. El modelo puede corregir
+  argumentos inválidos de la misma herramienta una vez, solo si aún no se ha
+  despachado ninguna acción. El resultado de un ejecutor se comunica al usuario,
+  no al modelo: si falla, no se reintenta automáticamente.
+- **Simulación local.** Para ver qué regla reconocería una orden sin ejecutarla,
+  usa `PYTHONPATH=assistant python3 -m bookos_assistant.simular "pon el volumen al 40"`
+  desde la raíz. No consulta motores ni agentes externos, no lee el estado que
+  consultaría la acción y no crea recordatorios, abre aplicaciones ni cambia
+  ajustes. No evalúa cómo interpretaría la orden el modelo.
 - **Banco de pruebas.** `evaluar_modelo.py <url/v1>` mide la primera llamada a
   herramienta sobre órdenes fijas, sin ejecutar ninguna acción.
 

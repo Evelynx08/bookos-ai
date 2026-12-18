@@ -90,9 +90,9 @@ class MotorCPU:
     def api(self, nombre, devuelve, *argumentos):
         return funcion(self.lib, "llama_" + nombre, devuelve, *argumentos)
 
-    def cargar(self, ruta):
+    def cargar(self, ruta, *, capas_gpu=0):
         mp = self.api("model_default_params", ParametrosModelo)()
-        mp.capas_gpu = 0
+        mp.capas_gpu = capas_gpu
         mp.comprobar_tensores = True
         modelo = self.api("model_load_from_file", Puntero, c.c_char_p, ParametrosModelo)(bytes(ruta), mp)
         if not modelo:

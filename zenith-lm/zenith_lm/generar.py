@@ -22,18 +22,43 @@ EOS = tokenizador.ESPECIALES.index("<|eos|>")
 
 def cargar_modelo(ruta: Path) -> ZenithModelo:
     punto = punto_control.cargar(ruta)
-    modelo = json.loads(punto["configuracion"])["modelo"]
-    cfg = PRESETS[modelo] if isinstance(modelo, str) else ConfigZenith(**modelo)
+    try:
+        modelo = json.loads(punto["configuracion"])["modelo"]
+        cfg = PRESETS[modelo] if isinstance(modelo, str) else ConfigZenith(**modelo)
+    except (KeyError, TypeError, ValueError) as error:
+        raise ValueError("Configuración del modelo incompatible en el punto de control") from error
+
+    pesos = punto.get("pesos")
+    if not isinstance(pesos, dict) or len(pesos) < cfg.capas:
+        raise ValueError("Falta el conjunto completo de tensores del modelo")
+    formas = cfg.formas()
+    if pesos.keys() != formas.keys():
+        faltan = len(formas.keys() - pesos.keys())
+        sobran = len(pesos.keys() - formas.keys())
+        raise ValueError(f"Tensores incompatibles en el punto de control: faltan {faltan}, sobran {sobran}")
+    for nombre, forma in formas.items():
+        valor = pesos[nombre]
+        if (not isinstance(valor, torch.Tensor) or valor.layout != torch.strided
+                or valor.device.type != "cpu" or not valor.is_floating_point()):
+            raise ValueError(f"Se esperaba un tensor denso de punto flotante en CPU: {nombre}")
+        if tuple(valor.shape) != forma:
+            raise ValueError(f"Forma incompatible para {nombre}: {tuple(valor.shape)}; se esperaba {forma}")
+
     red = ZenithModelo(cfg)
     with torch.no_grad():
         for nombre, p in red.pesos().items():
-            p.copy_(punto["pesos"][nombre])
+            # Comprobar la precisión que realmente recibe el modelo: incluso
+            # un FP64 finito puede desbordar al convertirlo a FP32.
+            valor = pesos[nombre].to(dtype=p.dtype)
+            if not bool(torch.isfinite(valor).all()):
+                raise ValueError(f"El peso {nombre} contiene valores no finitos en la precisión del modelo")
+            p.copy_(valor)
     return red.eval()
 
 
 @torch.no_grad()
 def generar(red: ZenithModelo, ids: list[int], nuevos: int, temperatura: float, top_p: float,
-            semilla: int) -> list[int]:
+            semilla: int, *, parar_en: tuple[int, ...] = ()) -> list[int]:
     azar = torch.Generator().manual_seed(semilla)
     ids = list(ids)
     for _ in range(nuevos):
@@ -48,7 +73,7 @@ def generar(red: ZenithModelo, ids: list[int], nuevos: int, temperatura: float, 
             fuera = ordenadas.cumsum(0) - ordenadas > top_p
             ordenadas[fuera] = 0
             siguiente = int(indices[torch.multinomial(ordenadas / ordenadas.sum(), 1, generator=azar)])
-        if siguiente == EOS:
+        if siguiente == EOS or siguiente in parar_en:
             break
         ids.append(siguiente)
     return ids

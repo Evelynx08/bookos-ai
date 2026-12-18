@@ -489,7 +489,11 @@ class Zenith(QObject):
         self._publicar("pensando", texto, "Pensando…")
         self.apartar.start()
         self.inicio_accion = time.monotonic()
-        self._en_segundo_plano(lambda: ejecutar(texto), self._resultado)
+        self._consultar(texto)
+
+    def _consultar(self, texto: str) -> None:
+        turno = self.turno
+        self._en_segundo_plano(lambda: ejecutar(texto, vigente=lambda: turno == self.turno), self._resultado)
 
     @Slot(object)
     def _transcrito(self, texto: object) -> None:
@@ -507,7 +511,7 @@ class Zenith(QObject):
         self.apartar.start()
         self.inicio_accion = time.monotonic()
         texto = self.oido
-        self._en_segundo_plano(lambda: ejecutar(texto), self._resultado)
+        self._consultar(texto)
 
     @Slot(object)
     def _resultado(self, resultado: object) -> None:
@@ -528,7 +532,8 @@ class Zenith(QObject):
             else:
                 titulo = "Necesito más información"
             self._publicar("respuesta", titulo, resultado.mensaje)
-        if self.salida_voz:
+        # Una respuesta del modelo puede repetir la pregunta en los argumentos de espeak.
+        if self.salida_voz and os.environ.get("BOOKOS_ZENITH_PILOTO") != "1":
             try:
                 self.hablando = subprocess.Popen(
                     ["espeak-ng", "-v", "es", resultado.mensaje],

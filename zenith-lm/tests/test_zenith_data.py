@@ -17,8 +17,9 @@ from zenith_data.adquisicion import ErrorAdquisicion, descargar
 from zenith_data.canal import ESQUEMA, Canal, leer_jsonl, leer_jsonl_gz, leer_texto
 from zenith_data.contaminacion import Detector, Protegido
 from zenith_data.fusion import fusionar
+from zenith_data.verificar_corpus import verificar
 from zenith_data.filtros import PALABRA, motivos_de_baja_calidad
-from zenith_lm.lotes import ConjuntoTokens, escribir_fragmento, escribir_indice
+from zenith_lm.lotes import ConjuntoTokens, escribir_fragmento, escribir_indice, huella_archivo
 from zenith_lm.tokenizador import entrenar as entrenar_bpe
 
 PROTEGIDOS = [Protegido("inventario", "es", "archiva los comprobantes originales del inventario"),
@@ -48,6 +49,8 @@ class IndiceDesfasado(unittest.TestCase):
             # Estado de un proceso muerto justo tras `commit`: el fragmento y su fila existen, el índice no.
             db = sqlite3.connect(salida / "estado.db")
             db.executescript(ESQUEMA)
+            db.execute("INSERT INTO identidad VALUES ('tokenizador_sha256', ?)",
+                       (huella_archivo(raiz / "tokenizador.json"),))
             db.execute("INSERT INTO fragmentos VALUES (?, ?, ?, ?)",
                        (nombre, "preentrenamiento", "entrenamiento", json.dumps(entrada, sort_keys=True)))
             db.commit()
@@ -162,22 +165,92 @@ class CanalDatos(unittest.TestCase):
 
 
 class Fusion(unittest.TestCase):
+    def _entradas(self, raiz, *, legado=False, otro=False, rota=False):
+        (raiz / "tok").mkdir()
+        ruta = raiz / "tok" / "tokenizer.json"
+        tok = entrenar_bpe(test_exportacion.TEXTOS * 4, ruta, 384)
+        vocab = tok.get_vocab_size()
+        huella = huella_archivo(ruta)
+        for nombre, idioma, base in (("en0", "en", 10), ("es0", "es", 100)):
+            for particion in ("entrenamiento", "validacion"):
+                directorio = raiz / nombre / "corpus" / "preentrenamiento" / particion
+                entrada = escribir_fragmento(directorio, "frag-00000", list(range(base, base + 40)),
+                                             idioma=idioma, corpus="preentrenamiento")
+                sha = None if legado else "0" * 64 if otro and idioma == "es" else huella
+                escribir_indice(directorio, [entrada], vocab, sha)
+                if rota and idioma == "es" and particion == "validacion":
+                    fragmento = directorio / entrada["archivo"]
+                    fragmento.write_bytes(b"\x00" + fragmento.read_bytes()[1:])
+        return ruta
+
     def test_une_salidas_con_nombres_que_chocan_y_el_resultado_se_lee(self):
         with TemporaryDirectory() as d:
             raiz = Path(d)
-            (raiz / "tok").mkdir()
-            entrenar_bpe(test_exportacion.TEXTOS * 4, raiz / "tok" / "tokenizer.json", 384)
-            for nombre, idioma, base in (("en0", "en", 10), ("es0", "es", 100)):
-                for particion in ("entrenamiento", "validacion"):
-                    directorio = raiz / nombre / "corpus" / "preentrenamiento" / particion
-                    entrada = escribir_fragmento(directorio, "frag-00000", list(range(base, base + 40)),
-                                                 idioma=idioma, corpus="preentrenamiento")
-                    escribir_indice(directorio, [entrada], 384)
+            ruta = self._entradas(raiz)
             resumen = fusionar(raiz, raiz / "destino")
             self.assertEqual(resumen, {"entrenamiento": {"en": 40, "es": 40}, "validacion": {"en": 40, "es": 40}})
             conjunto = ConjuntoTokens(raiz / "destino" / "datos", contexto=8, semilla=0)
             self.assertEqual(len(conjunto.entradas), 2)
-            self.assertTrue((raiz / "destino" / "tokenizer.json.sha256").is_file())
+            indice = json.loads((raiz / "destino/datos/indice.json").read_text())
+            self.assertEqual(indice["tokenizador_sha256"], huella_archivo(ruta))
+            with self.assertRaises(FileExistsError):
+                fusionar(raiz, raiz / "destino")
+
+    def test_mismo_vocabulario_no_equivale_al_mismo_tokenizador(self):
+        with TemporaryDirectory() as d:
+            raiz = Path(d)
+            self._entradas(raiz, otro=True)
+            with self.assertRaisesRegex(ValueError, "Tokenizador distinto"):
+                fusionar(raiz, raiz / "destino")
+            self.assertFalse((raiz / "destino").exists())
+
+    def test_una_validacion_corrupta_no_publica_un_destino_parcial(self):
+        with TemporaryDirectory() as d:
+            raiz = Path(d)
+            self._entradas(raiz, rota=True)
+            with self.assertRaisesRegex(ValueError, "SHA-256"):
+                fusionar(raiz, raiz / "destino")
+            self.assertFalse((raiz / "destino").exists())
+
+    def test_legado_no_se_publica_como_verificado(self):
+        with TemporaryDirectory() as d:
+            raiz = Path(d)
+            self._entradas(raiz, legado=True)
+            destino = raiz / "destino"
+            with self.assertRaisesRegex(ValueError, "sin identidad"):
+                fusionar(raiz, destino)
+            fusionar(raiz, destino, permitir_legado=True)
+            meta = json.loads((destino / "procedencia/fusion.json").read_text())
+            self.assertFalse(meta["tokenizador_verificado_en_indices"])
+            self.assertNotIn("tokenizador_sha256", json.loads((destino / "datos/indice.json").read_text()))
+
+    def test_verificador_cuenta_las_ventanas_y_rechaza_contexto_inviable(self):
+        with TemporaryDirectory() as d:
+            raiz = Path(d)
+            self._entradas(raiz)
+            destino = raiz / "destino"
+            fusionar(raiz, destino)
+            informe = verificar(destino, contexto=8)
+            self.assertEqual([r["objetivos_por_pasada"] for r in informe["particiones"]["datos"]], [32, 32])
+            with self.assertRaisesRegex(ValueError, "faltan ventanas"):
+                verificar(destino, contexto=40)
+
+    def test_canal_rechaza_reanudar_con_otro_tokenizador(self):
+        with TemporaryDirectory() as d:
+            raiz = Path(d)
+            ruta = raiz / "uno.json"
+            otra = raiz / "dos.json"
+            entrenar_bpe(test_exportacion.TEXTOS * 4, ruta, 384)
+            entrenar_bpe(test_exportacion.TEXTOS * 4, otra, 384)
+            # Igual vocabulario, un cambio real de configuración conserva IDs de control válidos.
+            o = json.loads(otra.read_text())
+            o["padding"] = {"strategy": "BatchLongest", "direction": "Right",
+                            "pad_to_multiple_of": None, "pad_id": 0, "pad_type_id": 0, "pad_token": "<|pad|>"}
+            otra.write_text(json.dumps(o))
+            otra.with_suffix(".json.sha256").write_text(huella_archivo(otra) + "\n")
+            Canal(raiz / "canal", ruta, None).cerrar()
+            with self.assertRaisesRegex(ValueError, "otro tokenizador"):
+                Canal(raiz / "canal", otra, None)
 
 
 class FiltroVocabulario(unittest.TestCase):

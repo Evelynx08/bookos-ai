@@ -21,7 +21,7 @@ from typing import Iterable
 
 import numpy as np
 
-from zenith_lm.lotes import escribir_fragmento, escribir_indice
+from zenith_lm.lotes import escribir_fragmento, escribir_indice, huella_archivo
 from zenith_lm.procedencia import exigir_leible, obligaciones
 from zenith_lm.tokenizador import ESPECIALES, cargar
 
@@ -35,6 +35,7 @@ CORPUS = ("preentrenamiento", "instrucciones", "bookos")
 PARTICIONES = ("entrenamiento", "validacion")
 EOS = ESPECIALES.index("<|eos|>")
 ESQUEMA = """
+CREATE TABLE IF NOT EXISTS identidad (clave TEXT PRIMARY KEY, valor TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS progreso (fuente TEXT PRIMARY KEY, documentos INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS docs (
     fuente TEXT, doc TEXT, corpus TEXT, estado TEXT, motivo TEXT, idioma TEXT, particion TEXT,
@@ -71,6 +72,12 @@ def leer_texto(ruta: Path):
                 yield {"id": str(numero), "texto": texto}
 
 
+def particion_por_hash(clave: str, pct_validacion: int = 2) -> str:
+    """Partición estable de una familia; la comparte la selección de datos del BPE."""
+    return ("validacion" if int(huella_exacta(clave)[:8], 16) % 100 < pct_validacion
+            else "entrenamiento")
+
+
 class Canal:
     def __init__(self, salida: Path, ruta_tokenizador: Path, detector: Detector | None,
                  tam_fragmento: int = 1_000_000, pct_validacion: int = 2,
@@ -80,9 +87,23 @@ class Canal:
         salida.mkdir(parents=True, exist_ok=True)
         self.tokenizador = cargar(ruta_tokenizador)
         self.vocabulario = self.tokenizador.get_vocab_size()
+        self.tokenizador_sha256 = huella_archivo(ruta_tokenizador)
         self.db = sqlite3.connect(salida / "estado.db")
-        self.db.executescript(ESQUEMA)
-        self.db.commit()
+        try:
+            self.db.executescript(ESQUEMA)
+            with self.db:
+                anterior = self.db.execute(
+                    "SELECT valor FROM identidad WHERE clave = 'tokenizador_sha256'").fetchone()
+                if anterior is not None and anterior[0] != self.tokenizador_sha256:
+                    raise ValueError("El estado de datos pertenece a otro tokenizador")
+                if anterior is None:
+                    if self.db.execute("SELECT EXISTS(SELECT 1 FROM progreso UNION ALL SELECT 1 FROM fragmentos)").fetchone()[0]:
+                        raise ValueError("Estado antiguo sin identidad de tokenizador: usa otra salida para reconstruir")
+                    self.db.execute("INSERT INTO identidad VALUES ('tokenizador_sha256', ?)",
+                                    (self.tokenizador_sha256,))
+        except BaseException:
+            self.db.close()
+            raise
         # Si el proceso murió tras confirmar la transacción y antes de escribir los índices, el disco
         # quedó por detrás de la base de datos; la base es la fuente de verdad.
         self._escribir_indices()
@@ -92,8 +113,7 @@ class Canal:
         self._tokens_pendientes = 0
 
     def _particion(self, clave: str) -> str:
-        return ("validacion" if int(huella_exacta(clave)[:8], 16) % 100 < self.pct_validacion
-                else "entrenamiento")
+        return particion_por_hash(clave, self.pct_validacion)
 
     def _segmentos(self, fuente: str, item: dict):
         # `is not None` y no «o»: una familia vacía debe fallar, no dejar el documento sin proteger.
@@ -258,7 +278,8 @@ class Canal:
                 "SELECT corpus, particion, entrada FROM fragmentos ORDER BY nombre"):
             agrupadas[(corpus, particion)].append(json.loads(entrada))
         for (corpus, particion), entradas in agrupadas.items():
-            escribir_indice(self.salida / "corpus" / corpus / particion, entradas, self.vocabulario)
+            escribir_indice(self.salida / "corpus" / corpus / particion, entradas, self.vocabulario,
+                            self.tokenizador_sha256)
 
     def auditar_particiones(self) -> list[str]:
         """Familias con algún documento aceptado fuera de la partición que se les asignó.

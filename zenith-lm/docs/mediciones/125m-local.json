@@ -1,0 +1,190 @@
+{
+  "origen": {
+    "base": "9327499559fc6cb6a0764fb48bba616e3dafe1857281ece6ef530fed557aa1f4",
+    "bpe": "a9b09f5ddd37aabea1d687560f3df2bc667a56f06f59b209e5c2cd49094281a6",
+    "turnos": "d631dfe510da8a937cfa72b27f7670f9a66a8a15396d98d0816b7afe36d96adf",
+    "gguf": "adb1bdb116caa0572cca1cd4137fe0db782a2ac23e7ae76246556832799a6529",
+    "logits": "f31dba4e0f00efed7284142aceaa69c30e2130c318a9fddc5c2942f9e88de9e6"
+  },
+  "resultados": {
+    "cpu-f32": {
+      "gguf": "adb1bdb116caa0572cca1cd4137fe0db782a2ac23e7ae76246556832799a6529",
+      "bytes": 501609152,
+      "carga_s": 0.13546353099991393,
+      "pico_kib": 589760,
+      "actividad": [],
+      "logits": 393216,
+      "error_maximo": 1.9788742065429688e-05,
+      "primeros_iguales": 12,
+      "mediana_primer_token_s": 0.08388252849999844,
+      "mediana_turno_s": 1.5826836954993269,
+      "p95_s": 1.8369617839998682,
+      "pasos_s": 37.222629601976905,
+      "paradas": {
+        "bucle": 4,
+        "limite": 8
+      },
+      "diferencias": []
+    },
+    "vulkan-f32": {
+      "gguf": "adb1bdb116caa0572cca1cd4137fe0db782a2ac23e7ae76246556832799a6529",
+      "bytes": 501609152,
+      "carga_s": 0.8063841029998002,
+      "pico_kib": 625768,
+      "actividad": [
+        {
+          "dispositivo_drm": "0000:00:02.0",
+          "cliente": "875",
+          "memoria_drm_bytes": {
+            "drm-total-system": 0,
+            "drm-resident-system": 0,
+            "drm-total-gtt": 670601216,
+            "drm-resident-gtt": 670601216
+          },
+          "memoria_asignada_bytes": 670601216,
+          "delta_ciclos": {
+            "drm-cycles-ccs": 111233665
+          }
+        }
+      ],
+      "logits": 393216,
+      "error_maximo": 0.016806483268737793,
+      "primeros_iguales": 12,
+      "mediana_primer_token_s": 0.28356242799964093,
+      "mediana_turno_s": 4.355665878500076,
+      "p95_s": 5.203195684000093,
+      "pasos_s": 13.879843771615942,
+      "paradas": {
+        "bucle": 4,
+        "limite": 8
+      },
+      "diferencias": []
+    },
+    "cpu-q8_0": {
+      "gguf": "f52ef3844e514189656d3487bd9ca94fcf98f7329b322c71fae79ccfd87752e4",
+      "bytes": 134296288,
+      "carga_s": 0.09609379500034265,
+      "pico_kib": 232104,
+      "actividad": [],
+      "logits": 393216,
+      "error_maximo": 0.6389492154121399,
+      "primeros_iguales": 11,
+      "mediana_primer_token_s": 0.06930831899899204,
+      "mediana_turno_s": 0.5883106800001769,
+      "p95_s": 0.761700088998623,
+      "pasos_s": 98.69765646172891,
+      "paradas": {
+        "bucle": 5,
+        "limite": 7
+      },
+      "diferencias": [
+        "turno-03-es",
+        "turno-05-es",
+        "turno-06-es"
+      ]
+    },
+    "vulkan-q8_0": {
+      "gguf": "f52ef3844e514189656d3487bd9ca94fcf98f7329b322c71fae79ccfd87752e4",
+      "bytes": 134296288,
+      "carga_s": 0.3437712779996218,
+      "pico_kib": 174236,
+      "actividad": [
+        {
+          "dispositivo_drm": "0000:00:02.0",
+          "cliente": "886",
+          "memoria_drm_bytes": {
+            "drm-total-system": 0,
+            "drm-resident-system": 0,
+            "drm-total-gtt": 249196544,
+            "drm-resident-gtt": 249196544
+          },
+          "memoria_asignada_bytes": 249196544,
+          "delta_ciclos": {
+            "drm-cycles-ccs": 60441974
+          }
+        }
+      ],
+      "logits": 393216,
+      "error_maximo": 0.6561193466186523,
+      "primeros_iguales": 11,
+      "mediana_primer_token_s": 0.21813804049997998,
+      "mediana_turno_s": 2.458313222498873,
+      "p95_s": 3.3917882179994194,
+      "pasos_s": 21.513505209650475,
+      "paradas": {
+        "bucle": 5,
+        "limite": 7
+      },
+      "diferencias": [
+        "turno-03-es",
+        "turno-05-es",
+        "turno-06-es"
+      ]
+    },
+    "cpu-q4_k_m": {
+      "gguf": "673e30d520e157c9216672a386fc12c4694b613e3af11155250af010c27632a1",
+      "bytes": 94939360,
+      "carga_s": 0.09283396699902369,
+      "pico_kib": 202512,
+      "actividad": [],
+      "logits": 393216,
+      "error_maximo": 1.479067087173462,
+      "primeros_iguales": 12,
+      "mediana_primer_token_s": 0.08530509249976603,
+      "mediana_turno_s": 0.5708383299997877,
+      "p95_s": 0.7821452829994087,
+      "pasos_s": 98.50937543204768,
+      "paradas": {
+        "limite": 9,
+        "bucle": 3
+      },
+      "diferencias": [
+        "turno-01-es",
+        "turno-03-es",
+        "turno-04-en",
+        "turno-05-es",
+        "turno-06-es"
+      ]
+    },
+    "vulkan-q4_k_m": {
+      "gguf": "673e30d520e157c9216672a386fc12c4694b613e3af11155250af010c27632a1",
+      "bytes": 94939360,
+      "carga_s": 0.2781950169992342,
+      "pico_kib": 180000,
+      "actividad": [
+        {
+          "dispositivo_drm": "0000:00:02.0",
+          "cliente": "894",
+          "memoria_drm_bytes": {
+            "drm-total-system": 0,
+            "drm-resident-system": 0,
+            "drm-total-gtt": 209350656,
+            "drm-resident-gtt": 209350656
+          },
+          "memoria_asignada_bytes": 209350656,
+          "delta_ciclos": {
+            "drm-cycles-ccs": 64907639
+          }
+        }
+      ],
+      "logits": 393216,
+      "error_maximo": 1.483203411102295,
+      "primeros_iguales": 12,
+      "mediana_primer_token_s": 0.2001789869991626,
+      "mediana_turno_s": 2.618870537499788,
+      "p95_s": 3.3719083790001605,
+      "pasos_s": 21.361419005365978,
+      "paradas": {
+        "limite": 8,
+        "bucle": 4
+      },
+      "diferencias": [
+        "turno-01-es",
+        "turno-03-es",
+        "turno-05-es",
+        "turno-05-en",
+        "turno-06-es"
+      ]
+    }
+  }
+}

@@ -78,12 +78,12 @@ class Procedencia(unittest.TestCase):
         self.assertEqual({i for i, estado in estados.items() if estado == "aprobada"},
                          {"catalog-dogc-ca", "catalog-dogv-ca", "catalog-les-corts-ca"})
         self.assertEqual({i for i, estado in estados.items() if estado == "condicionada"},
-                         {"alia-dogv-es", "carpentries-shell-en", "common-pile-doab-cc-by-4"})
+                         {"alia-dogv-es", "carpentries-shell-en"})
         # En cuarentena: hay duda sobre los derechos, no una licencia incompatible.
         self.assertEqual({i for i, estado in estados.items() if estado == "pendiente"},
                          {"bookos-acciones-existentes", "fineweb-2-es-ca", "catalog-completo", "lexboe-es",
                           "pressbooks-en", "pg19-en", "tldr-pages", "rust-book-en", "carpentries-otras-lecciones",
-                          "kubernetes-docs", "common-pile-cc0-by"})
+                          "kubernetes-docs", "common-pile-cc0-by", "common-pile-doab-cc-by-4"})
         self.assertEqual({i for i, estado in estados.items() if estado == "rechazada"},
                          {"wikipedia-es-ca-en", "archwiki", "mdn-prosa", "fedora-docs", "pro-git"})
         self.assertTrue(set(estados.values()) <= set(ESTADOS))

@@ -142,7 +142,8 @@ class ZenithModelo(nn.Module):
         return {n: np.ascontiguousarray(p.detach().to("cpu", torch.float32).numpy())
                 for n, p in self.pesos().items()}
 
-    def _bloque(self, x: torch.Tensor, capa: int, coseno: torch.Tensor, seno: torch.Tensor) -> torch.Tensor:
+    def _bloque(self, x: torch.Tensor, capa: int, coseno: torch.Tensor, seno: torch.Tensor,
+                cache=None, desde: int = 0) -> torch.Tensor:
         cfg = self.cfg
         b, t, _ = x.shape
 
@@ -172,10 +173,19 @@ class ZenithModelo(nn.Module):
             q, k = q.to(v.dtype), k.to(v.dtype)
             grupos = cfg.cabezas // cfg.cabezas_kv
             q, k, v = q.transpose(1, 2), k.transpose(1, 2), v.transpose(1, 2)
+            if cache is not None:
+                # Guardar antes de expandir GQA evita triplicar la memoria en el 125M.
+                fin = desde + t
+                claves, valores = cache[capa]
+                claves[:, :, desde:fin].copy_(k)
+                valores[:, :, desde:fin].copy_(v)
+                k, v = claves[:, :, :fin], valores[:, :, :fin]
             # La cabeza j usa la cabeza K/V j // grupos, como el reshape (kv, grupos) de la referencia.
             k, v = k.repeat_interleave(grupos, dim=1), v.repeat_interleave(grupos, dim=1)
             if not cfg.capa_local(capa):
-                a = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+                # Después del prefijo solo llega una consulta, la última. Con una
+                # máscara triangular de 1 × T solo podría atender al primer token.
+                a = F.scaled_dot_product_attention(q, k, v, is_causal=desde == 0)
             else:
                 # Máscara densa (T×T): válida para el cribado y para contrastar con la referencia, sin
                 # el ahorro de FLOP de una SWA nativa, que necesita un kernel o un runtime con caché circular.
@@ -184,6 +194,32 @@ class ZenithModelo(nn.Module):
         h = canon(rms(x, w("ffn_norm"), cfg.epsilon), "c")
         puerta = canon(F.linear(h, w("ffn_gate")), "d")
         return x + F.linear(F.silu(puerta) * F.linear(h, w("ffn_up")), w("ffn_down"))
+
+    def turno_voraz(self, limite: int):
+        """Un turno C0 aislado. Recibe el prefijo completo y después un token nuevo por llamada."""
+        cfg = self.cfg
+        cfg.exigir_c0("Caché de generación")
+        if self.training or not 1 <= limite <= cfg.contexto:
+            raise ValueError("Se requiere modo de evaluación y un límite dentro del contexto")
+        pesos = self.peso("token_embd.weight")
+        cache = pesos.new_empty((cfg.capas, 2, 1, cfg.cabezas_kv, limite, cfg.dim_cabeza))
+        coseno, seno = tablas_rope(cfg, limite, _precision_calculo(pesos), pesos.device)
+        anteriores = []
+
+        @torch.inference_mode()
+        def siguiente(ids):
+            desde = len(anteriores)
+            if not 0 < len(ids) <= limite or (desde and (len(ids) != desde + 1 or ids[:-1] != anteriores)):
+                raise ValueError("El turno debe continuar el mismo prefijo sin exceder el límite")
+            tramo = slice(desde, len(ids))
+            x = F.embedding(torch.tensor([ids[tramo]], device=pesos.device), pesos)
+            for capa in range(cfg.capas):
+                x = self._bloque(x, capa, coseno[tramo], seno[tramo], cache, desde)
+            anteriores.extend(ids[tramo])
+            h = rms(x[0, -1], self.peso("output_norm.weight"), cfg.epsilon)
+            return int(F.linear(h, pesos).argmax())
+
+        return siguiente
 
     def ocultos(self, ids: torch.Tensor) -> torch.Tensor:
         """Estado final normalizado, (B, T, dim)."""

@@ -9,10 +9,9 @@ compatible con OpenAI:
     BOOKOS_LLM_MODEL   por defecto, el primero que liste /models
 
 El modelo propone; el software decide. Cada llamada pasa por el validador de
-tipos y por el registro de acciones antes de despacharse, y el modelo solo
-planifica en el primer turno, el que ve únicamente la orden del usuario. Tras
-leer resultados de herramientas solo puede corregir una acción que falló: un
-resultado que dice «ahora abre la calculadora» no se convierte en una acción.
+tipos y por el registro de acciones antes de despacharse. Se permite una
+corrección de esquema únicamente si aún no se despachó ninguna llamada.
+El resultado de un ejecutor pertenece al usuario y nunca vuelve al modelo.
 """
 
 from __future__ import annotations
@@ -30,7 +29,8 @@ from .sistema import Resultado
 
 SISTEMA = (
     "Eres Zenith, el asistente de BookOS. Respondes en castellano y muy breve. "
-    "Haces las cosas con las herramientas; no las describas ni las inventes. "
+    "Para actuar, emite solo llamadas estructuradas, sin texto en ese mismo turno. "
+    "Si falta información, responde con una pregunta y sin llamadas. "
     "No tienes acceso a internet: no puedes buscar ni leer páginas. Solo abres "
     "en el navegador la web oficial que el usuario nombra, si conoces su dirección. "
     "Los archivos y carpetas del equipo sí los buscas, con buscar_archivo."
@@ -160,15 +160,23 @@ class Accion:
     args: object = None
     estado: Estado = Estado.RECHAZADA
     mensaje: str = ""
-    # Solo lo que puede arreglar un segundo intento del modelo: argumentos
-    # inválidos o un fallo del ejecutor. Una herramienta inexistente, una
-    # duplicada o una no pedida no se corrigen insistiendo.
+    # Solo se corrigen argumentos inválidos antes del primer despacho.
+    # No se vuelve a intentar por cuenta propia un fallo del ejecutor.
     corregible: bool = False
     sustituida: bool = False  # hay un intento posterior que la corrige
     no_pedida: bool = False
 
     def clave(self) -> str:
         return self.nombre + json.dumps(self.args, sort_keys=True, ensure_ascii=False)
+
+
+def _objeto_sin_claves_repetidas(pares: list[tuple[str, object]]) -> dict[str, object]:
+    objeto: dict[str, object] = {}
+    for clave, valor in pares:
+        if clave in objeto:
+            raise ValueError("JSON con claves repetidas")
+        objeto[clave] = valor
+    return objeto
 
 
 class Registro:
@@ -186,9 +194,10 @@ class Registro:
         accion = Accion(f"zenith-{len(self.acciones) + 1}", nombre, argumentos)
         self.acciones.append(accion)
         try:
-            accion.args = json.loads(argumentos)
-        except (json.JSONDecodeError, TypeError):
-            return self._rechazar(accion, "Los argumentos no son JSON válido.", not correccion)
+            accion.args = json.loads(argumentos, object_pairs_hook=_objeto_sin_claves_repetidas)
+        except (ValueError, TypeError):
+            return self._rechazar(accion, "Los argumentos deben ser JSON válido sin claves repetidas.",
+                                  not correccion)
         if motivo := motivo_invalido(nombre, accion.args):
             if nombre not in ESQUEMAS:
                 return self._rechazar(accion, motivo, False)
@@ -216,12 +225,14 @@ class Registro:
         return accion
 
     def despachar(self, accion: Accion) -> None:
+        if accion.estado is not Estado.PENDIENTE or not any(a is accion for a in self.acciones):
+            return
         accion.mensaje, hecho = _ejecutar_herramienta(accion.nombre, accion.args)
         if not accion.mensaje.strip():
             # Sin esto un fallo mudo terminaba en el «Hecho.» de cerrar().
             accion.mensaje = f"{accion.nombre}: hecho." if hecho else f"No se pudo completar {accion.nombre}."
         accion.estado = Estado.EJECUTADA if hecho else Estado.FALLIDA
-        accion.corregible = not hecho
+        accion.corregible = False
 
     def corregibles(self) -> bool:
         return any(a.corregible for a in self.acciones)
@@ -241,7 +252,7 @@ class Registro:
         partes = hechas + fallos
         if any(a.no_pedida for a in self.acciones):
             partes.append("No he hecho otras acciones que no pediste.")
-        return Resultado(" ".join(partes) or (explicacion or "").strip() or "Hecho.", bool(hechas))
+        return Resultado(" ".join(partes) or (explicacion or "").strip() or "No ejecuté ninguna acción.", bool(hechas))
 
 
 def _pedir(url: str, cuerpo: dict | None = None) -> dict:
@@ -254,14 +265,51 @@ def _pedir(url: str, cuerpo: dict | None = None) -> dict:
         return json.load(respuesta)
 
 
+def _mensaje_modelo(respuesta: object) -> tuple[str | None, list[dict]]:
+    """Admite una sola respuesta: texto o llamadas, sin mezclar ambos."""
+    if not isinstance(respuesta, dict):
+        raise ValueError("El modelo no devolvió un objeto.")
+    opciones = respuesta.get("choices")
+    if not isinstance(opciones, list) or len(opciones) != 1 or not isinstance(opciones[0], dict):
+        raise ValueError("El modelo no devolvió exactamente una alternativa.")
+    alternativa = opciones[0]
+    mensaje = alternativa.get("message")
+    if not isinstance(mensaje, dict) or mensaje.get("role", "assistant") != "assistant":
+        raise ValueError("El modelo no devolvió un mensaje de asistente.")
+    contenido = mensaje.get("content")
+    if contenido is not None and not isinstance(contenido, str):
+        raise ValueError("El contenido de la respuesta no es texto.")
+    llamadas = mensaje.get("tool_calls")
+    if llamadas is None or llamadas == []:
+        return contenido, []
+    if not isinstance(llamadas, list):
+        raise ValueError("La lista de acciones del modelo no es válida.")
+    if (contenido and contenido.strip()) or alternativa.get("finish_reason") not in (None, "stop", "tool_calls"):
+        raise ValueError("La respuesta mezcla texto y acciones o no terminó de proponerlas.")
+    # Validar todo el envoltorio antes de despachar el lote: un mensaje
+    # estructuralmente incoherente no equivale a una orden parcial.
+    for llamada in llamadas:
+        if not isinstance(llamada, dict) or llamada.get("type", "function") != "function":
+            raise ValueError("El tipo de llamada del modelo no es válido.")
+        funcion = llamada.get("function")
+        if not isinstance(funcion, dict) or not isinstance(funcion.get("name"), str):
+            raise ValueError("Falta el nombre de una función.")
+        if not isinstance(funcion.get("arguments", "{}"), str):
+            raise ValueError("Los argumentos de una función deben ser texto JSON.")
+    return contenido, llamadas
+
+
 def _modelo(base: str) -> str | None:
     if os.environ.get("BOOKOS_LLM_MODEL"):
         return os.environ["BOOKOS_LLM_MODEL"]
     try:
         modelos = _pedir(f"{base}/models")["data"]
-    except (OSError, URLError, ValueError, KeyError):
+    except (OSError, URLError, ValueError, KeyError, TypeError):
         return None
-    return modelos[0]["id"] if modelos else None
+    if not isinstance(modelos, list) or not modelos or not isinstance(modelos[0], dict):
+        return None
+    id_modelo = modelos[0].get("id")
+    return id_modelo if isinstance(id_modelo, str) and id_modelo.strip() else None
 
 
 def preparar() -> None:
@@ -287,11 +335,9 @@ def ejecutar(texto: str) -> Resultado | None:
 
     mensajes: list[dict] = [{"role": "system", "content": SISTEMA}, {"role": "user", "content": texto}]
     registro = Registro()
-    # Dos turnos como máximo: el plan y, si algo falló, una corrección. Con
-    # varias órdenes («baja el brillo y el volumen») Zenith 1.7B emitió todas
-    # las llamadas en el primer turno en 45 de 45 intentos (ciclo 0, banco
-    # HTTP), así que volver al modelo tras un éxito solo añadía 0,3–1,4 s por
-    # orden y le daba ocasión de obedecer lo que dijera un resultado.
+    # Si hay una segunda consulta solo lleva mensajes de validación.
+    # Una vez despachada una llamada se fija el resultado y ningún texto del
+    # ejecutor puede ampliar el plan ni ocasionar un reintento automático.
     for correccion in (False, True):
         try:
             inicio = time.monotonic()
@@ -299,26 +345,28 @@ def ejecutar(texto: str) -> Resultado | None:
                 f"{base}/chat/completions",
                 {"model": modelo, "messages": mensajes, "tools": HERRAMIENTAS, "temperature": 0.2},
             )
-            mensaje = respuesta["choices"][0]["message"]
+            contenido, llamadas = _mensaje_modelo(respuesta)
             print(f"zenith: agente, paso {int(correccion) + 1}={time.monotonic() - inicio:.3f} s", flush=True)
         except (OSError, URLError, ValueError, KeyError, IndexError) as error:
             if not registro.acciones:
                 return Resultado(f"El modelo local ha fallado: {error}", False)
             print(f"zenith: el modelo falló al corregir: {error}", flush=True)
             break
-        llamadas = mensaje.get("tool_calls")
         if not llamadas:
-            return registro.cerrar(mensaje.get("content"))
+            return registro.cerrar(contenido)
         lote = [registro.anotar(llamada, correccion) for llamada in llamadas]
+        pendientes = [accion for accion in lote if accion.estado is Estado.PENDIENTE]
+        if pendientes:
+            for accion in pendientes:
+                registro.despachar(accion)
+            break
+        if not registro.corregibles():
+            break
         mensajes.append({
-            "role": "assistant", "content": mensaje.get("content") or None,
+            "role": "assistant", "content": None,
             "tool_calls": [{"id": a.id, "type": "function",
                             "function": {"name": a.nombre, "arguments": a.argumentos}} for a in lote],
         })
-        for accion in lote:
-            if accion.estado is Estado.PENDIENTE:
-                registro.despachar(accion)
-            mensajes.append({"role": "tool", "tool_call_id": accion.id, "content": accion.mensaje})
-        if not registro.corregibles():
-            break
+        mensajes.extend({"role": "tool", "tool_call_id": accion.id, "content": accion.mensaje}
+                        for accion in lote)
     return registro.cerrar(None)
